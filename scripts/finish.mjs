@@ -72,4 +72,6 @@ if (pr && process.env.AUTO_MERGE === 'true') {
   summary('PR влит автоматически (выбрано при запуске).');
 }
 summary(`Итого: ${decisions.filter(d => d.action === 'accepted').length} принято, ${decisions.filter(d => d.action === 'merged').length} объединено, ${decisions.filter(d => d.action === 'rejected').length} отклонено, ${candidates.length - decisions.length} без решения (останутся в очереди).`);
+// for review.mjs: what to tell the owner at the end
+writeFileSync('review/out/result.json', JSON.stringify({ pr: pr?.html_url ?? null, merged: !!(pr && process.env.AUTO_MERGE === 'true'), taken: taken.length, rejected: decisions.length - taken.length }));
 if (!existsSync('review/out/decisions.json')) process.exit(1);

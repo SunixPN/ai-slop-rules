@@ -100,5 +100,10 @@ const code = node('scripts/finish.mjs');
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
 if (branch !== 'main') git('checkout', '-q', 'main');
 if (code !== 0) { restore(); die('finish failed (see above): nothing published; the review files are in review/out/'); }
-if (MERGE) git('pull', '-q', '--ff-only', 'origin', 'main');
-console.log(`\n✓ Готово. ${MERGE ? 'PR влит, правила опубликуются через минуту (Actions → Publish rules).' : `Посмотрите PR: https://github.com/${repo}/pulls`}\n  Рабочие файлы ревью: review/out/`);
+let res = {};
+try { res = JSON.parse(readFileSync('review/out/result.json', 'utf8')); } catch { /* an older finish.mjs */ }
+if (res.merged) git('pull', '-q', '--ff-only', 'origin', 'main');
+const what = res.merged ? `PR влит: ${res.pr}\n  Правила опубликуются через минуту (Actions → Publish rules).`
+  : res.pr ? `Посмотрите и влейте PR: ${res.pr}`
+  : `PR нет: правила не изменились${res.rejected ? ', отклонённые уроки закрыты с объяснением в Issues' : ''}.`;
+console.log(`\n✓ Готово. ${what}\n  Рабочие файлы ревью: review/out/`);
