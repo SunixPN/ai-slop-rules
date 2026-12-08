@@ -1,4 +1,4 @@
-// A tiny GitHub REST client for the workflows (the runner's GITHUB_TOKEN; no dependencies).
+// A tiny GitHub REST client (GITHUB_TOKEN: the runner's in the workflows, the owner's git login in review.mjs; no dependencies).
 const API = 'https://api.github.com';
 export const repo = process.env.GITHUB_REPOSITORY ?? '';
 

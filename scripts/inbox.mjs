@@ -3,7 +3,7 @@
 //   fails the filter          → comment with the reasons, label «rejected», closed;
 //   too many from one install → same (10 a day);
 //   the same lesson again     → «+1» on the first one (label «confirmed»), this one closed as a duplicate;
-//   passes                    → label «candidate»: it waits for the owner's «Review lessons» run.
+//   passes                    → label «candidate»: it waits for the owner's review (scripts/review.mjs on the owner's computer).
 import { readFileSync } from 'node:fs';
 import { checkLesson, fingerprint, lessonFromIssue } from './lesson-filter.mjs';
 import { close, comment, label, search } from './gh.mjs';

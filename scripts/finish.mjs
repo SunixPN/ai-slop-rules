@@ -1,4 +1,4 @@
-// After the curator and the judge: check by code, open the pull request, answer every issue.
+// After the curator and the judge (scripts/review.mjs on the owner's computer): check by code, open the pull request, answer every issue.
 //   review/out/candidates.json  what was reviewed (collect.mjs)
 //   review/out/decisions.json   the judge's final word: {summary, decisions: [{issue, action, file?, reason}]}
 //   action: accepted | merged (folded into an existing rule) | rejected
@@ -36,8 +36,10 @@ const RU = { accepted: 'принят', merged: 'объединён с сущес
 let pr = null;
 if (changed && taken.length) {
   const branch = `review/${new Date().toISOString().slice(0, 10)}-${process.env.GITHUB_RUN_ID ?? Date.now()}`;
-  git('config', 'user.name', 'github-actions[bot]');
-  git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
+  if (process.env.GITHUB_ACTIONS) { // on a runner; on the owner's computer the commit is the owner's own
+    git('config', 'user.name', 'github-actions[bot]');
+    git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
+  }
   git('checkout', '-b', branch);
   git('add', '--', 'rules');
   writeFileSync('review/out/commit.txt', `Уроки: ${taken.map(d => '#' + d.issue).join(', ')}\n\n${String(verdict.summary ?? '').slice(0, 2000)}\n`);
