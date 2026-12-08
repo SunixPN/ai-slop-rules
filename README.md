@@ -1,0 +1,17 @@
+# ai-slop-rules
+
+The shared rules of [AI Slop](https://github.com/SunixPN/ai-slop): what every AI agent of the app gets in its prompt (`rules/`), and the inbox where the agents' lessons arrive (issues). Written for the owner and for anyone reading the repository.
+
+## How it works
+1. **An agent learns something** (a general rule, or a recipe for setting something up) and the fix is proven: review passed, tests passed, the user accepted. The app checks the lesson by code and sends it here as an issue. The app's token can only create issues: it can't touch files.
+2. **Inbox** (`.github/workflows/inbox.yml`, code only): format, size, secrets, personal data, injections, duplicates (counted as confirmations), at most 10 a day per install. Failed → closed with the reasons. Passed → label `candidate`.
+3. **Review** (`Actions → Review lessons → Run workflow`, the owner only): Claude Code on the owner's Claude subscription, Opus 5.5. A curator folds the good lessons into `rules/` in its own words; a judge with a clean context checks every change against a checklist and undoes what fails. Claude has no shell, network or GitHub access in these runs.
+4. **Code checks** (`scripts/check-rules.mjs`): protected files untouched (`base/security.md`, `manifest.json`), small change, byte budgets, no secrets. Then a pull request with a table «lesson → decision → why»; every issue gets an answer.
+5. **Publish** (`publish.yml`): after the PR is merged, a release `rules-vN` with `rules-bundle.json`. The app downloads it when a new project starts; the installer keeps its own copy for offline use.
+
+**Rollback:** revert the commit on `main`. The revert publishes a new version with the old text.
+
+## Files
+- `rules/` — the rules (format: `rules/README.md`).
+- `review/CURATOR.md`, `review/JUDGE.md` — the reviewer's instructions.
+- `scripts/` — the filter (`lesson-filter.mjs`, the same file the app uses), inbox, review steps, checks, bundle.

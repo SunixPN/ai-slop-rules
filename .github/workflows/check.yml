@@ -1,0 +1,23 @@
+# Every pull request that touches rules/: the code checks against the target branch. The owner's own hand-made PR may
+# change the protected files (base/security.md, manifest.json); a review PR never can.
+name: Check rules
+on:
+  pull_request:
+    paths: ['rules/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-rules.mjs --base "origin/$BASE" $ALLOW
+        env:
+          BASE: ${{ github.base_ref }}
+          ALLOW: ${{ (github.event.pull_request.user.login == github.repository_owner && !startsWith(github.head_ref, 'review/')) && '--allow-protected' || '' }}

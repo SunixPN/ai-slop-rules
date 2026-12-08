@@ -1,0 +1,40 @@
+# rules/ on main → a release «rules-vN» with dist/rules-bundle.json; the app downloads
+# releases/latest/download/rules-bundle.json. Runs after every change of rules/ on main (a merged review PR, the
+# owner's own edit, a revert = a rollback), after an auto-merged review, or by hand.
+name: Publish rules
+on:
+  push:
+    branches: [main]
+    paths: ['rules/**']
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-rules.mjs
+      - id: v
+        run: |
+          last=$(gh release list --limit 100 --json tagName -q '[.[].tagName | select(startswith("rules-v")) | ltrimstr("rules-v") | tonumber] | max // 0')
+          echo "version=$((last + 1))" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: node scripts/bundle.mjs "${{ steps.v.outputs.version }}"
+      - run: |
+          git log -1 --pretty=%B > notes.txt
+          gh release create "rules-v$V" dist/rules-bundle.json --title "Правила v$V" --notes-file notes.txt --latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.v.outputs.version }}

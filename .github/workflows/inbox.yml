@@ -1,0 +1,24 @@
+# A new issue with a lesson from the app → the code filter (scripts/inbox.mjs). No model, no secrets but the runner's own
+# token. The issue text is never put into a shell command: the script reads it from the event file.
+name: Inbox
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: inbox-${{ github.event.issue.number }}
+jobs:
+  filter:
+    if: contains(github.event.issue.body, '<!-- ai-slop-lesson v1 -->')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/inbox.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

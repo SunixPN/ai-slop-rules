@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "about": "How an agent's instructions are assembled. Order is fixed so the prompt prefix stays stable and gets cached. Budgets are in bytes: the learning pipeline must compress or replace rules to stay within them, never just append.",
+  "assemble": [
+    "base/security.md",
+    "base/autonomy.md",
+    "base/quality.md",
+    "base/economy.md",
+    "base/tools.md",
+    "base/team.md",
+    "base/lessons.md",
+    "roles/{role}.md",
+    "protocols/{protocol}.md",
+    "modes/ask.md#{ask}",
+    "modes/quality.md#{mode}",
+    "playbooks/{type}.md",
+    "providers/{provider}-cli.md"
+  ],
+  "roles": {
+    "pm": { "name": "Lowie", "file": "roles/pm.md" }
+  },
+  "settings": {
+    "ask": ["silent", "important", "full"],
+    "mode": ["eco", "balance", "max"],
+    "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game"],
+    "provider": ["claude", "codex", "gemini"],
+    "protocol": ["intake"]
+  },
+  "protected": ["base/security.md", "manifest.json"],
+  "budgets": {
+    "base/security.md": 5000,
+    "base/autonomy.md": 3000,
+    "base/quality.md": 2800,
+    "base/economy.md": 1800,
+    "base/tools.md": 1500,
+    "base/team.md": 2200,
+    "base/lessons.md": 2500,
+    "roles/*.md": 7500,
+    "modes/*.md": 2000,
+    "protocols/*.md": 4600,
+    "playbooks/*.md": 2200,
+    "providers/*.md": 2000,
+    "knowledge/*.md": 4000
+  }
+}
