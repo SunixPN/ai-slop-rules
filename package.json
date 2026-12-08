@@ -1,0 +1,9 @@
+{
+  "name": "ai-slop-rules",
+  "private": true,
+  "description": "The shared rules of AI Slop and the machinery around them (no dependencies)",
+  "scripts": {
+    "review": "node scripts/review.mjs --cli claude-us",
+    "review:merge": "node scripts/review.mjs --cli claude-us --merge"
+  }
+}
