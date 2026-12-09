@@ -19,7 +19,7 @@
 
   /* type: 4–5 sizes in use, body 17–18px at 1440 */
   --f-display: 'Unbounded', system-ui, sans-serif; --f-body: 'Manrope', system-ui, sans-serif;
-  --fw-display: 800; --tracking-display: -0.035em; --lh-display: 0.95;
+  --fw-display: 800; --tracking-display: -0.035em; --lh-display: 1;
   --fs-small: 14px;
   --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
   --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);

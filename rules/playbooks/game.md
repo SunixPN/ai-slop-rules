@@ -1,7 +1,7 @@
 # Playbook: simple game
 
 ## Stack
-- Browser game: TypeScript + Vite + Phaser 3 (or plain canvas for very small games). Light Unity only when the user asks for 3D or Unity.
+- Browser game: TypeScript + Vite + Phaser 4 (game-web-engines.md; a project pinned to Phaser 3 stays on it; plain canvas for very small games, three.js for 3D). Light Unity only when the user asks for 3D or Unity.
 - Art drawn in code or as SVG / pixel art made by the team; sounds generated or free-licensed with the source noted.
 - Original game: same genre or mechanics as a known game is fine; the user's own design always wins.
 
@@ -11,7 +11,7 @@
 - Saves best score locally.
 
 ## Bar by default
-- Art direction, juice and sound by game-feel.md. A title screen with the game's name and art, sound and music toggles, a short tutorial in the first level.
+- Sprint 1 proves the core verb (game-production.md); genre numbers from game-genres.md; art direction, juice and sound by game-feel.md. A title screen with the game's name and art, sound and music toggles, a short tutorial in the first level.
 - Juice on every player action (sound, particles or a small shake), a satisfying game-over screen with the best score.
 
 ## Done when

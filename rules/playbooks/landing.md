@@ -19,6 +19,7 @@ The user's list of blocks is a minimum: the rest of what fits the business is pr
 - Imagery on every big section: the user's photos, else free-licensed photos (web-images.md), else drawn art or captioned placeholders; never text-only.
 - Motion (web-motion.md): reveal on scroll, hover and press, one hero moment; off under reduced motion.
 - A rhythm of sections: alternating backgrounds or layouts, one strong accent block, a closing call to action before the footer.
+- A real map (Yandex Maps constructor embed, no key), never a drawn scheme; booking by day buttons and time slots.
 - A 404 page in the same style.
 
 ## Done when
