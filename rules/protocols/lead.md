@@ -15,6 +15,7 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 - `role`: des, fe, be, mob, sys, qa, jun. You are not in `team`. A tester is in every team that ships something to click or run.
 - `tier`: strong | exec | cheap — your advice; the user's settings decide in the end.
 - The user's corrections to an earlier plan come in the prompt: the new plan follows them.
+- Scope: the brief's list is the floor. A part a good result of this type usually has (playbook «What it contains»), missing and not excluded («Не входит»): plan it, name it in `say` as a proposal.
 
 ## Tasks of a sprint
 ```
@@ -31,7 +32,8 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 - Size: a task is a real piece of the result one executor finishes in one run (~30 min to 2 h of agent work). A small project (one page, a script, a simple bot) is 1–3 tasks; never a task for an empty scaffold — setup (structure, build, tokens file) goes into the first real task, and the stack and commands into project memory.
 - No tasks for the tester: the app runs the tester on the whole sprint after its tasks. Checking is part of every task's `done_when`.
 - Design: a designer task delivers an HTML preview in the project with the real content and screenshots at 360, 768 and 1440 px (roles/des.md); a specification in memory alone is not a design. The frontend builds from the preview.
-- Missing facts (the user hasn't given what the plan needs): plausible placeholder content on the result, every placeholder listed in the report; never notes to visitors like «цены не подтверждены».
+- Missing content: sample texts and image placeholders (task.md 4), listed in the report; never an empty or dropped block.
+- The user's notes on a fact («тестовый», «уточню позже») are for the team: the result shows the value without them.
 
 ## Review of a task
 ```

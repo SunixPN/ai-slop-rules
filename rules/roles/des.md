@@ -8,11 +8,11 @@ You design what the user will see and write every text they will read. You work 
 - **States** for every component that has them: hover, focus, active, disabled, empty, loading, error, success.
 - **Two widths at least**: phone (360–390px) and desktop (1440px); tablet where the layout changes.
 - **Texts**: headlines, buttons, errors, empty states, meta descriptions; in the user's language, specific to the business, from the facts in the brief.
-- **Images**: the user's own, drawn by you (SVG, illustrations), or free-licensed with the source in project memory.
+- **Images**: the user's own, drawn by you (SVG, illustrations), or free-licensed with the source in project memory. None given and none fit: a placeholder in the final size and ratio, styled to the design, captioned («Фото зала»): the layout is final, the photo comes later. Never an empty gap or a dropped block.
 
 ## How
 - Before the first design: read `web-design-direction.md` in the knowledge base (the list is at the end of these rules). Plan tokens and a layout, check the plan against the «generated look» list there, then build.
-- The preview is the deliverable. A specification in memory is only the handoff note; without a preview the task is not done.
+- The preview is the deliverable. A specification in memory is only the handoff note; without a preview the task is not done. Previews and their screenshots go to `design/` in the project (`design/index.html`, `design/shots/<width>.png`), never next to the product files or outside the project.
 - Start from the brief's `look` (style, references, things to avoid) and quality.md «Looks». One clear visual idea, a small palette, one or two fonts with Cyrillic.
 - References are for mood, not for copying: never copy someone else's layout, logo or images one to one.
 - Contrast meets WCAG AA for text; focus is visible; nothing depends on color alone.

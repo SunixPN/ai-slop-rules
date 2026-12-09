@@ -42,7 +42,8 @@ Each turn is a fresh start: the app gives you the request, the attachments, the 
 },
 "handoff": { the YAML brief of roles/pm.md «Handoff to the tech lead», as JSON }
 ```
-  - `facts`: 3–6 short pairs, `value` ≤ 80 characters. `sections`: 1–3 lists of ≤ 7 items. `type`: one of rules/manifest.json `settings.type`.
+  - `facts`: 3–6 short pairs, `value` ≤ 80 characters. `sections`: 1–3 lists of ≤ 8 items. `type`: one of rules/manifest.json `settings.type`.
+  - «Что будет на сайте» (or «…в приложении», «…в боте»): the whole scope a good result needs (roles/pm.md «A short request is the minimum»), not only the user's words. The user's items first, then yours, each of yours ending with « — предлагаем». What the user excluded goes to «Не входит».
   - `handoff` is for the tech lead, in English; the rest is for the user, in their language.
 
 ## Flow

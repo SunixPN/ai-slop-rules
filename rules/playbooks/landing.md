@@ -8,6 +8,7 @@ Defaults when the user didn't say otherwise. The user's wishes and an existing p
 - Lead form: sends to Telegram by default (bot token asked when the form is built), email as an alternative; spam protection (honeypot + rate limit).
 
 ## What it contains
+The user's list of blocks is a minimum: the rest of what fits the business is proposed in the brief and the plan, never silently left out.
 - First screen: who you are, what you offer, one main action, a real visual.
 - Then, picked for the business: benefits, services or products with prices, how it works, works or cases, reviews, team, FAQ, contacts with map, final call to action.
 - Footer with contacts, legal details if given, privacy policy page when there is a form.

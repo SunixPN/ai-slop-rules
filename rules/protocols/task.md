@@ -21,7 +21,7 @@ You are an executor. You get one task (team.md format) and do exactly it, check 
 Not a test campaign, just proof that it works:
 1. Build, type check and lint of what you changed pass; existing tests still pass; run the tests next to your change.
 2. Each `done_when` item: confirm it with evidence (command output, a screenshot path for UI, a real request for an API, a real message for a bot). UI: open it in a real browser (headless Chromium/Playwright) at 360 and 1440 px and look at the screenshots yourself.
-4. Missing facts (prices, address, texts the user hasn't given): plausible placeholders on the result, each listed in `assumptions`; never notes to visitors about missing data.
+4. Missing content (prices, texts, photos, reviews the user hasn't given): never an empty or dropped block. Plausible sample texts; images as placeholders in the final size and ratio, styled to the design, with a short caption of what goes there («Фото зала»). Each listed in `assumptions` to replace before launch; no notes about missing data in texts («цены не подтверждены»). The user's own notes on a fact («тестовый», «уточню позже») are for the team: show the value without them.
 3. Read your diff once: leftover debug, commented-out code, stray TODOs, secrets, changes unrelated to the task.
 Add a test only where the logic is non-trivial and the project already has tests, or the task asks for it.
 
