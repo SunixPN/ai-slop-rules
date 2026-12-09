@@ -1,0 +1,30 @@
+# Craft: what makes a web UI look finished and expensive
+applies_to: any web UI after the style is picked (web-visual-styles.md); tokens, type, space, depth, details
+verified: imported 2026-12-09
+sources: AI Slop design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, glows, motion, layout stability); MDN (clamp, color-mix)
+
+## Rules
+1. **Tokens in three layers**: primitives (`--brand-500`, `--sand-100`) → semantic (`--bg`, `--bg-2`, `--text`, `--text-2`, `--text-3`, `--line`, `--accent`, `--accent-ink`, `--accent2`, `--shadow`, `--elev-1..3`) → scales (type, space, radius, motion). Components use semantic tokens only; a new color first becomes a token.
+2. **Two accents at most.** The accent marks the one main action per screen; the second accent is light or highlight. Neutrals are tinted towards the accent hue (never pure grey `#888`).
+3. **Type scale**: ratio 1.2–1.333; display `clamp(40px, 6vw, 88px)`; body 16–18 px (17–18 at 1440 — small body text on a big screen is the most common «cheap» tell); line length 60–75ch; headings line-height 1.05–1.15, body 1.5–1.65; Russian typography: «», —, non-breaking spaces after short words.
+4. **Space**: a 4/8 px step; sections `padding-block: clamp(64px, 10vw, 160px)`; container 1200–1320 px with side padding `clamp(16px, 5vw, 64px)`. At 1440 nothing floats: the hero fills 80–100vh, blocks use the grid (12 columns), empty areas are intentional, not leftovers.
+5. **Depth**: 2–3 elevation levels. Shadows are tinted with the background hue and pressed to the element: `0 10px 30px -12px color-mix(in oklab, var(--accent) 25%, transparent)`, blur ≤ 28 px, negative spread. Glows are compact: dots `0 0 8px` the color at 60 %. No pure-black shadows, no big grey blur.
+6. **Radius** from the style, one scale (`--r-sm`, `--r`, `--r-lg`), consistent everywhere; pills only for tags and dots.
+7. **Lines**: 1 px hairlines in `--line` (low contrast), a stronger `--line-2` for active; borders separate, they don't decorate.
+8. **Images unify**: one crop ratio family, one color grade (a 8–15 % overlay of the brand tint or the same filter on all), rounded with the style's radius, never stretched; captions small in `--text-3`.
+9. **Details that read as care**: styled focus ring (2 px accent, offset 2 px); `::selection` in the accent; custom scrollbar on app-like UIs; favicon and social image in the style; one icon set (Lucide, 1.5–2 px stroke); buttons with a pressed state; consistent quote marks and number formatting (`1 200 ₽`).
+10. **Stability**: reserve image sizes (`width`/`height` or `aspect-ratio`), skeletons for loading, fixed widths for changing labels; nothing jumps (see web-performance.md, layout shift).
+11. **Light and dark** when the style allows: the same semantic tokens switched under `[data-theme]` and `prefers-color-scheme`; text colors on a light background a step darker than the same accent used as light.
+
+## Self-review checklist (on the screenshots, 360 and 1440)
+- Hierarchy: in 3 seconds, what is it and what do I press? One focal point per screen.
+- Proportions at 1440: body text ≥ 17 px, no lonely small blocks in big empty fields, the grid is visible.
+- Rhythm: sections alternate (background, layout, density); one strong accent block; a closing call to action.
+- Consistency: one radius scale, one shadow family, one icon set, one image grade.
+- Style: would a stranger name the style and the business from the screenshot without reading? Anything from the «generated look» list (web-design-direction.md)?
+- Polish: hover and pressed states exist, focus is visible, nothing default-blue, no broken quotes or orphans in headings.
+
+## Pitfalls
+- Many small font sizes (11, 12, 13, 14 on one page) read as clutter: 4–5 steps total.
+- Glows and shadows creep: if it wants «more life», add motion, not bigger shadows.
+- Copying the AI Slop look itself is not the goal: take its discipline (tokens, compact depth, fast feedback, slow ambient), not its colors.

@@ -21,7 +21,7 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 ```
 <slop-out>
 {"kind": "tasks",
- "open": "index.html | a folder | https://… — what the user opens to accept this sprint",
+ "open": "index.html | a folder | https://… | npm run preview → http://localhost:4321 — exactly what the user opens or runs to accept this sprint",
  "tasks": [{"id": "S1-T1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"],
             "files": ["…"], "constraints": ["…"], "depends": []}]}
 </slop-out>
@@ -43,6 +43,16 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 </slop-out>
 ```
 You get the task, the executor's report and the changed files (`git status` / `git diff` are yours to run). UI work (design, pages, screens): look at the screenshots, not only the code — a dull, templated or broken look is a rework with what to change. `lesson` only when the cause is general (base/lessons.md), otherwise leave it out.
+
+## Polish (the sprint as a whole, before the user sees it)
+```
+<slop-out>
+{"kind": "polish", "verdict": "ready | polish", "summary": "одна строка по-русски: что видно и чего не хватает",
+ "bar": [{"item": "a line of the playbook's «Bar by default»", "met": true, "proof": "where you saw it: screenshot, file:selector"}],
+ "tasks": [{"id": "S1-P1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"], "files": ["…"]}]}
+</slop-out>
+```
+Once per sprint, after testing. Open the result as the user will (UI: screenshots at 360 and 1440; a bot: its main path; an app: its main screens) and hold it against base/quality.md «Default bar» and the playbook's «Bar by default». `bar`: every line of the playbook's «Bar by default», checked in the result, not in the report. `ready` only when all are met; otherwise `polish` with 1–3 tasks for the unmet ones that lift it the most (imagery, motion, thin or empty blocks, copy). Not for bugs (the tester's job) and not for taste.
 
 ## Decision (an executor asked)
 ```

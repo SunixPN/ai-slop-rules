@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Тёмный атмосферный» (knowledge/web-visual-styles.md).
+   Hint words: вечерний, атмосферно, клубно; бар, кальянная, ночное, игры.
+   The AI Slop Ember discipline: fire accent for the one action, light accent for highlights, compact glows, cursor light, slow ambient light behind the hero.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Onest:wght@400;500;600&display=swap
+   or self-hosted in built projects: npm i @fontsource-variable/unbounded @fontsource-variable/onest
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: dark;
+  /* semantic colors: components use only these */
+  --bg: #15110e; --bg-2: #1d1814; --bg-3: #27201a;
+  --text: #f2e8dc; --text-2: #cdbfae; --text-3: #a8998a;
+  --line: #2e261f; --line-2: #4a3d31;
+  --accent: #e0703a; --accent-hi: #f08a55; --accent-ink: #1a0f08; --accent2: #e6b85c;
+  --elev-1: 0 1px 2px rgb(0 0 0 / .5);
+  --elev-2: 0 10px 24px -12px color-mix(in oklab, var(--accent) 36%, transparent);
+  --elev-3: 0 24px 60px -24px rgb(0 0 0 / .7);
+  --grain: 0.04;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Unbounded', system-ui, sans-serif; --f-body: 'Onest', system-ui, sans-serif;
+  --fw-display: 600; --tracking-display: -0.02em; --lh-display: 1.05;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 3px; --r: 5px; --r-lg: 7px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.2,.8,.2,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 180ms; --t-med: 320ms; --t-reveal: 700ms; --stagger: 90ms; --reveal-y: 24px;
+}

@@ -10,6 +10,10 @@
 - Feel: responsive controls (keyboard + touch), juice (small screen shake, particles, sounds) in moderation, difficulty that ramps.
 - Saves best score locally.
 
+## Bar by default
+- Art direction, juice and sound by game-feel.md. A title screen with the game's name and art, sound and music toggles, a short tutorial in the first level.
+- Juice on every player action (sound, particles or a small shake), a satisfying game-over screen with the best score.
+
 ## Done when
 - Playable start to finish at phone and desktop sizes; 60 fps on a normal laptop; no console errors.
 - Acceptance: local preview link (and a public one if hosting was given).

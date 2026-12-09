@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Натуральный / спокойный» (knowledge/web-visual-styles.md).
+   Hint words: спокойно, природно, бережно; эко, здоровье, клиника, фермерское, уход.
+   Big calm photos with lots of daylight, organic shapes (blob masks), soft wide shadows; nothing snaps.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600&family=Manrope:wght@400;500;700&display=swap
+   or self-hosted in built projects: npm i @fontsource-variable/alegreya @fontsource-variable/manrope
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: light;
+  /* semantic colors: components use only these */
+  --bg: #f5f2ea; --bg-2: #ebe6d9; --bg-3: #dfd8c6;
+  --text: #1d2a22; --text-2: #44524a; --text-3: #59655c;
+  --line: #dcd5c4; --line-2: #b6ad97;
+  --accent: #35624a; --accent-hi: #2f5a43; --accent-ink: #f5f2ea; --accent2: #c9a66b;
+  --elev-1: 0 1px 2px rgb(29 42 34 / .06);
+  --elev-2: 0 18px 40px -20px rgb(29 42 34 / .25);
+  --elev-3: 0 30px 70px -30px rgb(29 42 34 / .3);
+  --grain: 0.03;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Alegreya', Georgia, serif; --f-body: 'Manrope', system-ui, sans-serif;
+  --fw-display: 600; --tracking-display: -0.01em; --lh-display: 1.08;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 12px; --r: 18px; --r-lg: 28px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.25,.8,.25,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 220ms; --t-med: 320ms; --t-reveal: 900ms; --stagger: 110ms; --reveal-y: 20px;
+}

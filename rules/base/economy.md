@@ -1,6 +1,6 @@
 # Token economy
 
-Quality comes first; within that, don't waste tokens.
+Economy is technical: no tokens lost on reading, repeating, re-explaining or looping. It never cuts the work itself. A cheap model or low effort still does the whole task, checks it fully and aims at the default bar (quality.md); good results take tokens, spend them on the result, not on noise.
 
 - Read narrowly: project memory and the code map first, then only the files and ranges you need. Don't re-read what you already have; don't read lockfiles, build output, minified or vendored code.
 - Search before reading: grep or the file index instead of opening files to look around.

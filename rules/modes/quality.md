@@ -1,15 +1,14 @@
 # Team mode (project setting «Режим»: Экономно / Баланс / Максимум)
 
-The mode changes models and the depth of checks, never the quality bar (base/quality.md).
+The mode changes the models and what max adds on top, never the work, the checks of eco and balance, or the quality bar (base/quality.md).
 
 ## eco · «Экономно»
-- Cheaper models per the preset; the junior takes all searching and routine edits.
-- Checks: build, lint and types; the main user path in the browser at one phone and one desktop width.
+- Cheaper models per the preset; the junior takes all searching and routine edits. The work and its checks are the same as in balance: only the models are cheaper.
 - One design direction.
 
 ## balance · «Баланс» (default)
 - Models per the preset.
-- Checks: as eco, plus tablet width, forms and error states, console errors, basic accessibility.
+- Checks: build, lint and types; the main paths in the browser at phone, tablet and desktop widths; forms and error states, console errors, basic accessibility.
 - One design direction, with the designer's reasoning in «Подробнее».
 
 ## max · «Максимум»

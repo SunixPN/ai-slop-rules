@@ -1,0 +1,85 @@
+/* AI Slop web kit — base layer. Works with any style file from styles/ (they define the same semantic tokens).
+   Copy into the project (Astro: src/styles/), import after the style file. Adapt freely: this is a start, not the design.
+   Components below use semantic tokens only; a new color becomes a token first. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--fw-body, 400) var(--fs-body)/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* ---- type scale (fluid; 4–5 steps total, no 11/12/13/14 soup) */
+h1, h2, h3, .display {
+  font-family: var(--f-display); font-weight: var(--fw-display); letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display); margin: 0 0 .4em; text-wrap: balance;
+}
+.display { font-size: var(--fs-display); }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.2; }
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); color: var(--text-2); }
+.meta { font-size: var(--fs-small); color: var(--text-3); }
+
+/* ---- layout */
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-pad); }
+.section--alt { background: var(--bg-2); }
+.section--accent { background: var(--accent); color: var(--accent-ink); }
+.section--accent .lead, .section--accent .meta { color: inherit; opacity: .82; }
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); }
+.stack > * + * { margin-top: var(--stack, 1rem); }
+@media (max-width: 760px) { .grid > * { grid-column: 1 / -1 !important; } }
+
+/* ---- buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 0 1.4em; border: 1px solid transparent; border-radius: var(--r);
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--elev-2); }
+.btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 1.6em; }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
+.btn--ghost:hover { background: var(--bg-3); }
+.link {
+  color: var(--accent-hi); text-decoration: none;
+  background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size var(--t-med) var(--ease);
+}
+.link:hover { background-size: 100% 1px; }
+
+/* ---- surfaces */
+.card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 32px); box-shadow: var(--elev-1); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.media { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-3); }
+.media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.media--grade::after { content: ''; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: var(--grade-blend, soft-light); opacity: var(--grade, .12); pointer-events: none; }
+.scrim::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in oklab, var(--bg) 85%, transparent), transparent 60%); z-index: 1; }
+
+/* a captioned placeholder in the final size, when no photo fits (roles/des.md) */
+.placeholder {
+  display: grid; place-items: center; aspect-ratio: var(--ratio, 4 / 3); border-radius: var(--r-lg);
+  background: repeating-linear-gradient(135deg, var(--bg-3) 0 12px, var(--bg-2) 12px 24px); color: var(--text-3); font-size: var(--fs-small);
+}
+
+/* paper or film grain, for styles that ask for texture (--grain: 0 turns it off) */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: var(--grain, 0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* sticky header that gains a line after scrolling (motion.js sets .is-scrolled) */
+.header { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--bg) 92%, transparent); transition: box-shadow var(--t-med) var(--ease); }
+.header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

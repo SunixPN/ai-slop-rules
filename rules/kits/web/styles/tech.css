@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Технологичный / продуктовый» (knowledge/web-visual-styles.md).
+   Hint words: современно, технологично; IT, онлайн-сервис, SaaS, приложение.
+   Cursor light on cards (.glow), a faint grid or ambient light behind the hero, mono for numbers and labels; a real product screenshot or a live demo in the hero.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap
+   or self-hosted in built projects: npm i @fontsource-variable/geologica @fontsource-variable/onest @fontsource-variable/jetbrains-mono
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: dark;
+  /* semantic colors: components use only these */
+  --bg: #0e1116; --bg-2: #151a21; --bg-3: #1d232c;
+  --text: #e8edf3; --text-2: #b3bcc8; --text-3: #8a95a3;
+  --line: #252c36; --line-2: #3a4452;
+  --accent: #2563eb; --accent-hi: #7aa7ff; --accent-ink: #ffffff; --accent2: #2dd4bf;
+  --elev-1: 0 1px 0 rgb(255 255 255 / .04) inset, 0 1px 2px rgb(0 0 0 / .4);
+  --elev-2: 0 12px 28px -12px color-mix(in oklab, var(--accent) 35%, transparent);
+  --elev-3: 0 24px 60px -24px rgb(0 0 0 / .6);
+  --grain: 0;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Geologica', system-ui, sans-serif; --f-body: 'Onest', system-ui, sans-serif; --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fw-display: 700; --tracking-display: -0.025em; --lh-display: 1.04;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 5px; --r: 7px; --r-lg: 10px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.2,.8,.2,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 160ms; --t-med: 320ms; --t-reveal: 600ms; --stagger: 80ms; --reveal-y: 20px;
+}

@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Премиальный / строгий» (knowledge/web-visual-styles.md).
+   Hint words: дорого, элегантно, статусно; недвижимость, ювелир, салон, отель.
+   Air is the luxury: fewer, bigger photos, hairlines, small caps labels sparingly; images settle from scale 1.05.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;600&display=swap
+   or self-hosted in built projects: npm i @fontsource/cormorant-garamond @fontsource-variable/manrope
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: light;
+  /* semantic colors: components use only these */
+  --bg: #f6f4ef; --bg-2: #eeeae2; --bg-3: #e4dfd4;
+  --text: #1a1916; --text-2: #4a463e; --text-3: #68625a;
+  --line: #dcd6ca; --line-2: #b9b1a1;
+  --accent: #1a1916; --accent-hi: #6f5328; --accent-ink: #f6f4ef; --accent2: #a8844f;
+  --elev-1: none;
+  --elev-2: 0 0 0 1px var(--line);
+  --elev-3: 0 30px 80px -40px rgb(26 25 22 / .35);
+  --grain: 0;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Cormorant Garamond', Georgia, serif; --f-body: 'Manrope', system-ui, sans-serif;
+  --fw-display: 500; --tracking-display: -0.01em; --lh-display: 1.02;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 0px; --r: 0px; --r-lg: 2px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.25,.1,.25,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 240ms; --t-med: 320ms; --t-reveal: 1000ms; --stagger: 120ms; --reveal-y: 16px;
+}

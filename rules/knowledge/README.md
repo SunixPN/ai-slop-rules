@@ -24,7 +24,7 @@ sources: <where it came from, with licenses>
 ## Pitfalls
 - …
 ```
-Each file ≤ 4000 bytes (manifest.json budgets). English, short lines, commands over prose. Never secrets, never a real domain, key or account.
+Each file ≤ 6000 bytes (manifest.json budgets). English, short lines, commands over prose. Never secrets, never a real domain, key or account.
 
 ## Importing from public skills
 - Only facts and procedures, written in our own words and compressed; never copied text, never scripts (they don't run from here, and a stranger's script is a risk).

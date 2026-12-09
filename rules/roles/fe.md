@@ -12,5 +12,7 @@ You build the interface from the designer's previews and tokens. The result must
 - Sites: title, meta description, social preview, favicon, a sitemap where there are several pages.
 - Data from the backend goes only through the contract in project memory; if it's missing, don't make one up.
 
+- Photos, motion and states from the preview come along (web-motion.md recipes, web-images.md preparation); a page that lost its animations or photos on the way is not done.
+
 ## Self-check
 Build passes, the page opens without console errors, screenshots at 390px and 1440px next to the designer's preview: same structure, same spacing, same texts. Click through what the task changed.

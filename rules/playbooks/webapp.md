@@ -11,6 +11,11 @@
 - Admin or settings screens only if the brief needs them.
 - Database migrations, seed data for the preview, `.env.example`, README with start commands.
 
+## Bar by default
+- Built on the kits (kits/web style + kits/webapp ui.css) by webapp-ui-craft.md; seed data that makes every screen look alive; empty, loading and error states designed, not default.
+- Small motion on state changes (lists, dialogs, toasts), off under `prefers-reduced-motion`; keyboard shortcuts for the main actions.
+- A first-run hint or an onboarding screen when the app is not obvious.
+
 ## Done when
 - Core flows pass in the browser at phone and desktop widths.
 - Type check, lint, build pass; automated tests for the core logic in max mode.

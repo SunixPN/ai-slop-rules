@@ -14,9 +14,12 @@ The user's list of blocks is a minimum: the rest of what fits the business is pr
 - Footer with contacts, legal details if given, privacy policy page when there is a form.
 - Favicon, title, description, social preview image, `robots.txt`, `sitemap.xml`, analytics only if the user wants it.
 
-## Look
-- One strong visual idea per site (typography-led, photo-led, illustration-led) matching the business mood.
-- Mobile first: most visitors come from phones.
+## Bar by default
+- A style and one concept from the client's hints or the business (web-visual-styles.md); mobile first.
+- Imagery on every big section: the user's photos, else free-licensed photos (web-images.md), else drawn art or captioned placeholders; never text-only.
+- Motion (web-motion.md): reveal on scroll, hover and press, one hero moment; off under reduced motion.
+- A rhythm of sections: alternating backgrounds or layouts, one strong accent block, a closing call to action before the footer.
+- A 404 page in the same style.
 
 ## Done when
 - Lighthouse on mobile ≥ 90 for performance, accessibility, best practices, SEO.

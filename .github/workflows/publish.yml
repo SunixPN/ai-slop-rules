@@ -34,7 +34,7 @@ jobs:
       - run: node scripts/bundle.mjs "${{ steps.v.outputs.version }}"
       - run: |
           git log -1 --pretty=%B > notes.txt
-          gh release create "rules-v$V" dist/rules-bundle.json --title "Правила v$V" --notes-file notes.txt --latest
+          gh release create "rules-v$V" dist/rules-bundle-2.json dist/rules-bundle.json --title "Правила v$V" --notes-file notes.txt --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           V: ${{ steps.v.outputs.version }}

@@ -1,0 +1,44 @@
+/* AI Slop web kit — motion (knowledge/web-motion.md). Everything moves only with no-preference; content is visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* reveal on scroll: <div data-reveal style="--i:1"> ; motion.js adds .is-in */
+  .js [data-reveal], .js .reveal {
+    opacity: 0; transform: translateY(var(--reveal-y, 24px));
+    transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease);
+    transition-delay: calc(var(--i, 0) * var(--stagger, 90ms));
+  }
+  .js [data-reveal="fade"] { transform: none; }
+  .js [data-reveal="scale"] { transform: scale(.96); }
+  .js [data-reveal].is-in, .js .reveal.is-in { opacity: 1; transform: none; }
+
+  /* hero headline: <h1 class="lines"><span class="line"><span>Первая строка</span></span>…</h1> */
+  .lines .line { display: block; overflow: hidden; }
+  .lines .line > span { display: inline-block; animation: line-up var(--t-hero, .9s) var(--ease) both; animation-delay: calc(var(--i, 0) * var(--stagger, 90ms) + .1s); }
+  @keyframes line-up { from { transform: translateY(110%); } }
+
+  /* hero image settles */
+  .settle img { animation: settle 1.4s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.08); opacity: 0; } }
+
+  /* hover zoom inside media */
+  .media:hover img { transform: scale(1.04); }
+
+  /* ambient light: 1–2 big radial spots drifting slowly (not filter: blur) */
+  .ambient { position: absolute; inset: -20%; pointer-events: none; z-index: 0;
+    background: radial-gradient(40% 40% at 30% 30%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+                radial-gradient(35% 35% at 75% 60%, color-mix(in oklab, var(--accent2) 12%, transparent), transparent 70%);
+    animation: drift 26s var(--ease-in-out, ease-in-out) infinite alternate; will-change: transform; }
+  @keyframes drift { to { transform: translate3d(6%, -4%, 0) scale(1.05); } }
+
+  /* marquee strip (drive styles): the row's content doubled inside .marquee__track */
+  .marquee { overflow: hidden; }
+  .marquee__track { display: flex; width: max-content; gap: 3rem; animation: marquee var(--t-marquee, 28s) linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+/* cursor light (tech / atmospheric styles): add .glow, motion.js feeds --mx/--my */
+.glow { position: relative; }
+.glow::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .glow:hover::before { opacity: 1; } }

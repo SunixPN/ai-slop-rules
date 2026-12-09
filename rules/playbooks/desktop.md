@@ -10,6 +10,10 @@
 - Settings, about, errors in human language; no blank screens while loading.
 - Auto-update only if the user has where to publish releases.
 
+## Bar by default
+- Own icon, a designed first-run screen, tray or menu integration when the app runs in the background.
+- Small motion on state changes, keyboard shortcuts for the main actions, light and dark themes following the system.
+
 ## Done when
 - The installer installs, the app starts, the main flows work, uninstall is clean.
 - Acceptance: Lowie gives the user the installer.

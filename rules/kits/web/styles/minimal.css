@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Минимализм / деловой» (knowledge/web-visual-styles.md).
+   Hint words: просто, минимализм, по делу; юристы, B2B, бухгалтерия, производство.
+   A strong 12-column grid, numbers and facts as the visuals, rules instead of boxes; motion only answers the user.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap
+   or self-hosted in built projects: npm i @fontsource-variable/golos-text
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: light;
+  /* semantic colors: components use only these */
+  --bg: #ffffff; --bg-2: #f5f5f4; --bg-3: #ebebea;
+  --text: #111111; --text-2: #3d3d3d; --text-3: #5e5e5e;
+  --line: #e5e5e3; --line-2: #111111;
+  --accent: #1f3fd1; --accent-hi: #1f3fd1; --accent-ink: #ffffff; --accent2: #111111;
+  --elev-1: none;
+  --elev-2: none;
+  --elev-3: 0 20px 50px -30px rgb(0 0 0 / .25);
+  --grain: 0;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Golos Text', system-ui, sans-serif; --f-body: 'Golos Text', system-ui, sans-serif;
+  --fw-display: 600; --tracking-display: -0.025em; --lh-display: 1.05;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 0px; --r: 2px; --r-lg: 4px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.2,.8,.2,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 150ms; --t-med: 320ms; --t-reveal: 400ms; --stagger: 60ms; --reveal-y: 8px;
+}

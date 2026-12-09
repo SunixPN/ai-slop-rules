@@ -13,6 +13,11 @@
 - Admin notifications or commands if the brief needs them.
 - Bot name, description, about text, commands list and avatar set through BotFather settings (texts written by us).
 
+## Bar by default
+- Voice and conversation design by telegram-bot-craft.md. Greeting with what the bot can do and the main menu as buttons; an avatar and description set; every reply short, friendly, with the next step as a button.
+- Rich where it helps: photos or cards for items, inline keyboards that edit the message instead of piling new ones, a «typing» status on slow steps.
+- Admin side when there is anything to manage (new orders, stats), even if the brief only hinted at it — as a proposal.
+
 ## Done when
 - Each flow checked by real messages to the bot; restart keeps state.
 - Acceptance: Lowie gives the user the bot link.

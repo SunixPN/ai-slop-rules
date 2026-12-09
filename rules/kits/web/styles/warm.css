@@ -1,0 +1,39 @@
+/* AI Slop web kit — style «Тёплый / уютный» (knowledge/web-visual-styles.md).
+   Hint words: уютно, по-домашнему, тепло; кофейни, пекарни, кафе.
+   Photo-led; give the accent the business own warm material (caramel, honey, rye), not terracotta on cream.
+   Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Manrope:wght@400;500;700&display=swap
+   or self-hosted in built projects: npm i @fontsource-variable/literata @fontsource-variable/manrope
+   The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check
+   contrast: text, text-2, text-3 on bg and bg-2 >= 4.5:1, accent-ink on accent >= 4.5:1. */
+:root {
+  color-scheme: light;
+  /* semantic colors: components use only these */
+  --bg: #fbf7f1; --bg-2: #f3eadf; --bg-3: #eadccb;
+  --text: #2a1b12; --text-2: #5a4334; --text-3: #76594a;
+  --line: #e3d4c2; --line-2: #c9b29a;
+  --accent: #8f4f12; --accent-hi: #87490f; --accent-ink: #fff7ec; --accent2: #d9a441;
+  --elev-1: 0 1px 2px rgb(80 45 20 / .06);
+  --elev-2: 0 12px 32px -14px rgb(80 45 20 / .28);
+  --elev-3: 0 28px 60px -22px rgb(80 45 20 / .34);
+  --grain: 0.05;
+
+  /* type: 4–5 sizes in use, body 17–18px at 1440 */
+  --f-display: 'Literata', Georgia, serif; --f-body: 'Manrope', system-ui, sans-serif;
+  --fw-display: 600; --tracking-display: -0.015em; --lh-display: 1.08;
+  --fs-small: 14px;
+  --fs-body: clamp(16px, 0.9rem + 0.25vw, 18px);
+  --fs-lead: clamp(18px, 1rem + 0.5vw, 22px);
+  --fs-h3: clamp(20px, 1.1rem + 0.6vw, 26px);
+  --fs-h2: clamp(30px, 1.4rem + 2vw, 52px);
+  --fs-h1: clamp(40px, 1.6rem + 4vw, 80px);
+  --fs-display: clamp(48px, 2rem + 6vw, 112px);
+
+  /* shape and space */
+  --r-sm: 6px; --r: 10px; --r-lg: 16px;
+  --container: 1240px; --gutter: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --section-pad: clamp(64px, 10vw, 160px);
+
+  /* motion (web-motion.md) */
+  --ease: cubic-bezier(.22,.8,.24,1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 200ms; --t-med: 320ms; --t-reveal: 800ms; --stagger: 100ms; --reveal-y: 28px;
+}

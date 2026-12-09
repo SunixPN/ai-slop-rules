@@ -10,6 +10,10 @@
 - Safe by default: a dry-run flag for anything that changes or deletes data; never touches files outside the folders it was given.
 - README in Russian: what it does, how to run, how to configure.
 
+## Bar by default
+- Clear Russian progress (a progress bar for long jobs), a short summary at the end with what changed and where the result is.
+- A dry run shown by default for anything destructive; a ready-made launcher and schedule example.
+
 ## Done when
 - Runs on real sample input and gives the expected result; re-running doesn't break anything.
 

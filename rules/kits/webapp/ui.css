@@ -1,0 +1,84 @@
+/* AI Slop webapp kit — app UI components on the web kit tokens (kits/web/styles/<style>.css + base.css).
+   Framework-free CSS: Next.js (import in app/layout.tsx or split into CSS modules), Vite, plain HTML.
+   Density is tighter than on sites: body 14–15px, controls 36–40px; tokens only, no raw colors. */
+
+:root {
+  --app-fs: 15px; --app-fs-sm: 13px; --app-control: 38px; --app-sidebar: 248px; --app-topbar: 56px;
+}
+.app { display: grid; grid-template-columns: var(--app-sidebar) 1fr; min-height: 100dvh; font-size: var(--app-fs); }
+.app__sidebar { position: sticky; top: 0; height: 100dvh; overflow: auto; background: var(--bg-2); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+.app__main { min-width: 0; display: flex; flex-direction: column; }
+.app__topbar { position: sticky; top: 0; z-index: 5; height: var(--app-topbar); display: flex; align-items: center; gap: 12px; padding: 0 24px; background: color-mix(in oklab, var(--bg) 92%, transparent); border-bottom: 1px solid var(--line); }
+.app__content { padding: 24px; display: grid; gap: 24px; align-content: start; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; } .app__sidebar { position: fixed; inset: 0 auto 0 0; width: min(86vw, 320px); z-index: 20; transform: translateX(-100%); transition: transform var(--t-med) var(--ease); } .app.is-nav-open .app__sidebar { transform: none; box-shadow: var(--elev-3); } }
+
+/* navigation */
+.nav-item { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: var(--r); color: var(--text-2); text-decoration: none; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.nav-item:hover { background: var(--bg-3); color: var(--text); }
+.nav-item[aria-current="page"] { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent-hi); font-weight: 600; }
+.nav-item .count { margin-left: auto; font-size: var(--app-fs-sm); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* page head */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.page-head h1 { font-size: clamp(22px, 1.2rem + 0.8vw, 30px); margin: 0; }
+
+/* controls */
+.field { display: grid; gap: 6px; align-content: start; }
+.field label { font-size: var(--app-fs-sm); color: var(--text-2); font-weight: 500; }
+.input, .select, .textarea { width: 100%; min-height: var(--app-control); padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--bg); color: var(--text); transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--text-3); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+.field.is-error .input { border-color: var(--danger, #c0392b); }
+.field .hint { font-size: var(--app-fs-sm); color: var(--text-3); }
+.field.is-error .hint { color: var(--danger, #c0392b); }
+.btn--sm { min-height: 32px; padding: 0 12px; font-size: var(--app-fs-sm); }
+.btn.is-loading { pointer-events: none; opacity: .7; }
+.btn.is-loading::after { content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* table */
+.table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table th { position: sticky; top: 0; background: var(--bg-2); text-align: left; font-size: var(--app-fs-sm); font-weight: 600; color: var(--text-2); padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr { transition: background-color var(--t-fast) var(--ease); }
+.table tbody tr:hover { background: var(--bg-2); }
+.table .num { text-align: right; }
+
+/* badges and status */
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg-3); color: var(--text-2); }
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge--accent { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent-hi); }
+.badge--ok { background: color-mix(in oklab, var(--ok, #2e8b57) 16%, transparent); color: var(--ok, #2e8b57); }
+.badge--warn { background: color-mix(in oklab, var(--warn, #b7791f) 18%, transparent); color: var(--warn, #b7791f); }
+.badge--danger { background: color-mix(in oklab, var(--danger, #c0392b) 16%, transparent); color: var(--danger, #c0392b); }
+
+/* stat card */
+.stat { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); }
+.stat__label { font-size: var(--app-fs-sm); color: var(--text-3); }
+.stat__value { font-family: var(--f-display); font-size: 28px; font-weight: var(--fw-display); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.stat__delta { font-size: var(--app-fs-sm); color: var(--text-2); }
+
+/* states: skeleton, empty, error */
+.skeleton { border-radius: var(--r); background: linear-gradient(90deg, var(--bg-3) 0 40%, var(--bg-2) 50%, var(--bg-3) 60% 100%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; min-height: 1em; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.empty { display: grid; justify-items: center; gap: 10px; padding: 48px 24px; text-align: center; color: var(--text-2); border: 1px dashed var(--line-2); border-radius: var(--r-lg); }
+.empty__art { width: 96px; height: 96px; color: var(--accent); }
+.empty h2 { font-size: 18px; margin: 0; color: var(--text); }
+
+/* overlays: dialog (<dialog class="dialog">), toast */
+.dialog { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--bg); color: var(--text); box-shadow: var(--elev-3); width: min(92vw, 480px); }
+.dialog::backdrop { background: color-mix(in oklab, var(--bg) 60%, transparent); backdrop-filter: blur(2px); }
+.toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 50; }
+.toast { min-width: 260px; max-width: 380px; padding: 12px 14px; border-radius: var(--r); background: var(--text); color: var(--bg); box-shadow: var(--elev-3); }
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: pop var(--t-med) var(--ease); }
+  .toast { animation: toast-in var(--t-med) var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (prefers-reduced-motion: reduce) { .skeleton, .btn.is-loading::after { animation: none; } }
+
+/* keyboard hint */
+kbd { font-family: var(--f-mono, ui-monospace, monospace); font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: var(--r-sm); color: var(--text-2); }
