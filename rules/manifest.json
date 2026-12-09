@@ -17,14 +17,22 @@
     "providers/{provider}-cli.md"
   ],
   "roles": {
-    "pm": { "name": "Lowie", "file": "roles/pm.md" }
+    "pm": { "name": "Lowie", "file": "roles/pm.md" },
+    "lead": { "name": "Макс", "file": "roles/lead.md" },
+    "des": { "name": "Дизайнер", "file": "roles/des.md" },
+    "fe": { "name": "Frontend", "file": "roles/fe.md" },
+    "be": { "name": "Backend", "file": "roles/be.md" },
+    "mob": { "name": "Mobile", "file": "roles/mob.md" },
+    "sys": { "name": "DevOps", "file": "roles/sys.md" },
+    "qa": { "name": "Тестировщик", "file": "roles/qa.md" },
+    "jun": { "name": "Джун", "file": "roles/jun.md" }
   },
   "settings": {
     "ask": ["silent", "important", "full"],
     "mode": ["eco", "balance", "max"],
     "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game"],
     "provider": ["claude", "codex", "gemini"],
-    "protocol": ["intake"]
+    "protocol": ["intake", "task", "lead"]
   },
   "protected": ["base/security.md", "manifest.json"],
   "budgets": {
@@ -40,6 +48,6 @@
     "protocols/*.md": 4600,
     "playbooks/*.md": 2200,
     "providers/*.md": 2000,
-    "knowledge/*.md": 4000
+    "knowledge/*.md": 6000
   }
 }

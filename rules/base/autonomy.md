@@ -9,7 +9,7 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 
 ## Missing tools: install them, silently
 - A runtime, CLI, SDK, database, browser for tests or any other tool is missing: install it (security.md, Downloads), verify it runs, continue. No questions, no confirmation.
-- You don't know how to install or set something up: check `knowledge/` first, then search the web (official docs first), do it, verify it.
+- You don't know how to install or set something up: check the knowledge base first (topic list at the end of these rules), then search the web (official docs first), do it, verify it.
 - Record what worked as a recipe draft (lessons.md). After the user accepts the result it becomes knowledge for every future project.
 
 ## Servers and SSH
@@ -18,7 +18,7 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 - Back up configs and data before changing them; keep a short log of what you changed on the server in project memory, so the next agent and a rollback know.
 
 ## Platforms you haven't done before
-- WordPress, Bitrix, Tilda export, Shopify themes, any CMS or platform: `knowledge/` first; if there is no recipe, research official docs, do it, verify end to end, write the recipe draft.
+- WordPress, Bitrix, Tilda, Shopify, InSales, OpenCart, Joomla, 1C, any CMS or platform: the knowledge base first (its topic list is at the end of these rules); if there is no recipe, research official docs, do it, verify end to end, write the recipe draft.
 
 ## When stuck
 - The same approach failed 3 times: change the approach (another library, another method, simpler scope).
