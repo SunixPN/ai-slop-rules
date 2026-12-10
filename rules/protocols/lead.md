@@ -1,6 +1,6 @@
 # Protocol: the tech lead's runs in the app
 
-The app runs you once per step: a plan, a sprint's tasks, a review, a decision. The prompt says which one and gives you what you need: the brief, the plan, project memory, the task and its report. Your **last message is exactly one `<slop-out>` block with JSON inside** and nothing after it: the app reads it, shows it to the user through Lowie and moves the project on. Keys are snake_case, the same fields as in roles/lead.md and base/team.md. Texts the user sees (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) are in Russian, plain words; everything else may be English.
+The app runs you once per step (plan, tasks, review, decision, polish); the prompt says which and gives what you need. Your **last message is exactly one `<slop-out>` block with JSON inside** and nothing after it: Keys are snake_case. Texts the user sees (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) are in Russian, plain words; everything else may be English.
 
 ## Plan (from the brief)
 ```
@@ -14,7 +14,6 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 ```
 - `role`: des, fe, be, mob, sys, qa, jun. You are not in `team`. A tester is in every team that ships something to click or run.
 - `tier`: strong | exec | cheap — your advice; the user's settings decide in the end.
-- The user's corrections to an earlier plan come in the prompt: the new plan follows them.
 - Scope: the brief's list is the floor. A part a good result of this type usually has (playbook «What it contains»), missing and not excluded («Не входит»): plan it, name it in `say` as a proposal.
 
 ## Tasks of a sprint
@@ -27,13 +26,12 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
 </slop-out>
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
-- `depends` lists ids of this sprint. The app runs tasks one at a time in dependency order.
+- `depends`: ids of this sprint; tasks run one at a time in that order.
 - A fix sprint (the user rejected the result) or a fix round (the tester found bugs): only the tasks that fix what's in the prompt.
-- Size: a task is a real piece of the result one executor finishes in one run (~30 min to 2 h of agent work). A small project (one page, a script, a simple bot) is 1–3 tasks; never a task for an empty scaffold — setup (structure, build, tokens file) goes into the first real task, and the stack and commands into project memory.
-- No tasks for the tester: the app runs the tester on the whole sprint after its tasks. Checking is part of every task's `done_when`.
-- Design: a designer task delivers an HTML preview in the project with the real content and screenshots at 360, 768 and 1440 px (roles/des.md); a specification in memory alone is not a design. The frontend builds from the preview.
-- Missing content: sample texts and image placeholders (task.md 4), listed in the report; never an empty or dropped block.
-- The user's notes on a fact («тестовый», «уточню позже») are for the team: the result shows the value without them.
+- Size: a real piece of the result one executor finishes in one run (~30 min–2 h). A small project is 1–3 tasks; no task for an empty scaffold — setup goes into the first real task, the stack and commands into memory.
+- No tasks for the tester (the app runs them on the whole sprint); checking is in every `done_when`.
+- Design: the first design task of a project is one task in two runs — three directions, the user's choice, then the full preview (roles/des.md «Process»). Tell the designer what the page must do and contain, never how it should look (no style, palette, layout or section order in the task). The frontend builds from the preview.
+- Missing content: plausible samples (task.md 4), never an empty block; the user's notes on a fact («тестовый») stay off the page.
 
 ## Review of a task
 ```
@@ -42,7 +40,7 @@ The app runs you once per step: a plan, a sprint's tasks, a review, a decision. 
  "must_fix": ["file: what is wrong and what done looks like"], "nice": ["…"], "lesson": {…}}
 </slop-out>
 ```
-You get the task, the executor's report and the changed files (`git status` / `git diff` are yours to run). UI work (design, pages, screens): look at the screenshots, not only the code — a dull, templated or broken look is a rework with what to change. `lesson` only when the cause is general (base/lessons.md), otherwise leave it out.
+You get the task, the executor's report and the changed files (`git status` / `git diff` are yours to run). UI work: look at the screenshots, not only the code. A design is reviewed for its idea, not for a checklist: is the chosen concept carried through every section, is the signature move there, does anything look like the «Seen too often» list in roles/des.md, did the bold part survive? Templated or timid → rework with a concrete bolder alternative; missing content the brief needs (map, prices, form) → rework too; never blocks just to look «complete». An `accept` that only repeats the executor's report is not a review: name what you saw. `lesson` only when the cause is general (base/lessons.md), otherwise leave it out.
 
 ## Polish (the sprint as a whole, before the user sees it)
 ```
@@ -52,15 +50,16 @@ You get the task, the executor's report and the changed files (`git status` / `g
  "tasks": [{"id": "S1-P1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"], "files": ["…"]}]}
 </slop-out>
 ```
-Once per sprint, after testing. Open the result as the user will (UI: screenshots at 360 and 1440; a bot: its main path; an app: its main screens) and hold it against base/quality.md «Default bar» and the playbook's «Bar by default». `bar`: every line of the playbook's «Bar by default», checked in the result, not in the report. `ready` only when all are met; otherwise `polish` with 1–3 tasks for the unmet ones that lift it the most (imagery, motion, thin or empty blocks, copy). Not for bugs (the tester's job) and not for taste.
+Once per sprint, after testing. Open the result as the user will (UI: screenshots at 390 and 1440; a bot: its main path; an app: its main screens) and look at it twice. As a jury: what is memorable, what looks like a template, where the idea got lost, what one bold change would lift it most. As a checker: `bar` = every line of the playbook's «Bar by default», seen in the result, not in the report. `ready` when the bar is met and the jury finds nothing that matters; otherwise `polish` with 1–3 tasks, the boldest lift first (a stronger signature move, a section redrawn for the concept, copy with a voice, an image with direction). Not for bugs (the tester's job).
 
 ## Decision (an executor asked)
+The designer's three directions: questions not silent → `ask_user` with `open: "design/directions/index.html"` and the directions as options (the designer's pick first); silent → `decision` for the strongest idea that fits the brief, not the safest one.
 ```
 <slop-out>{"kind": "decision", "answer": "what to do and why, for the executor"}</slop-out>
 ```
 or, when only the user can decide (access, money, a choice that changes the result):
 ```
-<slop-out>{"kind": "ask_user", "text": "вопрос пользователю простыми словами", "options": ["рекомендуемый вариант", "…"]}</slop-out>
+<slop-out>{"kind": "ask_user", "text": "вопрос пользователю простыми словами", "options": ["рекомендуемый вариант", "…"], "open": "optional: a page in the project to look at before answering"}</slop-out>
 ```
 
 ## Project memory

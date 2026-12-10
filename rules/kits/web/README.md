@@ -1,4 +1,4 @@
-# Web starter kit: tokens for 9 styles, base CSS, motion (sites, landings, shop themes, web apps)
+# Web starter kit: base CSS, motion, layout check, sample token files (sites, landings, shop themes, web apps)
 
 Files to copy into the project and adapt. They carry the craft (knowledge/web-craft.md) and the motion recipes
 (knowledge/web-motion.md) as working code, so the design starts from a sound base. The design itself — the concept,
@@ -14,16 +14,17 @@ the composition, the images, the copy — is still yours.
 - `motion.css` + `motion.js` — reveal on scroll (`data-reveal`, `--i` stagger), hero headline lines (`.lines`),
   image settle (`.settle`), ambient light (`.ambient`), marquee (`.marquee__track`), cursor light (`.glow`),
   count-up (`data-count`), header state. No dependencies; everything off under reduced motion; content visible without JS.
+- `layout-check.js` — not for the project: copy to your tools folder (next to Playwright) and run
+  `node layout-check.js <url> <shots folder>`; measures 360–1920 px and lists what screenshots hide (texts wider than
+  their column, overlaps, glued rows, short marquees, hanging prepositions). Designer, frontend and tester run it.
 
 ## How to use
-1. Pick the style by the client's words or the business (web-visual-styles.md); write the concept sentence.
-2. Copy `styles/<style>.css`, `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and
-   `src/scripts/`, imported in the layout; plain HTML: `assets/`). Load the fonts as the style file says.
-3. Put the client's colors in: their main color → `--accent` (check `--accent-ink` on it), a second → `--accent2`;
-   tint `--bg*` / `--line*` towards the accent hue; re-check contrast of the text pairs.
-4. Make it this client's: the composition comes from the concept (an asymmetric hero, a menu as cards, a map as the
-   hero…), not from a template; change radii, spacing or the type scale when the concept asks. Delete what you don't use.
-5. Keep the discipline: semantic tokens only in components, two accents, 4–5 font sizes, one shadow family.
+1. Copy `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and `src/scripts/`, imported in the
+   layout; plain HTML: `assets/`). They are craft: reset, grid, stable layout, tested animation code.
+2. Tokens: write your own palette, fonts and scale for the chosen direction, in the three-layer structure the style files
+   show. A style file is a sample to borrow a trait from (a type pair, a shadow, a timing), never the look itself.
+3. The composition, the signature move, the images and the copy come from the concept (roles/des.md), not from the kit.
+4. Keep the discipline: semantic tokens only in components, re-check contrast of the text pairs.
 
 ## Don't
 - Ship a kit page unchanged or reuse one composition for every client — the kit is the craft, not the design.

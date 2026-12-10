@@ -4,7 +4,7 @@ verified: imported 2026-12-09
 sources: Material Design 3 and Apple Human Interface Guidelines (public guidance, restated); Expo docs (haptics, splash, icons, reanimated); own design system discipline (web-craft.md)
 
 ## Style
-- Pick the style as for the web (web-visual-styles.md: client words → style, else the product), then translate it: tokens in one `theme.ts` (colors light + dark, type scale, spacing 4/8, radius, elevation, motion durations); components read only the theme.
+- The look comes from the designer's chosen direction (roles/des.md: three directions, the user picks), translated to native: tokens in one `theme.ts` (colors light + dark, type scale, spacing 4/8, radius, elevation, motion durations); components read only the theme.
 - Type: system font (SF / Roboto) for the body is fine and fast; one display face with Cyrillic for titles and numbers when the style needs character (loaded with `expo-font`). Body 16–17, secondary 14–15, titles 22–34; Dynamic Type / font scale respected (layouts survive 130 %).
 - Color: a calm base, the accent for the main action and the current tab; dark theme designed, not inverted (surfaces lighten with elevation).
 

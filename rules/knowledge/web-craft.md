@@ -1,13 +1,13 @@
 # Craft: what makes a web UI look finished and expensive
-applies_to: any web UI after the style is picked (web-visual-styles.md); tokens, type, space, depth, details
+applies_to: any web UI once the direction is chosen (roles/des.md); tokens, type, space, depth, details — techniques, not a style
 verified: imported 2026-12-09
 sources: AI Slop design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, glows, motion, layout stability); MDN (clamp, color-mix)
 
 ## Rules
 1. **Tokens in three layers**: primitives (`--brand-500`, `--sand-100`) → semantic (`--bg`, `--bg-2`, `--text`, `--text-2`, `--text-3`, `--line`, `--accent`, `--accent-ink`, `--accent2`, `--shadow`, `--elev-1..3`) → scales (type, space, radius, motion). Components use semantic tokens only; a new color first becomes a token.
 2. **Two accents at most.** The accent marks the one main action per screen; the second accent is light or highlight. Neutrals are tinted towards the accent hue (never pure grey `#888`).
-3. **Type scale**: ratio 1.2–1.333; display `clamp(40px, 6vw, 88px)`; body 16–18 px (17–18 at 1440 — small body text on a big screen is the most common «cheap» tell); line length 60–75ch; headings line-height 1.05–1.15 (Cyrillic caps: ≥ 1.0 — the tails of Д, Ц, Щ and the breve of Й touch the next line below that; check on the screenshot), body 1.5–1.65; Russian typography: «», —, non-breaking spaces after short words.
-4. **Space**: a 4/8 px step; sections `padding-block: clamp(64px, 10vw, 160px)`; container 1200–1320 px with side padding `clamp(16px, 5vw, 64px)`. At 1440 nothing floats: the hero fills 80–100vh, blocks use the grid (12 columns), empty areas are intentional, not leftovers.
+3. **Type scale**: ratio 1.2–1.333; display `clamp(40px, 6vw, 88px)`; body 16–18 px (17–18 at 1440 — small body text on a big screen is the most common «cheap» tell); line length 60–75ch; headings line-height 1.05–1.15 (Cyrillic caps: ≥ 1.0 — the tails of Д, Ц, Щ and the breve of Й touch the next line below that; check on the screenshot), body 1.5–1.65; Russian typography: «», —, non-breaking spaces after one- and two-letter words (`В&nbsp;состоянии`). **A display size must fit its column at every width**: the column stops at the container, `vw` doesn't — cap the clamp so the longest word fits at 1920 and at 360 (or size in `cqi` of the column).
+4. **Space**: a 4/8 px step; sections `padding-block: clamp(64px, 10vw, 160px)`; container 1200–1320 px with side padding `clamp(16px, 5vw, 64px)`. At 1440 nothing floats: the hero fills 80–100vh, blocks use the grid (12 columns), empty areas are intentional, not leftovers. The last row of a section keeps the section's padding to the next block (a hero's bottom row glued to a marquee is the classic miss).
 5. **Depth**: 2–3 elevation levels. Shadows are tinted with the background hue and pressed to the element: `0 10px 30px -12px color-mix(in oklab, var(--accent) 25%, transparent)`, blur ≤ 28 px, negative spread. Glows are compact: dots `0 0 8px` the color at 60 %. No pure-black shadows, no big grey blur.
 6. **Radius** from the style, one scale (`--r-sm`, `--r`, `--r-lg`), consistent everywhere; pills only for tags and dots.
 7. **Lines**: 1 px hairlines in `--line` (low contrast), a stronger `--line-2` for active; borders separate, they don't decorate.

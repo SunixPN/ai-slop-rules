@@ -14,7 +14,7 @@ sources: anthropics/skills frontend-design (Apache-2.0); Owl-Listener/inclusive-
 8. Copy is design: user's words not system words ("notifications", not "webhook config"); buttons say what happens ("Save changes"); the same action keeps its name through the flow (Publish → "Published"); errors say what happened and how to fix it, never apologize or stay vague; sentence case; real content, not lorem ipsum.
 
 ## Generated-look tells (avoid unless the brief asks for them)
-- cream background + serif display + terracotta accent; near-black + one acid-green/vermilion accent;
+- cream background + serif display + terracotta accent; near-black + one acid-green/vermilion accent; text left + photo in an arch right;
 - identical rounded cards with the same soft grey shadow, one radius everywhere, gradient washes;
 - ALL-CAPS tracked eyebrow above every heading, "A · B · C" meta strings, "→" on every link, one italic/colored word in a headline;
 - fade-and-slide-up on every section, hover lift on every card; purple "AI" gradients.

@@ -16,7 +16,7 @@ Use when the user names a CMS, needs to edit content themselves, or needs a shop
 - A short guide in Russian: how to log in, edit pages, add products or posts. Lowie hands it over at acceptance.
 
 ## Bar by default
-- A theme in the business's own style from the web kit (wordpress-theme-craft.md, bitrix-template-craft.md), not a default theme with a logo; demo content: 3–5 pages, posts or products with photos.
+- A theme from the designer's chosen direction (roles/des.md; wordpress-theme-craft.md, bitrix-template-craft.md), not a default theme with a logo; demo content: 3–5 pages, posts or products with photos.
 - Shop by shop-ux.md: categories, cards with one photo ratio, sticky buy on phones, one-page checkout, a test order passes, emails in the shop's style.
 - A tidy admin: unused menus and plugins hidden or removed, the user's role sees only what they edit.
 

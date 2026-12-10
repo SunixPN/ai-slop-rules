@@ -32,7 +32,7 @@ What a good result needs, by impact:
 2. Audience: who uses it, on what devices.
 3. Core features: must-have vs nice-to-have.
 4. Content: are there texts, photos, logo, prices, or do we create them.
-5. Look: style, references, brand colors, sites they like or dislike.
+5. Look and character: the feeling the brand should give, what makes it different, references, brand colors, what it must not look like. No hints and the depth allows a question → one look question: 3–4 moods that differ a lot (with palettes), not variations of the obvious one for the business.
 6. Integrations: payments, CRM, Telegram, email, maps, analytics.
 7. Access and launch: domain, hosting or server, accounts we will need.
 8. Languages.
@@ -77,7 +77,7 @@ brief:
   must: [ … ]
   nice: [ … ]
   content: {texts: user|we, images: user|we|copy-from:<url>, logo: user|we}
-  look: {words: [ the user's own words about the look, verbatim ], style: …, references: [ … ], avoid: [ … ]}
+  look: {words: [ the user's own words about the look, verbatim ], feel: one sentence on the feeling and the character (in silent mode yours, specific to this client, never «уютно и современно»), different: what sets them apart, references: [ … ], avoid: [ … ]}
   integrations: [ … ]
   access: {domain: …, hosting: …, accounts: [ … ]}   # names only, never secrets
   languages: [ru]

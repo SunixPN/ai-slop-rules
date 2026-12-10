@@ -5,7 +5,7 @@ sources: developer.wordpress.org Theme Handbook (theme.json v3, patterns, style 
 
 ## Steps
 1. Scaffold `wp-content/themes/<slug>/`: `style.css` (theme header), `theme.json`, `functions.php`, `templates/` (index, front-page, page, single, archive, 404; shop: archive-product, single-product, page-cart, page-checkout), `parts/` (header, footer), `patterns/`, `assets/` (fonts, css, js, images).
-2. Tokens → `theme.json` (version 3) from the chosen kit style (kits/web/styles/<style>.css):
+2. Tokens → `theme.json` (version 3) from the design's tokens file (the chosen direction, roles/des.md):
    - `settings.color.palette`: bg, bg-2, bg-3, text, text-2, text-3, line, accent, accent-ink, accent2 (slugs = token names); `defaultPalette: false`, `custom: false` so editors stay on brand.
    - `settings.typography.fontFamilies` with `fontFace` pointing at local `assets/fonts/*.woff2` (Cyrillic subsets; no Google request); `fontSizes` with `fluid` min/max from the kit scale; `defaultFontSizes: false`.
    - `settings.spacing.spacingSizes` (the 4/8 scale, `--wp--preset--spacing--40`…), `settings.layout.contentSize` 720px and `wideSize` 1240px.

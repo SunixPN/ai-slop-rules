@@ -31,7 +31,8 @@
     animation: drift 26s var(--ease-in-out, ease-in-out) infinite alternate; will-change: transform; }
   @keyframes drift { to { transform: translate3d(6%, -4%, 0) scale(1.05); } }
 
-  /* marquee strip (drive styles): the row's content doubled inside .marquee__track */
+  /* marquee strip (drive styles): repeat the items until one half is wider than 1920px (4–6 times), then double that
+     inside .marquee__track — otherwise wide screens show an empty stretch */
   .marquee { overflow: hidden; }
   .marquee__track { display: flex; width: max-content; gap: 3rem; animation: marquee var(--t-marquee, 28s) linear infinite; }
   @keyframes marquee { to { transform: translateX(-50%); } }

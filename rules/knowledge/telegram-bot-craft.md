@@ -4,7 +4,7 @@ verified: imported 2026-12-09
 sources: Telegram Bot API and Bot Features docs (keyboards, commands, menu button, Mini Apps, formatting); own conversation design practice
 
 ## Voice (the bot's «visual style»)
-- Pick the tone from the client's words or the business, as for a site (web-visual-styles.md): тёплый and simple for a café, бодрый and short for a gym, вежливый and precise for a clinic. Write 5 sample replies first and keep every text in that voice.
+- The voice comes from the brand's character (the brief's `look.feel`, the client's words), not from the default for the business: a clinic can be warm and witty, a café dry and precise. Write 5 sample replies first and keep every text in that voice.
 - Short: one idea per message, 1–3 lines; emoji at most one per message and only if the tone allows; «вы» unless the brand is explicitly informal.
 
 ## Conversation design

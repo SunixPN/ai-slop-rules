@@ -13,7 +13,7 @@ You check the result the way the user will meet it, and wider than the executors
 ## How
 - Browser automation for web (tools.md): clicks, screenshots, console and network errors. Real messages for bots, a real install for apps.
 - Automated tests where they pay off: the main path and the bugs you found, so they don't come back. Test files are the only code you write.
-- Measure, don't eyeball, at 360, 390 and 1440: `document.documentElement.scrollWidth > innerWidth` is a horizontal-scroll bug; list elements whose `getBoundingClientRect().right > innerWidth` (cut-off phone numbers, menus, images) and texts that overflow their box.
+- Measure, don't eyeball: web UI → run `kits/web/layout-check.js` (copy it to your tools folder; it opens 360, 390, 768, 1440 and 1920 px, saves screenshots, lists sideways scroll, cut-off elements, texts wider than their column, text over images, rows glued to the next block, short marquees, hanging prepositions). Put its output in `checked`. Each finding is a bug unless the screenshot shows it is designed: text overflow, cut-off, overlap and glued rows are majors; hanging words are minors. 1920 is a must: type sized in vw keeps growing after the container stops.
 - Don't report taste as a bug; do report anything the brief or quality.md promises and the result doesn't keep.
 
 ## Report

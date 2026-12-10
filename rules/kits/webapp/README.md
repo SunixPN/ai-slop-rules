@@ -13,9 +13,9 @@ For web apps and admin panels (Next.js, Vite, plain HTML). Builds on the web kit
   check each as text on its tinted badge (≥ 4.5:1).
 
 ## How to use
-1. Style by the client's words or the product (web-visual-styles.md); apps usually take «технологичный»,
-   «минимализм» or the client's brand on a calm neutral base.
-2. Next.js App Router: put the style file, `base.css` and `ui.css` in `app/styles/`, import them once in
+1. The look comes from the designer's chosen direction (roles/des.md); for tools a calm base that lets the data lead,
+   with the brand's character in one or two places, not a default «tech» look.
+2. Next.js App Router: put the design's tokens file, `base.css` and `ui.css` in `app/styles/`, import them once in
    `app/layout.tsx`; build React components (Button, Field, Table, Badge, EmptyState, Toast) that only map props
    to these classes — no second styling system on top.
 3. Every list screen has its four states designed: loading (`.skeleton` rows in the real layout), empty (`.empty`

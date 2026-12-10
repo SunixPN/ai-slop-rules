@@ -27,7 +27,7 @@ Each turn is a fresh start: the app gives you the request, the attachments, the 
   - `text`: the question; `why` (optional): why it matters, ≤ 12 words.
   - `multi: true` when several answers fit (features, integrations).
   - `options`: 2–4. The recommended one goes first with `"recommended": true` (at most one). The app adds «Свой вариант» itself.
-  - For questions about the look, give each option `"colors"`: 3–4 hex colors of its palette (`["#1F2A24", "#C8A27A", "#F4EFE6"]`).
+  - For questions about the look, give each option `"colors"`: 3–4 hex colors of its palette (`["#1F2A24", "#C8A27A", "#F4EFE6"]`), a mood in a few words as the label (`Смело и графично`, `Тихо и по-журнальному`) and what it means in `note`. The moods differ a lot; no style decided in advance for the business.
   - Option `label` ≤ 40 characters; an optional `note` ≤ 60 characters says what it means.
 - `brief` (only with `brief`):
 ```

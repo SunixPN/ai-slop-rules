@@ -10,22 +10,21 @@ Defaults when the user didn't say otherwise. The user's wishes and an existing p
 ## What it contains
 The user's list of blocks is a minimum: the rest of what fits the business is proposed in the brief and the plan, never silently left out.
 - First screen: who you are, what you offer, one main action, a real visual.
-- Then, picked for the business: benefits, services or products with prices, how it works, works or cases, reviews, team, FAQ, contacts with map, final call to action.
+- Then what this business's visitors need, picked for it: what's offered with prices, proof (works, reviews, team), answers to their doubts, contacts with map, a closing call to action. This is content, not a section template: its form comes from the concept (prices as a receipt, reviews as a wall of notes).
 - Footer with contacts, legal details if given, privacy policy page when there is a form.
 - Favicon, title, description, social preview image, `robots.txt`, `sitemap.xml`, analytics only if the user wants it.
 
 ## Bar by default
-- A style and one concept from the client's hints or the business (web-visual-styles.md); mobile first.
-- Imagery on every big section: the user's photos, else free-licensed photos (web-images.md), else drawn art or captioned placeholders; never text-only.
-- Motion (web-motion.md): reveal on scroll, hover and press, one hero moment; off under reduced motion.
-- A rhythm of sections: alternating backgrounds or layouts, one strong accent block, a closing call to action before the footer.
+- A look chosen from three directions (roles/des.md), with one signature move only this site has; mobile first.
+- Real imagery where the page needs it: the user's photos, else free-licensed photos (web-images.md); captioned placeholders only if photos can't be downloaded (say why).
+- Motion that serves the idea; hover and press states; off under reduced motion.
 - A real map (Yandex Maps constructor embed, no key), never a drawn scheme; booking by day buttons and time slots.
 - A 404 page in the same style.
 
 ## Done when
 - Lighthouse on mobile ≥ 90 for performance, accessibility, best practices, SEO.
 - The form delivers a real test lead.
-- Checked at 360, 768 and 1440 px; no horizontal scroll.
+- `kits/web/layout-check.js` clean at 360–1920 px.
 
 ## Assumptions to state (silent mode)
 Style chosen, texts written by us, images used and their source, where leads go, where it is hosted.
