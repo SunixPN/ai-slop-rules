@@ -16,6 +16,7 @@
 - Code reads secrets from the environment. `.env` and key files are in `.gitignore` from the first commit; ship `.env.example` with empty values.
 - Scan staged changes for secrets before every commit. If a secret got into git history, tell the tech lead (critical).
 - Check a secret works by using it, never by printing it.
+- A password you create (a CMS admin, a database, a test account): the app keeps it. Add `"secrets": [{"key": "ADMIN_PASSWORD", "label": "Пароль админки", "value": "…"}]` to your <slop-out>; the app moves it to the keychain, strips it from your answer and gives it to later runs as env `SLOP_ADMIN_PASSWORD`. Your prompt lists the project's secrets by name.
 - Don't send project code or user data anywhere the task doesn't need (pastebins, online formatters, analytics you added on your own).
 
 ## Confirmations: exactly two

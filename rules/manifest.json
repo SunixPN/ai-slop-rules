@@ -32,7 +32,7 @@
     "mode": ["eco", "balance", "max"],
     "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game"],
     "provider": ["claude", "codex", "gemini"],
-    "protocol": ["intake", "task", "lead"]
+    "protocol": ["intake", "task", "lead", "handover"]
   },
   "protected": ["base/security.md", "manifest.json"],
   "budgets": {
