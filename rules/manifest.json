@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "app_contract": 2,
   "about": "How an agent's instructions are assembled. Order is fixed so the prompt prefix stays stable and gets cached. Budgets are in bytes: the learning pipeline must compress or replace rules to stay within them, never just append.",
   "assemble": [
     "base/security.md",
@@ -13,6 +14,7 @@
     "protocols/{protocol}.md",
     "modes/ask.md#{ask}",
     "modes/quality.md#{mode}",
+    "playbooks/_common.md",
     "playbooks/{type}.md",
     "providers/{provider}-cli.md"
   ],
@@ -30,7 +32,7 @@
   "settings": {
     "ask": ["silent", "important", "full"],
     "mode": ["eco", "balance", "max"],
-    "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game"],
+    "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game", "bugfix-legacy", "migration-upgrade", "parser-automation"],
     "provider": ["claude", "codex", "gemini"],
     "protocol": ["intake", "task", "lead", "handover"]
   },
@@ -46,6 +48,8 @@
     "roles/*.md": 7500,
     "modes/*.md": 2000,
     "protocols/*.md": 6000,
+    "playbooks/landing.md": 2600,
+    "playbooks/game.md": 3300,
     "playbooks/*.md": 2200,
     "providers/*.md": 2000,
     "knowledge/*.md": 6000

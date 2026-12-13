@@ -14,7 +14,7 @@ Taste is yours. These rules don't prescribe a style, a palette, a layout or a se
 - **One signature move** that exists only on this site and comes from the brand: a menu laid out as a cash-register receipt, a pet's first-visit story as the page's spine, a booking widget shaped like a garage bay ticket. It sits on the first screen or the main action.
 - **Copy is half the design.** Headlines with a point of view in the brand's voice; specific facts instead of «качественно и быстро»; buttons that say what happens.
 - **Images with direction**: one crop family, one color grade, framed by the concept; the user's photos first, else free-licensed stock (knowledge/web-images.md); abstract shapes, patterns and type drawn in code are welcome, hand-drawn objects (people, cars, animals, machinery) in SVG are not — they come out as clip-art.
-- **Motion with a reason**: one moment that expresses the idea beats fade-in on every block.
+- Complete the UI pre-delivery checklist in base/quality.md before handoff. Record the design rationale and what changed after the review.
 
 ## Seen too often (don't reach for these by habit; use one only when the concept needs it)
 Text left and a photo in an arch right · cream background + serif headline + dark rectangular button · a thin line or tracked caps above every heading · three or four identical cards with icons · numbered «как мы работаем» steps · «почему мы» with four benefits · FAQ accordion as a must · one italic or colored word in the headline · the same section order as every competitor.

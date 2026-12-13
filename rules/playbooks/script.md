@@ -1,6 +1,9 @@
 # Playbook: script or automation
 
-## Stack
+## Sprint plan
+- Prove the output with a real sample, then add the launcher and failure handling.
+
+## Architecture rules
 - Python 3 by default (Node when the job is web-heavy or the user's environment is JS). Dependencies pinned.
 - Configuration in a file or environment variables, secrets in the keychain or `.env` (gitignored).
 - Windows-friendly: a `run.bat` / `run.ps1` launcher next to the script; scheduling via Task Scheduler or cron if the brief needs it.
@@ -11,10 +14,13 @@
 - README in Russian: what it does, how to run, how to configure.
 
 ## Bar by default
-- Clear Russian progress (a progress bar for long jobs), a short summary at the end with what changed and where the result is.
-- A dry run shown by default for anything destructive; a ready-made launcher and schedule example.
+- [script-feedback] Clear Russian progress (a progress bar for long jobs), a short summary at the end with what changed and where the result is.
+- [script-safety] A dry run shown by default for anything destructive; a ready-made launcher and schedule example.
 
-## Done when
+## Pitfalls
+- Check input boundaries and reruns before enabling writes or scheduling.
+
+## Done Criteria
 - Runs on real sample input and gives the expected result; re-running doesn't break anything.
 
 ## Assumptions to state (silent mode)

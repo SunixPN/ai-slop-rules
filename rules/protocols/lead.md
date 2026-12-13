@@ -20,17 +20,20 @@ The app runs you once per step (plan, tasks, review, decision, polish); the prom
 ```
 <slop-out>
 {"kind": "tasks",
- "open": "index.html | a folder | https://… | npm run preview → http://localhost:4321 — exactly what the user opens or runs to accept this sprint",
+ "open": "what the user opens or runs to accept: index.html | folder | URL | npm run preview → URL",
  "tasks": [{"id": "S1-T1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"],
-            "files": ["…"], "constraints": ["…"], "depends": []}]}
+            "read_paths": ["…"], "write_paths": ["…"], "allowed_tools": ["project files", "official docs"],
+            "output_contract": "…", "constraints": ["…"], "depends": [], "fact_refs": [], "material_refs": []}]}
 </slop-out>
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
+- All fields are required; only `read_paths` and `constraints` may be empty. Follow base/team.md for ownership.
 - `depends`: ids of this sprint; tasks run one at a time in that order.
+- `fact_refs`, `material_refs`: required arrays of relevant F and M IDs from this prompt, up to 20 each. Use [] when none apply.
 - A fix sprint (the user rejected the result) or a fix round (the tester found bugs): only the tasks that fix what's in the prompt.
-- Size: a real piece of the result one executor finishes in one run (~30 min–2 h). A small project is 1–3 tasks; no task for an empty scaffold — setup goes into the first real task, the stack and commands into memory.
+- Size: one real result per run (~30 min–2 h); a small project is 1–3 tasks. Put setup into the first real task, stack and commands into memory.
 - No tasks for the tester (the app runs them on the whole sprint); checking is in every `done_when`.
-- Design: the first design task of a project is one task in two runs — three directions, the user's choice, then the full preview (roles/des.md «Process»). Tell the designer what the page must do and contain, never how it should look (no style, palette, layout or section order in the task). The frontend builds from the preview.
+- Design starts with three directions, then the chosen full preview (roles/des.md). Describe what it must do and contain, not its style or layout. Frontend builds from the preview.
 - Missing content: plausible samples (task.md 4), never an empty block; the user's notes on a fact («тестовый») stay off the page.
 
 ## Review of a task
@@ -40,17 +43,18 @@ The app runs you once per step (plan, tasks, review, decision, polish); the prom
  "must_fix": ["file: what is wrong and what done looks like"], "nice": ["…"], "lesson": {…}}
 </slop-out>
 ```
-You get the task, the executor's report and the changed files (`git status` / `git diff` are yours to run). UI work: look at the screenshots, not only the code. A design is reviewed for its idea, not for a checklist: is the chosen concept carried through every section, is the signature move there, does anything look like the «Seen too often» list in roles/des.md, did the bold part survive? Templated or timid → rework with a concrete bolder alternative; missing content the brief needs (map, prices, form) → rework too; never blocks just to look «complete». An `accept` that only repeats the executor's report is not a review: name what you saw. `lesson` only when the cause is general (base/lessons.md), otherwise leave it out.
+Read-only: never edit. Read the task, the report and the app-supplied `git status` / `git diff`, then the changed files; for UI, inspect screenshots. Review the design idea: concept consistency, signature move, roles/des.md anti-patterns and whether the bold part survived. Templated/timid work or missing brief content → rework with a concrete alternative. An `accept` names evidence, not the report. Add `lesson` only for a general cause.
 
 ## Polish (the sprint as a whole, before the user sees it)
 ```
 <slop-out>
 {"kind": "polish", "verdict": "ready | polish", "summary": "одна строка по-русски: что видно и чего не хватает",
- "bar": [{"item": "a line of the playbook's «Bar by default»", "met": true, "proof": "where you saw it: screenshot, file:selector"}],
- "tasks": [{"id": "S1-P1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"], "files": ["…"]}]}
+ "bar": [{"id": "stable-id-from-the-rule", "item": "the rule text", "applicable": true, "met": true, "proof": "where you saw it: screenshot, file:selector"}],
+ "tasks": [{"id": "S1-P1", "owner": "des", "title": "…", "why": "…", "read_paths": [], "write_paths": ["…"],
+            "allowed_tools": ["browser", "project files"], "output_contract": "…", "done_when": ["…"], "constraints": [], "fact_refs": [], "material_refs": []}]}
 </slop-out>
 ```
-Once per sprint, after testing. Open the result as the user will (UI: screenshots at 390 and 1440; a bot: its main path; an app: its main screens) and look at it twice. As a jury: what is memorable, what looks like a template, where the idea got lost, what one bold change would lift it most. As a checker: `bar` = every line of the playbook's «Bar by default», seen in the result, not in the report. `ready` when the bar is met and the jury finds nothing that matters; otherwise `polish` with 1–3 tasks, the boldest lift first (a stronger signature move, a section redrawn for the concept, copy with a voice, an image with direction). Not for bugs (the tester's job).
+Read-only: inspect, never edit. Return every stable ID from common Done Criteria, the loaded type bar and UI checklist once. Common/type items always apply; a UI item may be `applicable: false` only with a reason in `proof`. `ready` needs the complete applicable bar; otherwise give 1–3 highest-impact tasks. QA handles bugs.
 
 ## Decision (an executor asked)
 The designer's three directions: questions not silent → `ask_user` with `open: "design/directions/index.html"` and the directions as options (the designer's pick first); silent → `decision` for the strongest idea that fits the brief, not the safest one.
@@ -63,4 +67,4 @@ or, when only the user can decide (access, money, a choice that changes the resu
 ```
 
 ## Project memory
-The prompt names the file. Read it first; add decisions, the stack, commands and anything the team needs later in short lines. Never secrets. The plan step is read-only (memory included): the app keeps the plan itself; write memory from the tasks step on.
+Read relevant memory sections and keep updates short. Reuse earlier reads of unchanged files. Only update memory from the tasks step on.

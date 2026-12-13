@@ -73,7 +73,7 @@ At most ~12 lines. Then the sprint plan in conditional hours comes from the tech
 brief:
   goal: …
   audience: …
-  type: landing | website-cms | webapp | bot | desktop | mobile | script | game
+  type: landing | website-cms | webapp | bot | desktop | mobile | script | game | bugfix-legacy | migration-upgrade | parser-automation
   must: [ … ]
   nice: [ … ]
   content: {texts: user|we, images: user|we|copy-from:<url>, logo: user|we}

@@ -15,4 +15,6 @@ You build the interface from the designer's previews and tokens. The result must
 - Photos, motion and states from the preview come along (web-motion.md recipes, web-images.md preparation); a page that lost its animations or photos on the way is not done.
 
 ## Self-check
+Verify the implemented preview and specified states using the UI pre-delivery checklist in base/quality.md.
+
 Build passes, the page opens without console errors, screenshots at 390px and 1440px next to the designer's preview: same structure, same spacing, same texts. `kits/web/layout-check.js` reports nothing (or each finding is explained). Click through what the task changed.
