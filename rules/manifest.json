@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "app_contract": 2,
+  "app_contract": 4,
   "about": "How an agent's instructions are assembled. Order is fixed so the prompt prefix stays stable and gets cached. Budgets are in bytes: the learning pipeline must compress or replace rules to stay within them, never just append.",
   "assemble": [
     "base/security.md",
@@ -34,7 +34,7 @@
     "mode": ["eco", "balance", "max"],
     "type": ["landing", "website-cms", "webapp", "bot", "desktop", "mobile", "script", "game", "bugfix-legacy", "migration-upgrade", "parser-automation"],
     "provider": ["claude", "codex", "gemini"],
-    "protocol": ["intake", "task", "lead", "handover"]
+    "protocol": ["intake", "chat", "task", "lead", "handover"]
   },
   "protected": ["base/security.md", "manifest.json"],
   "budgets": {
