@@ -1,6 +1,6 @@
 # Testing a web project end to end (Playwright + manual pass)
 applies_to: landings, sites, web apps; Node 18+ or Python 3.9+
-verified: imported 2026-12-09
+verified: imported 2026-12-09, updated 2026-12-13
 sources: anthropics/skills webapp-testing (Apache-2.0); addyosmani/agent-skills browser-testing-with-devtools (MIT); tugkanboz/awesome-cursorrules playwright (MIT); playwright.dev
 
 ## Steps
@@ -20,6 +20,11 @@ sources: anthropics/skills webapp-testing (Apache-2.0); addyosmani/agent-skills 
 
 ## Verify
 - `npx playwright test` green; HTML report (`npx playwright show-report`) and traces on failure (`trace: 'on-first-retry'`).
+
+## Flaky tests and Playwright 1.66 (released 2026-12-10)
+- Retry only known-transient errors (network timeout, 502 from the dev server): 1.66 retry rules match on the error message; check the exact option shape in the installed version's docs. Everything else fails at once and goes to the report as a bug. Keep `trace: 'on-first-retry'`.
+- Upgrading to 1.66 breaks quietly: aria snapshots gain `[required]` (re-record with `--update-snapshots` and review the diff); cookies added with `{ url }` get the RFC 6265 default path, so a login via `context.addCookies({ url })` sets `path: '/'` explicitly; an async `waitForFunction` predicate is now awaited.
+- `locateOnlyVisible: true` ignores hidden duplicates (mobile and desktop menus), but never turn it on in an old suite in the same change as the upgrade: existing locators start matching other elements.
 
 ## Pitfalls
 - Inspecting the DOM before the app finished rendering gives wrong selectors.

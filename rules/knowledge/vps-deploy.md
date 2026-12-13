@@ -14,7 +14,7 @@ sources: algans/skillgen vps-deploy (facts only); jmilinovich/vps-setup-skill (M
 
 ## 2. App runtime (choose one)
 - Docker: install from docs.docker.com (apt repository), `docker compose` plugin; the app in `/opt/<app>/` with `docker-compose.yml`, `.env` (600, not in git), `restart: unless-stopped`, healthchecks; ports bound to `127.0.0.1:<port>`, not 0.0.0.0.
-- Node without Docker: Node LTS from NodeSource or nvm, `pm2 start <entry> --name <app>`, `pm2 save && pm2 startup` (survives reboot).
+- Node without Docker: Node LTS from NodeSource or nvm, kept on its newest security release (a Node security release patched 17 CVEs on 2026-12-09; the same in the Docker base image and CI), `pm2 start <entry> --name <app>`, `pm2 save && pm2 startup` (survives reboot).
 - PHP sites (WordPress, Bitrix without BitrixVM): nginx + php-fpm (8.2/8.3) + MariaDB/MySQL; `mysql_secure_installation`; one DB user per site.
 - Python: venv + gunicorn/uvicorn under systemd (`Restart=always`).
 

@@ -6,7 +6,7 @@
 
 ## Architecture rules
 - Record stack versions, boundaries, and owners of shared contracts. Keep one authoritative definition per schema or token set.
-- Pin dependencies. Set timeouts on external calls, retry idempotent operations with backoff and deduplicate retried writes.
+- Pin dependencies and commit the lockfile; install from it (`npm ci`, `pnpm install --frozen-lockfile`). A bare `npm i <pkg>` takes the newest major (Hono 5, Phaser 4.3 in December 2026): name the major on purpose. Prefer releases older than a day (pnpm `minimumReleaseAge: 1440`) unless a security patch is the reason to update. Set timeouts on external calls, retry idempotent operations with backoff and deduplicate retried writes.
 
 ## Pitfalls
 - Check unfamiliar APIs against installed versions or official docs before relying on them.

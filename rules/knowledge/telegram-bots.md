@@ -1,6 +1,6 @@
 # Telegram bots: aiogram 3 (Python) or grammY (TypeScript), webhooks, payments, hosting
 applies_to: Bot API (check the current version), aiogram 3.x, grammY 1.x; VPS or any host with HTTPS
-verified: imported 2026-12-09
+verified: imported 2026-12-09, updated 2026-12-13
 sources: nyxandro/telegram-bot-development-skill (MIT); Aztech-1729/telegram-skills aiogram, javascript, payments-stars (facts only, no license); core.telegram.org/bots/api
 
 ## The owner's part
@@ -10,7 +10,8 @@ sources: nyxandro/telegram-bot-development-skill (MIT); Aztech-1729/telegram-ski
 - Check the current Bot API version and the installed library's support before using a method (changelog: core.telegram.org/bots/api-changelog); use documented names and limits, not remembered ones.
 - Token only on the server, in env; never in logs, client code or file URLs.
 - Delivery is at least once: handlers idempotent on `update_id`; side effects safe to repeat.
-- One consumer per token: polling OR webhook. Webhook: HTTPS, `secret_token` checked from the `X-Telegram-Bot-Api-Secret-Token` header, answer 200 fast, do the work after.
+- One consumer per token: polling OR webhook. Webhook: HTTPS, `secret_token` checked from the `X-Telegram-Bot-Api-Secret-Token` header, answer 200 fast, do the work after. The secret is 1–256 characters of `A-Z a-z 0-9 _ -` only.
+- Bot API 10.5 (2026-11-22): `getMe` returns `BotFullInfo` and some fields left `User`; 10.4 renamed `StoryAreaPosition` to `AreaPosition`. Confirm the pinned aiogram / grammY version supports what you call.
 - Set `allowed_updates` to what you handle (callback_query, my_chat_member… are opt-in for some setups).
 - Answer every callback query (`answerCallbackQuery`) and every message, errors included — silence looks broken.
 - Buttons over typed commands; edit the message in place for menus; confirm destructive actions; long texts split under 4096 chars; escape user text for the parse mode (or send without parse mode).
@@ -33,6 +34,8 @@ sources: nyxandro/telegram-bot-development-skill (MIT); Aztech-1729/telegram-ski
 ## Hosting
 - Small bot: polling under systemd/PM2/Docker on a VPS (vps-deploy.md). Webhooks need a domain with HTTPS on 443/80/88/8443.
 - Store data in SQLite/PostgreSQL, not in memory; log errors without tokens or personal data.
+- Hono under a webhook (Workers or Node): Hono 5 (2026-12-08) is ESM only, needs Node ≥ 22.12, moves runtime adapters to `@hono/*` and invalidates v4 signed cookies. Pin `hono@~4.13` in an existing project until its migration guide is done; a new project starts on 5. In v5 a thrown non-Error becomes a 500 and Telegram resends the update: catch inside the handler and still answer 200.
+- WebSocket servers on `ws` (bot panels, live admin): `ws` ≥ 8.23.0 (CVE-2026-140009, memory DoS through Ping floods); check the lockfile, not only package.json.
 
 ## Verify
 - A dedicated test bot (token from the owner) for live checks; every command and button answers; restart keeps FSM state; webhook `getWebhookInfo` shows no errors.

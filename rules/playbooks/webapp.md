@@ -4,7 +4,7 @@
 - Define contracts, build one end-to-end slice, then add the remaining flows.
 
 ## Architecture rules
-- Next.js (App Router, TypeScript), PostgreSQL with Drizzle ORM; SQLite for single-user or tiny apps.
+- Next.js (App Router, TypeScript) on the newest 16.5.x patch (security release 2026-12-15), PostgreSQL with Drizzle ORM; SQLite for tiny apps.
 - Auth only when the app needs accounts: email + password with sessions, or login via Telegram/Google if the audience fits.
 - Styling: own design tokens + CSS modules or Tailwind; accessible headless components when needed.
 - Use a server-only data layer with minimal DTOs. Validate server inputs, and check authentication and ownership in every protected action. Version DB migrations.

@@ -4,7 +4,7 @@
 - Prove the core verb, then add feedback, progression and device checks.
 
 ## Architecture rules
-- Browser game: TypeScript + Vite + Phaser 4 (game-web-engines.md; a project pinned to Phaser 3 stays on it; plain canvas for very small games, three.js for 3D). Light Unity only when the user asks for 3D or Unity.
+- Browser game: TypeScript + Vite + Phaser 4, pinned to `phaser@~4.2` until the project passes the 4.3 checklist below (game-web-engines.md; a project pinned to Phaser 3 stays on it; plain canvas for very small games, three.js for 3D). Light Unity only when the user asks for 3D or Unity.
 - Art drawn in code or as SVG / pixel art made by the team; sounds generated or free-licensed with the source noted.
 - Original game: same genre or mechanics as a known game is fine; the user's own design always wins.
 - Separate boot, menu, gameplay and results. Put portal ads, saves and lifecycle behind an adapter.
