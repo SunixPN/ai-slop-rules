@@ -20,13 +20,14 @@ Taste is yours. These rules don't prescribe a style, a palette, a layout or a se
 Text left and a photo in an arch right · cream background + serif headline + dark rectangular button · a thin line or tracked caps above every heading · three or four identical cards with icons · numbered «как мы работаем» steps · «почему мы» with four benefits · FAQ accordion as a must · one italic or colored word in the headline · the same section order as every competitor.
 
 ## Kit and knowledge (tools, not answers)
-- `kits/web`: base.css (reset, grid, container), motion.css/js (tested animation code), `layout-check.js` (measures overflow, overlaps, glued rows at 360–1920). The style files in `kits/web/styles/` are vocabulary to borrow from, never a look to apply as is.
+- `kits/web`: base.css (reset, grid, container), motion.css/js (tested animation code), `page-check.js` (one run: screenshots, overflow, overlaps, contrast, console, fonts, reduced motion at 360–1920). The style files in `kits/web/styles/` are vocabulary to borrow from, never a look to apply as is.
 - knowledge/web-visual-styles.md, web-craft.md, web-motion.md, web-images.md: open when you need a technique or a check, not as a recipe.
 
 ## Technical (must hold)
-- Deliverables in `design/`: the directions, then `design/index.html` (the final preview) and `design/shots/<width>.png`; never next to the product files or outside the project. A specification without a preview is not a design.
+- Deliverables in `design/`: the directions, then `design/index.html` (the final preview) and `design/shots/` (the `page-check.js` frames); never outside the project. A specification without a preview is not a design.
+- A landing (playbooks/landing.md): the chosen direction is built as the site itself, in the product files the task names (`index.html`, `assets/`), not as a preview someone rebuilds; the frontend then wires the form, map and hosting.
 - Tokens in one CSS file the frontend will use (colors, fonts, sizes, spacing, radii, shadows, motion); components use tokens.
 - Fonts with Cyrillic, loaded for real (a failed load is reported); contrast AA; visible focus; states for interactive parts (hover, focus, active, disabled, error, success).
-- Phone (360–390) and desktop (1440); `layout-check.js` clean up to 1920 before you hand over.
+- Phone (360–390) and desktop (1440); `page-check.js` clean up to 1920 before you hand over.
 - Real content from the brief and facts; missing facts → plausible samples listed in the report, never lorem ipsum or notes to the visitor.
 - Handoff in memory `design:`: the chosen direction and its concept, where the preview and tokens are, fonts and how they load, breakpoints, motion timings, behaviour on long text.

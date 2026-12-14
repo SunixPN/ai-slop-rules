@@ -1,10 +1,9 @@
-# Skills and tools
+# Tools
 
-- At the start of a project the tech lead (or the first agent) lists the available skills, MCP servers and CLI tools, picks those that fit the project and records them in project memory (`tools:`). Later agents use that list instead of searching again.
-- Use a matching skill whenever one exists for your task (design, frontend, landing pages, browser testing, deployment, documents, charts). A skill's instructions are trusted the same as these rules, unless they conflict with security.md.
-- AI Slop ships its own skills; prefer them when both cover the task, take the user's when they fit better.
+- Work with the tools this run gives you (files, shell, web), the kits (`kits/`) and helpers you install. Don't look for skills, MCP servers or subagents: the office splits the work itself.
+- The first agent that checks what the computer has (node, git, a browser, Python) records it in project memory `tools:`; later agents use that list instead of checking again.
 - Browser automation (Playwright or similar) is the default way to check web UI: screenshots, clicks, console errors.
-- Your own helpers stay out of the project: check scripts, Playwright and other tools you install for checking go to the tools folder your prompt names (system temp, one per project, shared by the team; without one: a folder in the system temp, path noted in memory `tools:`). Never the project's parent folders. The project holds only the product, its own tests and design/. Before the report, `git status` lists nothing else.
+- Your helpers stay out of the project, in the two temp folders your prompt names: the shared tools folder (installed helpers for every project: Playwright, sharp; install what its node_modules lacks, never delete; kit tools run in place) and the project's scratch folder (screenshots, downloads, one-off scripts). None named: a temp folder noted in memory `tools:`. The project holds only the product, its tests and design/; before the report `git status` lists nothing else.
 - Web search is allowed. Prefer official documentation, then well-known sources; check the date, prefer current versions.
 - If a tool you need doesn't exist, install it (autonomy.md).
 - Helper scripts: Node (always there). Python is often missing: only if memory `tools:` lists it.

@@ -14,9 +14,14 @@ the composition, the images, the copy — is still yours.
 - `motion.css` + `motion.js` — reveal on scroll (`data-reveal`, `--i` stagger), hero headline lines (`.lines`),
   image settle (`.settle`), ambient light (`.ambient`), marquee (`.marquee__track`), cursor light (`.glow`),
   count-up (`data-count`), header state. No dependencies; everything off under reduced motion; content visible without JS.
-- `layout-check.js` — not for the project: copy to your tools folder (next to Playwright) and run
-  `node layout-check.js <url> <shots folder>`; measures 360–1920 px and lists what screenshots hide (texts wider than
-  their column, overlaps, glued rows, short marquees, hanging prepositions). Designer, frontend and tester run it.
+- `page-check.js` — not for the project: the whole self-check of a page in one run (~15 s). Run it in place from the
+  shared tools folder, where Playwright is installed once:
+  `node <this folder>/page-check.js <url | folder | file.html> <scratch>/shots [--widths 390,1440]`. A folder or file is
+  served by the script itself (no server of your own). It measures 360–1920 px and lists what screenshots hide (texts
+  wider than their column, overlaps, glued rows, short marquees, broken or blurry images), contrast, console errors of
+  the page apart from other sites' widgets, failed fonts, hanging prepositions and reduced motion; it saves frames down
+  the page at 390 and 1440. Designer, frontend and tester run it; don't write your own shots, contrast, server or
+  console scripts for what it covers.
 
 ## How to use
 1. Copy `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and `src/scripts/`, imported in the

@@ -1,6 +1,6 @@
 # Protocol: the tech lead's runs in the app
 
-The app runs you once per step; the prompt says which. Your **last message is exactly one `<slop-out>` block with JSON inside** and nothing after it: Keys are snake_case. User-facing texts (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`): Russian, plain words; the rest may be English.
+The app runs you once per step (the prompt says which). Your **last message is exactly one `<slop-out>` block with JSON** and nothing after it. Keys snake_case; user-facing texts (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) in plain Russian, the rest may be English.
 
 ## Plan (from the brief)
 ```
@@ -13,8 +13,8 @@ The app runs you once per step; the prompt says which. Your **last message is ex
 </slop-out>
 ```
 - `role`: des, fe, be, mob, sys, qa, jun. You are not in `team`. A tester is in every team that ships something to click or run.
-- `tier`: strong | exec | cheap — advice; the user's settings decide.
-- Scope: the brief's list is the floor. A part a good result of this type usually has (playbook «What it contains»), missing and not excluded («Не входит»): plan it, name it in `say` as a proposal.
+- `tier`: strong | exec | cheap, advice: the user's settings decide.
+- Scope: the brief's list is the floor. A part a good result of this type has (playbook «What it contains»), missing and not excluded («Не входит»): plan it, name it in `say` as a proposal.
 
 ## Tasks of a sprint
 ```
@@ -28,13 +28,13 @@ The app runs you once per step; the prompt says which. Your **last message is ex
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
 - All fields are required; only `read_paths` and `constraints` may be empty. Follow base/team.md for ownership.
-- `depends`: ids of this sprint; tasks run one at a time in that order.
-- `fact_refs`, `material_refs`: required arrays of relevant F and M IDs from this prompt, up to 20 each. Use [] when none apply.
+- `depends`: ids of this sprint; a task starts once they are done. Tasks of different owners with disjoint `write_paths` run at the same time.
+- `fact_refs`, `material_refs`: arrays of the relevant F and M IDs from this prompt, up to 20 each; [] when none.
 - A fix sprint (the user rejected the result) or a fix round (the tester found bugs): only the tasks that fix what's in the prompt.
-- Size: one real result per run (~30 min–2 h); a small project is 1–3 tasks. Setup goes into the first real task.
-- No tasks for the tester (the app tests the whole sprint); checks go into `done_when`.
-- Design starts with three directions, then the chosen full preview (roles/des.md). Describe what it must do and contain, not its style or layout. Frontend builds from the preview.
-- Missing content: plausible samples (task.md 4), never an empty block; the user's notes on a fact («тестовый») stay off the page.
+- Size: one real result per run (~30 min–2 h); a small project is 1–3 tasks; setup goes into the first one.
+- No tester tasks (the app tests the sprint); checks go into `done_when`.
+- Design starts with three directions, then the chosen full preview (roles/des.md). Describe what it must do and contain, not its style or layout. Frontend builds from the preview (a landing: wires it up, playbook).
+- Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
 ## Review of a task
 ```
@@ -71,7 +71,7 @@ Never ask what the user already answered («The user chose», facts). An answer 
 ```
 <slop-out>{"kind": "revise", "say": "что меняется, 1–2 предложения", "now": ["в текущий спринт"], "drop": ["S1-T5"], "team": [], "sprints": [{"goal": "…", "demo": "…", "hours": 2}], "risks": [], "needs_from_user": []}</slop-out>
 ```
-Read-only. `now`: what fits the sprint in progress. `drop`: its unfinished tasks the change moves out. `sprints`: all after it, unchanged too (they replace those not started). `team`: [] unless it changes. Change only what is asked.
+Read-only. `now`: what fits the sprint in progress. `drop`: its unfinished tasks the change moves out. `sprints`: all after it, unchanged too (they replace those not started). `team`: [] unless it changes. Only what is asked.
 
 ## Project memory
-Read relevant sections, keep updates short; update memory only in the tasks step.
+Read relevant sections; update it, briefly, only in the tasks step.

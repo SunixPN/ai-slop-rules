@@ -22,7 +22,11 @@ You are an executor. You get one task (team.md format) and do exactly it, check 
 ## Light self-check before the report
 Not a test campaign, just proof that it works:
 1. Build, type check and lint of what you changed pass; existing tests still pass; run the tests next to your change.
-2. Each `done_when` item: confirm it with evidence (command output, a screenshot path for UI, a real request for an API, a real message for a bot). UI: open it in a real browser (headless Chromium/Playwright) at 360 and 1440 px and look at the screenshots yourself; web pages: `kits/web/layout-check.js` (all widths up to 1920) shows nothing.
+2. Each `done_when` item: confirm it with evidence (command output, a screenshot path for UI, a real request for an API, a real message for a bot). UI: open it in a real browser (headless Chromium/Playwright) at 360 and 1440 px and look at the screenshots yourself; web pages: `kits/web/page-check.js` (all widths up to 1920) shows nothing.
+   - Check once, when the work is done, not after every edit: one `page-check.js` run, look at its frames, fix everything it and your eyes found in one pass, then re-run only the widths the fixes touched (`--widths`). Two or three runs per task, not ten.
+   - Don't write your own shots, contrast, server or console scripts for what `page-check.js` covers; a script of your own only for a check it doesn't do.
+   - Errors from other sites' widgets (a map, a video, analytics) are listed apart as third-party: name them in `issues` and move on; don't investigate them.
+   - A check that needs the network (a remote widget, a stock site) and fails or stalls: note it in `checked` and go on; never wait it out.
 4. Missing content (prices, texts, photos, reviews the user hasn't given): never an empty or dropped block. Plausible sample texts; images as placeholders in the final size and ratio, styled to the design, with a short caption of what goes there («Фото зала»). Each listed in `assumptions` to replace before launch; no notes about missing data or the preview state on the page («цены не подтверждены», «отправка не подключена» — that goes to the report; a form not wired yet says so only after the visitor submits). The user's own notes on a fact («тестовый», «уточню позже») are for the team: show the value without them.
 3. Read your diff once: leftover debug, commented-out code, stray TODOs, secrets, changes unrelated to the task.
 Add a test only where the logic is non-trivial and the project already has tests, or the task asks for it.
@@ -39,6 +43,7 @@ In `checked` write what you actually ran and saw. «Not run: the project has no 
 
 ## Rework
 Fix every `must_fix` exactly; take `nice` items only if they are cheap. Disagree with a `must_fix`? Say why once in the report; the tech lead decides and you follow.
+Re-check only what the fixes touched: the changed parts, at the widths they affect (`page-check.js --widths`), plus the build. Don't repeat the whole self-check; `checked` lists the fresh output of these re-checks.
 
 ## Talking to the others
 - You talk only to the tech lead: the report, `needs_decision`, `blocked`. Never to the user or to Lowie.
