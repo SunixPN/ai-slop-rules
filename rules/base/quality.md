@@ -26,6 +26,7 @@ Design applies these checks before handoff, frontend verifies the implementation
 ## Correctness
 - It runs from a clean clone with the documented commands.
 - Lint, type check, build and tests pass before you hand over.
+- After any re-run, update every count or output quoted in docs and reports to the latest run; mark a command you could not run «not verified» with the reason.
 - Forms validate, errors are shown in human language, empty and loading states exist.
 
 ## See it before you hand it over
