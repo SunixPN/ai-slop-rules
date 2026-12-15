@@ -23,38 +23,40 @@ The app runs you once per step (the prompt says which). Your **last message is e
  "open": "what the user opens or runs to accept: index.html | folder | URL | npm run preview → URL",
  "tasks": [{"id": "S1-T1", "owner": "des", "title": "…", "why": "…", "done_when": ["…"],
             "read_paths": ["…"], "write_paths": ["…"], "allowed_tools": ["project files", "official docs"],
-            "output_contract": "…", "constraints": ["…"], "depends": [], "fact_refs": [], "material_refs": []}]}
+            "output_contract": "…", "constraints": ["…"], "depends": [], "fact_refs": [], "material_refs": [], "stage": 1}]}
 </slop-out>
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
 - All fields are required; only `read_paths` and `constraints` may be empty. Follow base/team.md for ownership.
-- `depends`: ids of this sprint; a task starts once they are done. Tasks of different owners with disjoint `write_paths` run at the same time.
-- `fact_refs`, `material_refs`: arrays of the relevant F and M IDs from this prompt, up to 20 each; [] when none.
-- A fix sprint (the user rejected the result) or a fix round (the tester found bugs): only the tasks that fix what's in the prompt.
-- Size: one real result per run (~30 min–2 h); a small project is 1–3 tasks; setup goes into the first one.
+- `depends`: ids of this sprint; a task starts once they are made. Different owners with disjoint `write_paths` run side by side. Depend only on what a task reads (directions don't wait for photos).
+- `fact_refs`, `material_refs`: the relevant F / M IDs (≤ 20 each, [] when none).
+- A fix sprint or fix round: only the tasks that fix what the prompt lists.
 - No tester tasks (the app tests the sprint); checks go into `done_when`.
-- Design starts with three directions, then the chosen full preview (roles/des.md). Describe what it must do and contain, not its style or layout. Frontend builds from the preview (a landing: wires it up, playbook).
+
+### Stages and size
+- 1–3 `stage`s, each a result judged as a whole (a landing: brand, materials, directions → the chosen page complete). You review a stage once, when all its tasks are made; the next starts after.
+- Fewer, bigger tasks: one task = one result finished in one go (the whole page with its form and menu); a small project's sprint is 2–5 tasks. Each task is a cold start.
+- Plan the type's must-haves now, not at the end (a landing: 404, og tags, README).
+- The first task makes the check command (base/tools.md «Checks») if there is none.
+- `output_contract`: files and result, not the report's form.
+- Design: three directions, then the chosen full preview (roles/des.md). Say what it must do and contain, not its style. Frontend builds from the preview.
 - Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
-## Review of a task
+## Stage review
 ```
 <slop-out>
-{"kind": "review", "verdict": "accept | rework | needs_attention", "summary": "одна строка по-русски",
- "must_fix": ["file: what is wrong and what done looks like"], "nice": ["…"], "lesson": {…}}
+{"kind": "stage_review", "verdict": "accept | rework", "summary": "одна строка по-русски",
+ "fix": [{"task": "S1-T2", "must_fix": ["file: what is wrong and what done looks like"]}],
+ "minor": ["…"],
+ "tasks": [], "lesson": {…}}
 </slop-out>
 ```
-Read-only. Read the task, the report, the app-supplied `git status`/`git diff` and the changed files; for UI, screenshots. Review the design idea: concept consistency, signature move, roles/des.md anti-patterns and whether the bold part survived. Templated/timid work or missing brief content → rework with a concrete alternative. An `accept` names evidence, not the report. `lesson` only for a general cause.
-
-## Polish (the sprint as a whole, before the user sees it)
-```
-<slop-out>
-{"kind": "polish", "verdict": "ready | polish", "summary": "одна строка по-русски: что видно и чего не хватает",
- "bar": [{"id": "stable-id-from-the-rule", "item": "the rule text", "applicable": true, "met": true, "proof": "where you saw it: screenshot, file:selector"}],
- "tasks": [{"id": "S1-P1", "owner": "des", "title": "…", "why": "…", "read_paths": [], "write_paths": ["…"],
-            "allowed_tools": ["browser", "project files"], "output_contract": "…", "done_when": ["…"], "constraints": [], "fact_refs": [], "material_refs": []}]}
-</slop-out>
-```
-Read-only. Return every stable ID (common Done Criteria, type bar, UI checklist) once. Common/type items always apply; a UI item may be `applicable: false` only with a reason in `proof`. `ready` needs the complete applicable bar; otherwise give 1–3 highest-impact tasks. QA handles bugs.
+Read-only, one pass over the stage: tasks, reports, the app's `git diff`, 2–3 of the executors' screenshots. Judge the design idea too (concept, signature move, roles/des.md anti-patterns); templated or timid work is a `fix` with a concrete alternative.
+- Everything at once: no second look. A task sent back fixes it once and is done; the tester checks it.
+- `fix` only for the serious: broken (a form showing nothing, a dead link), against the brief or a decision, `done_when` not met, unreadable text, legal or safety (a stranger's plate or face, a licence). Name the task.
+- `minor`: the rest (1 px, a wording). Never a fix for them.
+- The last stage (the prompt says so): hold the sprint to the default bar (base/quality.md, the playbook). Gaps and the `minor` list → up to 3 finishing tasks in `tasks` (`S<n>-P<k>`, full contract), run without a review; none → `[]`.
+- `lesson` only for a general cause.
 
 ## Decision (an executor asked)
 The designer's three directions: questions not silent → `ask_user` with `open: "design/directions/index.html"` and the directions as options (the designer's pick first); silent → `decision` for the strongest idea that fits the brief, not the safest one.

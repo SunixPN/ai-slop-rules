@@ -19,6 +19,11 @@
      fonts          font faces that failed to load
      hanging-word   a one- or two-letter word before a normal space in a heading: use &nbsp;
      reduced-motion with prefers-reduced-motion: texts still hidden without scrolling, endless animations running
+     form           each form submitted empty: an error shows in the page and the focus goes to the first wrong field
+     menu           on a phone the header's links are visible, or a menu button opens them
+     focus          tabbing through the first controls: a visible focus ring of at least 3:1
+   These cover what tasks used to write their own Playwright scripts for (a landing, 2026-12-15: those scripts were
+   longer than the site). Write a script of your own only for a flow this does not do (a multi-step form, a login).
    Screenshots: viewport-sized frames down the page at 390 and 1440 (`<w>-<n>.png`, the sticky header as a visitor
    sees it), plus every other width's first screen. Look at them yourself. Every finding is a bug until shown otherwise;
    a designed overlap (text on a photo with a scrim) is fine: say so in the report.
@@ -192,6 +197,93 @@ function motionLeft() {
   return out.slice(0, 20);
 }
 
+// ---------------------------------------------------------------- interaction (what agents used to script themselves)
+/** each visible form, submitted empty: an error must show and the focus must move to a field (S1-T4 of a landing,
+    2026-12-15: an empty submit showed nothing, the review missed it, the tester found it) */
+async function forms(page) {
+  const out = [];
+  const n = await page.evaluate(() => document.querySelectorAll('form').length);
+  for (let i = 0; i < Math.min(n, 3); i++) {
+    const before = await page.evaluate(i => {
+      const f = document.querySelectorAll('form')[i]; if (!f) return null;
+      const r = f.getBoundingClientRect(); if (!r.width || getComputedStyle(f).display === 'none') return null;
+      f.scrollIntoView({ block: 'center' });
+      const btn = f.querySelector('button[type=submit], input[type=submit], button:not([type])');
+      return { text: f.innerText.replace(/\s+/g, ' ').trim(), url: location.href, name: f.id ? '#' + f.id : (f.getAttribute('name') || `form ${i + 1}`), has: !!btn };
+    }, i);
+    if (!before || !before.has) continue;
+    await page.locator('form').nth(i).locator('button[type=submit], input[type=submit], button:not([type])').first().click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const after = await page.evaluate(([i, text0]) => {
+      const f = document.querySelectorAll('form')[i]; if (!f) return { gone: true };
+      const a = document.activeElement;
+      const invalid = [...f.querySelectorAll('input, select, textarea')].filter(x => x.matches(':invalid') || x.getAttribute('aria-invalid') === 'true').length;
+      const alert = [...document.querySelectorAll('[role=alert], [aria-live]')].some(x => x.innerText.trim());
+      const first = [...f.querySelectorAll('input, select, textarea')].find(x => x.matches(':invalid') || x.getAttribute('aria-invalid') === 'true');
+      return { changed: f.innerText.replace(/\s+/g, ' ').trim() !== text0 || alert, invalid,
+        focusField: !!a && (a === first || (!first && f.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))), native: !f.noValidate && invalid > 0 };
+    }, [i, before.text]);
+    if (after.gone || page.url() !== before.url) continue; // it went somewhere: a real submit, nothing to judge empty
+    if (!after.changed && !after.native) out.push({ kind: 'form', el: before.name, detail: 'an empty submit shows nothing: no error text, no invalid field' });
+    else if (!after.changed && after.native) out.push({ kind: 'form', el: before.name, detail: 'only the browser\'s own bubbles: show errors in the page (text next to the field)' });
+    if (after.invalid && !after.focusField) out.push({ kind: 'form', el: before.name, detail: 'after a failed submit the focus is not on the first wrong field' });
+    await page.reload({ waitUntil: 'load' }).catch(() => {});
+  }
+  return out;
+}
+
+/** a phone: the header's links are visible, or a menu button shows them */
+async function phoneMenu(page) {
+  const st = await page.evaluate(() => {
+    const vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+    const head = document.querySelector('header'); if (!head) return null;
+    const links = [...head.querySelectorAll('nav a, a[href^="#"]')];
+    if (links.length < 3) return null;
+    const shown = links.filter(vis).length;
+    const btn = [...head.querySelectorAll('button, [role=button]')].find(b => vis(b) && (b.hasAttribute('aria-expanded') || b.hasAttribute('aria-controls') || /menu|burger|nav|toggle|меню/i.test(b.className + ' ' + b.getAttribute('aria-label') + ' ' + b.textContent)));
+    if (btn) btn.setAttribute('data-page-check-menu', '');
+    return { total: links.length, shown, btn: !!btn };
+  });
+  if (!st || st.shown >= Math.min(3, st.total)) return [];
+  if (!st.btn) return [{ kind: 'menu', detail: `${st.total - st.shown} of ${st.total} header links hidden on a phone and no menu button` }];
+  const btn = page.locator('[data-page-check-menu]').first();
+  await btn.click({ timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(400);
+  const open = await page.evaluate(() => [...document.querySelectorAll('header nav a, nav a, [role=dialog] a')].filter(a => { const r = a.getBoundingClientRect(), s = getComputedStyle(a); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && r.top < innerHeight; }).length);
+  return open >= 3 ? [] : [{ kind: 'menu', detail: 'the menu button does not show the links' }];
+}
+
+/** Tab through the first controls: each shows a focus ring of at least 3:1 against what is around it */
+async function focusRings(page) {
+  const out = [], seen = new Set();
+  await page.evaluate(() => scrollTo(0, 0));
+  for (let i = 0; i < 18; i++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => {
+      const a = document.activeElement; if (!a || a === document.body) return null;
+      const s = getComputedStyle(a);
+      const name = a.tagName.toLowerCase() + (a.id ? '#' + a.id : '') + (typeof a.className === 'string' && a.className.trim() ? '.' + a.className.trim().split(/\s+/)[0] : '');
+      const ring = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 ? s.outlineColor : s.boxShadow !== 'none' ? 'shadow' : null;
+      const rgb = x => { const m = x && x.match(/rgba?\(([^)]+)\)/); return m ? m[1].split(/[ ,/]+/).filter(Boolean).map(Number) : null; };
+      const lum = ([r, g, b]) => { const c = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b); };
+      // what is under the ring on screen (a skip link sits over the header, not over its parent): the stack at the
+      // control's edge, without the control itself, then up from there to the first solid background
+      const r = a.getBoundingClientRect();
+      const under = document.elementsFromPoint(Math.max(0, r.left - 3), r.top + r.height / 2).find(x => x !== a && !a.contains(x)) ?? a.parentElement;
+      let bg = null; for (let p = under; p && !bg; p = p.parentElement) { const c = rgb(getComputedStyle(p).backgroundColor); if (c && (c[3] ?? 1) > 0.9) bg = c; }
+      bg = bg ?? [255, 255, 255];
+      const oc = ring && ring !== 'shadow' ? rgb(ring) : null;
+      const ratio = oc ? (Math.max(lum(oc), lum(bg)) + 0.05) / (Math.min(lum(oc), lum(bg)) + 0.05) : null;
+      return { name, ring, ratio };
+    });
+    if (!f || seen.has(f.name)) continue;
+    seen.add(f.name);
+    if (!f.ring) out.push({ kind: 'focus', el: f.name, detail: 'no visible focus ring when tabbed to' });
+    else if (f.ratio != null && f.ratio < 3) out.push({ kind: 'focus', el: f.name, detail: `focus ring ${f.ratio.toFixed(2)}:1 against its background (< 3:1)` });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- run
 (async () => {
   const { chromium } = loadPlaywright();
@@ -247,7 +339,13 @@ function motionLeft() {
     report.page.push(...await rm.evaluate(motionLeft));
     await rm.close();
   };
-  await Promise.all([...WIDTHS.map(one), still()]);
+  // clicks and keys: forms and focus on a desktop page, the menu on a phone
+  const act = async () => {
+    if (!WIDTHS.some(w => w >= 1024) && !WIDTHS.some(w => w < 600)) return;
+    if (WIDTHS.some(w => w >= 1024)) { const pg = await open(1440); report.page.push(...await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]), ...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
+    if (WIDTHS.some(w => w < 600)) { const pg = await open(390); report.page.push(...await phoneMenu(pg).catch(e => [{ kind: 'menu', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
+  };
+  await Promise.all([...WIDTHS.map(one), still(), act()]);
   report.shots.sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
   report.widths = Object.fromEntries(WIDTHS.map(w => [w, report.widths[w]]));
   await browser.close();

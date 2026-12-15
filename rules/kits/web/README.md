@@ -19,9 +19,10 @@ the composition, the images, the copy — is still yours.
   `node <this folder>/page-check.js <url | folder | file.html> <scratch>/shots [--widths 390,1440]`. A folder or file is
   served by the script itself (no server of your own). It measures 360–1920 px and lists what screenshots hide (texts
   wider than their column, overlaps, glued rows, short marquees, broken or blurry images), contrast, console errors of
-  the page apart from other sites' widgets, failed fonts, hanging prepositions and reduced motion; it saves frames down
-  the page at 390 and 1440. Designer, frontend and tester run it; don't write your own shots, contrast, server or
-  console scripts for what it covers.
+  the page apart from other sites' widgets, failed fonts, hanging prepositions and reduced motion; it submits each form empty (an error must show, the focus
+  must go to the field), opens the phone menu and tabs through the focus rings; it saves frames down
+  the page at 390 and 1440. Designer, frontend and tester run it; don't write your own shots, contrast, form, menu, server
+  or console scripts for what it covers. A project's `npm run check` calls it (base/tools.md «Checks»).
 
 ## How to use
 1. Copy `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and `src/scripts/`, imported in the

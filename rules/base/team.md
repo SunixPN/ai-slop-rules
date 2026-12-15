@@ -7,7 +7,7 @@
 
 ## Who does what
 - Lowie (PM): the only one who talks to the user. Requirements, brief, acceptance, priorities.
-- Tech lead: plans sprints, names the team, assigns tasks, reviews every task (max 2 rework rounds, then "needs attention"), approves the junior's changes.
+- Tech lead: plans sprints, names the team, assigns tasks, reviews each stage of a sprint once (serious findings: one fix by that task, no re-review; small ones: a list for the finishing tasks), approves the junior's changes.
 - Designer: design and all user-facing texts. The others: their task only.
 - Need something from the user? Ask the tech lead; the tech lead asks Lowie. Never ask the user directly.
 

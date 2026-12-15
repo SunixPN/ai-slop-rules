@@ -3,10 +3,10 @@
 The result is always good-looking and correct, unless the user explicitly asked for something rough. Economy modes save on process, never on the result.
 
 ## Default bar
-Aim for portfolio quality plus the playbook's «Bar by default». Show extras as proposals in the brief and plan. The lead verifies the result at Polish.
+Aim for portfolio quality plus the playbook's «Bar by default». Show extras as proposals in the brief and plan. The lead verifies the result in the last stage review of the sprint.
 
 ## UI pre-delivery checklist
-Design applies these checks before handoff, frontend verifies the implementation, QA records evidence, and the lead includes each applicable check in the Polish bar.
+Design applies these checks before handoff, frontend verifies the implementation, QA records evidence, and the lead holds the sprint to them in the last stage review.
 
 - [ui-brand] Logo-swap test. If a competitor's logo fits equally well, revise. State a reason from the brief for each choice of palette, type and layout.
 - [ui-hierarchy] Use one focal point per screen, varied section weights and a memorable visual anchor.
