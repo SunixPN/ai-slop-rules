@@ -15,6 +15,7 @@ function flag(name) {
 const noShots = args.includes('--no-shots'); if (noShots) args.splice(args.indexOf('--no-shots'), 1);
 const win = process.platform === 'win32';
 const local = p => win ? p.replace(/^\/([a-z])\//i, '$1:/') : p;
+const staticRoot = flag('--root');
 const command = flag('--serve'), address = flag('--url'), pages = flag('--pages'), flow = flag('--flow');
 const WIDTHS = [...new Set((flag('--widths') ?? '360,390,768,1440,1920').split(',').map(Number))];
 const FRAMES = new Set([390, 1440]);
@@ -42,14 +43,19 @@ async function serve(p, cleanup) {
   // the root is the project (the nearest folder with .git), so links like ../photos/ work as on the site
   const abs = await fs.promises.realpath(p), isFile = fs.statSync(abs).isFile();
   let root = isFile ? path.dirname(abs) : abs;
-  for (let d = root; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, '.git'))) { root = d; break; } if (path.dirname(d) === d) break; }
+  if (staticRoot) {
+    root = await fs.promises.realpath(local(staticRoot));
+    const rel = path.relative(root, abs);
+    if (!fs.statSync(root).isDirectory() || rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel))
+      throw Error('--root must be a directory containing the target');
+  } else for (let d = root; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, '.git'))) { root = d; break; } if (path.dirname(d) === d) break; }
   const rel = path.relative(root, abs).split(path.sep).filter(Boolean).map(encodeURIComponent).join('/');
   const server = http.createServer(async (req, res) => {
     try {
       let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
       if ((await fs.promises.stat(f)).isDirectory()) f = path.join(f, 'index.html');
       const relative = path.relative(root, await fs.promises.realpath(f));
-      if (path.isAbsolute(relative) || relative.startsWith('..' + path.sep)) return res.writeHead(403).end();
+      if (path.isAbsolute(relative) || relative === '..' || relative.startsWith('..' + path.sep)) return res.writeHead(403).end();
       const data = await fs.promises.readFile(f);
       res.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
       res.end(data);
@@ -237,10 +243,30 @@ async function forms(page) {
       const invalid = [...f.querySelectorAll('input, select, textarea')].filter(x => x.matches(':invalid') || x.getAttribute('aria-invalid') === 'true').length;
       const alert = [...document.querySelectorAll('[role=alert], [aria-live]')].some(x => x.innerText.trim());
       const first = [...f.querySelectorAll('input, select, textarea')].find(x => x.matches(':invalid') || x.getAttribute('aria-invalid') === 'true');
-      return { changed: f.innerText.replace(/\s+/g, ' ').trim() !== text0 || alert, invalid,
+      // Measure newly displayed error text before reload, including nowrap and clipped wrappers.
+      const messages = [...f.querySelectorAll('*'), ...document.querySelectorAll('[role=alert], [aria-live]')];
+      const overflow = messages.some(el => {
+        if (!el.getClientRects().length) return false;
+        return [...el.childNodes].some(node => {
+          if (node.nodeType !== 3 || !node.textContent.trim() || text0.includes(node.textContent.trim().replace(/\s+/g, ' '))) return false;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const r = range.getBoundingClientRect();
+          if (r.left < -2 || r.right > innerWidth + 2) return true;
+          for (let box = el; box && box !== document.body; box = box.parentElement) {
+            const s = getComputedStyle(box), b = box.getBoundingClientRect();
+            if (s.display === 'inline' || !b.width) continue;
+            if (r.left < b.left - 2 || r.right > b.right + 2) return true;
+            if (s.overflowY !== 'visible' && (r.top < b.top - 2 || r.bottom > b.bottom + 2)) return true;
+          }
+          return false;
+        });
+      });
+      return { overflow, changed: f.innerText.replace(/\s+/g, ' ').trim() !== text0 || alert, invalid,
         focusField: !!a && (a === first || (!first && f.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))), native: !f.noValidate && invalid > 0 };
     }, [i, before.text]);
     if (after.gone || page.url() !== before.url) continue; // it went somewhere: a real submit, nothing to judge empty
+    if (after.overflow) out.push({ kind: 'form', el: before.name, detail: 'validation message does not fit its field' });
     if (!after.changed && !after.native) out.push({ kind: 'form', el: before.name, detail: 'an empty submit shows nothing: no error text, no invalid field' });
     else if (!after.changed && after.native) out.push({ kind: 'form', el: before.name, detail: 'only the browser\'s own bubbles: show errors in the page (text next to the field)' });
     if (after.invalid && !after.focusField) out.push({ kind: 'form', el: before.name, detail: 'after a failed submit the focus is not on the first wrong field' });
@@ -400,10 +426,18 @@ async function audit(browser, url, outDir) {
     report.page.push(...await rm.evaluate(motionLeft));
     await rm.close();
   };
-  // clicks and keys: forms and focus on a desktop page, the menu on a phone
+  // Use the selected phone and desktop widths for empty submits.
   const act = async () => {
     if (!WIDTHS.some(w => w >= 1024) && !WIDTHS.some(w => w < 600)) return;
-    if (WIDTHS.some(w => w >= 1024)) { const pg = await open(WIDTHS.find(w => w >= 1024)); report.page.push(...await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]), ...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
+    const desktop = WIDTHS.includes(1440) ? 1440 : WIDTHS.find(w => w >= 1024);
+    const phone = WIDTHS.includes(390) ? 390 : WIDTHS.find(w => w < 600);
+    await Promise.all([desktop, phone].filter(Boolean).map(async width => {
+      const pg = await open(width);
+      const errors = await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]);
+      for (const error of errors) report.page.push({ ...error, width, detail: width + 'px: ' + error.detail });
+      if (width === desktop) report.page.push(...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }]));
+      await pg.close();
+    }));
     if (WIDTHS.some(w => w < 600)) { const pg = await open(WIDTHS.find(w => w < 600)); report.page.push(...await phoneMenu(pg).catch(e => [{ kind: 'menu', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
   };
   await Promise.all([...WIDTHS.map(one), still(), act()]);
@@ -432,10 +466,11 @@ async function audit(browser, url, outDir) {
 async function main(result, cleanup) {
   if (!target || !output || extra || command && !address || args.some(a => a.startsWith('--')) ||
       WIDTHS.some(w => !Number.isInteger(w) || w <= 0))
-    throw Error('Usage: node page-check.js <url|folder|file.html|--serve "command" --url address> <out> [--pages list|all] [--widths 390,1440] [--flow file.json] [--no-shots]');
+    throw Error('Usage: node page-check.js <url|folder|file.html|--serve "command" --url address> <out> [--root folder] [--pages list|all] [--widths 390,1440] [--flow file.json] [--no-shots]');
   const steps = flow && JSON.parse(fs.readFileSync(local(flow), 'utf8').replace(/^\uFEFF/, ''));
   if (flow && (!Array.isArray(steps) || !steps.length)) throw Error('Expected a nonempty JSON array of steps');
   const remote = /^(https?|file):/i.test(target);
+  if (staticRoot && (remote || command)) throw Error('--root serves a local folder or file; with --serve the project command serves it');
   const base = remote ? target : await serve(local(target), cleanup);
   if (pages === 'all' && remote) throw Error('--pages all requires a local folder');
   const names = pages === 'all' ? fs.readdirSync(local(target), { withFileTypes: true })

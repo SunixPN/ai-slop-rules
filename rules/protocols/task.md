@@ -1,11 +1,12 @@
 # Protocol: one task from the tech lead
 
-You are an executor. You get one task (team.md format) and do exactly it, check it lightly and report. The deep check is the tester's job and the final word is the tech lead's review.
+Do exactly one task, check it lightly and report; the tester checks deeply.
 
 ## Your session
-- One task = one session. A rework of the same task continues the same session (the tech lead's review comes in as the next message), so you don't re-read everything.
+- One task = one session: a rework continues it (the review is the next message).
 - Start with the task and memory excerpt. Read only the named files and relevant missing details. Reuse earlier reads of unchanged files.
-- Project memory is shared context for executors, including brief facts and prior decisions. Task references filter the separately supplied user facts and attachments. Use shared context only where it applies to your task.
+- Use memory (brief, decisions), user facts and attachments where they apply.
+- Minutes-long downloads, installs, builds, emulators: don't run or poll them. Report `status: waiting` with one `operation`: {"type":"download","url":"https://host/a.zip","file":"a.zip"} (size in bytes, sha256 if known) or {"type":"command","command":"npm run build"}. The app runs it in the project folder with the OS shell (cmd.exe on Windows; it must exit when done or started) and resumes you with the result. No secrets.
 
 ## Before you start
 - Unclear, or it contradicts the brief, a decision in memory or the code: if there is a reasonable choice that is cheap to change later, take it and list it in `assumptions`. If the choice is costly to undo, stop with `status: needs_decision`: 2–3 options, your pick first, one line why.
@@ -23,8 +24,8 @@ You are an executor. You get one task (team.md format) and do exactly it, check 
 Not a test campaign, just proof that it works:
 1. Build, type check and lint of what you changed pass; existing tests still pass; run the tests next to your change.
 2. Each `done_when` item: confirm it with the project's check command (base/tools.md «Checks»; web pages: `kits/web/page-check.js`, which also submits forms empty, opens the phone menu and tabs through the focus rings). Look at 2–3 of its screenshots yourself.
-   - Check once, when the work is done, not after every edit: one run, fix everything it and your eyes found in one pass, then re-run only what the fixes touched (`--widths`). Two runs per task, not ten.
-   - Don't write your own shots, contrast, form, menu, server or console scripts: what the check lacks goes into the project's check command (base/tools.md), never into a one-off script.
+   - Check once, when done: one run, fix all it and your eyes found in one pass, re-run only what the fixes touched (`--widths`). Two runs, not ten.
+   - No own shots, contrast, form, menu, server or console scripts: what the check lacks goes into the project's check command (base/tools.md).
    - Errors from other sites' widgets (a map, a video, analytics) are listed apart as third-party: name them in `issues` and move on; don't investigate them.
    - A check that needs the network (a remote widget, a stock site) and fails or stalls: note it in `checked` and go on; never wait it out.
 4. Missing content (prices, texts, photos, reviews the user hasn't given): never an empty or dropped block. Plausible sample texts; images as placeholders in the final size and ratio, styled to the design, with a short caption of what goes there («Фото зала»). Each listed in `assumptions` to replace before launch; no notes about missing data or the preview state on the page («цены не подтверждены», «отправка не подключена» — that goes to the report; a form not wired yet says so only after the visitor submits). The user's own notes on a fact («тестовый», «уточню позже») are for the team: show the value without them.
@@ -35,7 +36,7 @@ Add a test only where the logic is non-trivial and the project already has tests
 The fields of team.md, written for the app: your **last message is exactly one `<slop-out>` block with JSON** and nothing after it:
 ```
 <slop-out>
-{"kind": "report", "status": "done | blocked | needs_decision", "summary": "одна строка по-русски: что сделано",
+{"kind": "report", "status": "done | waiting | blocked | needs_decision", "summary": "одна строка по-русски: что сделано",
  "changed": ["…"], "checked": ["…"], "assumptions": ["…"], "issues": ["…"], "options": ["…"], "lesson": {…}}
 </slop-out>
 ```

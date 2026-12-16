@@ -18,16 +18,17 @@ the composition, the images, the copy — is still yours.
 
 ## Page check
 Run in place from shared tools (playwright-core + Chromium, Chrome or Edge). Use a fresh output per run.
-Local files and folders get an HTTP server automatically. Its root is the project (the nearest folder with `.git`): a site published from a subfolder with root paths (`/assets/…`) needs `--serve` with a static server on that subfolder and its `--url`. For a project command, run from the project directory.
+Local files and folders get an HTTP server automatically. The nearest folder with `.git` is the default root. Use `--root <folder>` to serve a subfolder as `/` so paths like `/assets/…` work. The target must be inside that folder. For a project command, run from the project directory.
 Windows paths accept `C:\site`, `C:/site` and `/c/site`.
 
 ```sh
 node <kit>/page-check.js <url|folder|file.html> <out> [--widths 390,1440] [--no-shots]
 node <kit>/page-check.js site out --pages index.html,privacy.html,404.html --flow booking.json
-node <kit>/page-check.js site recheck --pages privacy.html --widths 390
+node <kit>/page-check.js site recheck --root site --pages privacy.html --widths 390
 node <kit>/page-check.js --serve "npm run dev" --url http://localhost:5173/ out
 ```
 
+Empty forms are submitted at 390 and 1440 when selected (otherwise the first phone and desktop widths available). Check that errors fit and focus moves to the invalid field.
 Use `--pages all` for every HTML file directly in a folder. URLs resolve relative to the target.
 Inspect `<out>/<page>/<width>-<n>.png` (frames down the page at 390 and 1440). `--no-shots` skips automatic frames.
 Read the final line and `page-check.json`. Exit 0 means clean, 1 findings, 2 startup or tool failure.

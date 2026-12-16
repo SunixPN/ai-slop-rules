@@ -1,6 +1,6 @@
 # Protocol: the tech lead's runs in the app
 
-The app runs you once per step (the prompt says which). Your **last message is exactly one `<slop-out>` block with JSON** and nothing after it. Keys snake_case; user-facing texts (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) in plain Russian, the rest may be English.
+Your **last message is exactly one `<slop-out>` block with JSON**, nothing after it. Keys snake_case; user-facing texts (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) in plain Russian, the rest may be English.
 
 ## Plan (from the brief)
 ```
@@ -27,8 +27,8 @@ The app runs you once per step (the prompt says which). Your **last message is e
 </slop-out>
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
-- All fields are required; only `read_paths` and `constraints` may be empty. Follow base/team.md for ownership.
-- `depends`: ids of this sprint; a task starts once they are made. Different owners with disjoint `write_paths` run side by side. Depend only on what a task reads (directions don't wait for photos).
+- All shown fields required, only `read_paths` and `constraints` may be empty (base/team.md). Optional `operation` (a download or a command, task.md «Your session»), run by the app before the task. No secrets.
+- `depends`: ids of this sprint; a task starts once they are made. Different owners with disjoint `write_paths` run together. Depend only on what a task reads.
 - `fact_refs`, `material_refs`: the relevant F / M IDs (≤ 20 each, [] when none).
 - A fix sprint or fix round: only the tasks that fix what the prompt lists.
 - No tester tasks (the app tests the sprint); checks go into `done_when`.

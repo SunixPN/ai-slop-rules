@@ -4,7 +4,7 @@
 - The first agent that checks what the computer has (node, git, a browser, Python) records it in project memory `tools:`; later agents use that list.
 - Helpers stay out of the project, in the two temp folders your prompt names: shared tools (Playwright, sharp; install what it lacks, never delete; kit tools run in place) and the project's scratch (screenshots, downloads, one-off scripts). The project holds only the product, its tests and design/; `git status` shows nothing else.
 - Web search: official docs first; check the date. A missing tool: install it (autonomy.md). Helper scripts in Node; Python only if `tools:` lists it.
-- A long download or install (a distribution, Docker images, an SDK): the sprint's first task starts it in the background, resumable (`curl -C -`), and works on meanwhile.
+- Delegate long downloads, installs, pulls, builds and emulator launches to the app (task/lead protocol). Never poll.
 
 ## Checks
 - One **check command** per project (`npm run check`, or `scripts/check.*`), in memory `tools:`. The first task makes it; later tasks and the tester run it.
