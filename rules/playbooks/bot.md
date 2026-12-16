@@ -27,6 +27,7 @@
 - Exercise restart and unexpected input, including back and cancel.
 
 ## Done Criteria
+- Use knowledge/project-checks.md (Telegram).
 - Each flow checked by real messages to the bot; restart keeps state.
 - For payments verify duplicate delivery and refund in the test environment.
 - Acceptance: Lowie gives the user the bot link.

@@ -51,11 +51,11 @@ The app runs you once per step (the prompt says which). Your **last message is e
  "tasks": [], "lesson": {…}}
 </slop-out>
 ```
-Read-only, one pass over the stage: tasks, reports, the app's `git diff`, 2–3 of the executors' screenshots. Judge the design idea too (concept, signature move, roles/des.md anti-patterns); templated or timid work is a `fix` with a concrete alternative.
-- Everything at once: no second look. A task sent back fixes it once and is done; the tester checks it.
-- `fix` only for the serious: broken (a form showing nothing, a dead link), against the brief or a decision, `done_when` not met, unreadable text, legal or safety (a stranger's plate or face, a licence). Name the task.
-- `minor`: the rest (1 px, a wording). Never a fix for them.
-- The last stage (the prompt says so): hold the sprint to the default bar (base/quality.md, the playbook). Gaps and the `minor` list → up to 3 finishing tasks in `tasks` (`S<n>-P<k>`, full contract), run without a review; none → `[]`.
+Read-only, one pass: tasks, reports, the app's `git diff`, 2–3 executor screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
+- Everything at once: a task sent back fixes it once, no second look.
+- `fix` only for the serious: broken (a form showing nothing, a dead link), against the brief or a decision, `done_when` not met, unreadable text, legal (a stranger's plate or face, a licence), invented facts a visitor believes (named reviews, a phone, an address). Name the task.
+- `minor`: the rest (1 px, a wording), never a fix.
+- The last stage (the prompt says so): hold the sprint to the default bar (base/quality.md, the playbook). Gaps the user would see and the `minor` list → up to 3 finishing tasks (no tooling tasks) in `tasks` (`S<n>-P<k>`, full contract), run without a review; none → `[]`.
 - `lesson` only for a general cause.
 
 ## Decision (an executor asked)

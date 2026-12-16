@@ -15,4 +15,5 @@
 - [parser-run] Show a representative run with readable counts, actionable failure messages and a repeat run without duplicate output.
 
 ## Done Criteria
+- Use knowledge/project-checks.md (Parser).
 - Show fixture, rate-limit and malformed-input checks. Confirm reruns create zero duplicates and one scheduled run logs counts. Document configuration and key rotation.

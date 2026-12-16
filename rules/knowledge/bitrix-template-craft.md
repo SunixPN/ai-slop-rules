@@ -14,7 +14,7 @@ sources: dev.1c-bitrix.ru (site templates, components, Asset API, catalog import
 8. Admin for the client: a user group «Контент-менеджер» with rights only to the content iblocks, catalog and orders; the main admin stays with us; Настройки → Производительность → composite cache on; a short Russian guide.
 
 ## Verify
-- The public part matches the design preview at 360 and 1440; the visual editor shows the brand styles (styles.css).
+- The public part matches the design preview at 360, 390, 768, 1440 and 1920 px; the visual editor shows the brand styles (styles.css).
 - Monitoring of quality («Монитор качества») and «Проверка системы» without errors; a test order passes through ЮKassa test mode; the composite cache serves pages.
 
 ## Pitfalls

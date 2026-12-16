@@ -14,7 +14,7 @@ Design applies these checks before handoff, frontend verifies the implementation
 - [ui-motion] Each animation or prominent effect explains a state, action or hierarchy. Keep the reduced-motion version complete under `prefers-reduced-motion`.
 - [ui-proof] Use verified proof. Remove invented testimonials, unauthorized logos, unsupported numbers, lorem ipsum, example.com, placeholder links, dead links and template names, including in social previews.
 - [ui-accessibility] Match the agreed preview and states. Verify contrast, labels, alt text, keyboard navigation and visible focus.
-- [ui-responsive-performance] Check 360–1920px, including phone, tablet and desktop. Prevent overflow, overlap and layout shifts. Keep heavy assets off the first-paint path and use spacing, radius and shadow tokens consistently.
+- [ui-responsive-performance] Check 360–1920px, using the page-check matrix for web. Prevent overflow, overlap and layout shifts. Keep heavy assets off the first-paint path and use spacing, radius and shadow tokens consistently.
 
 ## Looks
 - Russian text uses «quotes», em dashes and non-breaking spaces where needed.
@@ -25,10 +25,10 @@ Design applies these checks before handoff, frontend verifies the implementation
 
 ## Correctness
 - It runs from a clean clone with the documented commands.
-- Lint, type check, build and tests pass before you hand over.
+- The project check passes. Run build, lint, type checks and tests where the stack provides them.
 - After any re-run, update every count or output quoted in docs and reports to the latest run; mark a command you could not run «not verified» with the reason.
 - Forms validate, errors are shown in human language and fit their field at phone width, empty and loading states exist.
 
 ## See it before you hand it over
-- Any UI change: open it in a real browser, look at screenshots at phone and desktop widths, click through the main path. Never hand over a UI you have not looked at.
+- For UI changes, open the result in its real browser or target app. Inspect phone and desktop frames where applicable and walk the main path.
 - Bots: send real messages. Scripts: run on real input. Installers: install.

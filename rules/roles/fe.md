@@ -17,4 +17,4 @@ You build the interface from the designer's previews and tokens. The result must
 ## Self-check
 Verify the implemented preview and specified states using the UI pre-delivery checklist in base/quality.md.
 
-Build passes, the page opens without console errors, screenshots at 390px and 1440px next to the designer's preview: same structure, same spacing, same texts. `kits/web/page-check.js` reports nothing (or each finding is explained). Click through what the task changed.
+Run the project check. Compare page-check frames at 360, 390, 768, 1440 and 1920 px to the approved design for structure, spacing and copy. Require a clean console and resolve or explain findings. Click through what changed.

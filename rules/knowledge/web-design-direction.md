@@ -25,7 +25,7 @@ sources: anthropics/skills frontend-design (Apache-2.0); Owl-Listener/inclusive-
 - check CSS specificity: section/element selectors that cancel each other's margins are a common bug.
 
 ## Verify
-- Screenshots at 360, 768, 1440 px; compare with the plan; one memorable element, nothing templated from the list above.
+- Screenshots at 360, 390, 768, 1440 and 1920 px; compare with the plan; one memorable element, nothing templated from the list above.
 
 ## Pitfalls
 - The brief's own words always win, even when they ask for a "generic" look.

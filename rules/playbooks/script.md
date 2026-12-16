@@ -21,6 +21,7 @@
 - Check input boundaries and reruns before enabling writes or scheduling.
 
 ## Done Criteria
+- Use knowledge/project-checks.md (Script).
 - Runs on real sample input and gives the expected result; re-running doesn't break anything.
 
 ## Assumptions to state (silent mode)

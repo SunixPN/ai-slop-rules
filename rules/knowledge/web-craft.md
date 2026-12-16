@@ -16,7 +16,7 @@ sources: AI Slop design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, gl
 10. **Stability**: reserve image sizes (`width`/`height` or `aspect-ratio`), skeletons for loading, fixed widths for changing labels; nothing jumps (see web-performance.md, layout shift).
 11. **Light and dark** when the style allows: the same semantic tokens switched under `[data-theme]` and `prefers-color-scheme`; text colors on a light background a step darker than the same accent used as light.
 
-## Self-review checklist (on the screenshots, 360 and 1440)
+## Self-review checklist (page-check frames at 360, 390, 768, 1440 and 1920 px)
 - Hierarchy: in 3 seconds, what is it and what do I press? One focal point per screen.
 - Proportions at 1440: body text ≥ 17 px, no lonely small blocks in big empty fields, the grid is visible.
 - Rhythm: sections alternate (background, layout, density); one strong accent block; a closing call to action.

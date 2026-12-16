@@ -13,4 +13,5 @@ You build the server side: API, data, background jobs, integrations (payments, C
 - Background work (mailings, imports) retries with a limit and reports what failed.
 
 ## Self-check
+Use knowledge/project-checks.md for API examples and a disposable test DB.
 Tests for the logic you wrote (where the project has tests); a real request to every endpoint you touched, including one wrong input and one without access; migrations applied and rolled back once on a local database.

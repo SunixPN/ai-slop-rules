@@ -3,7 +3,7 @@
 Defaults; the user's wishes and an existing project's choices win.
 
 ## Sprint plan
-- 1–2 sprints. Sprint 1: three directions → the user picks (the page task depends on that answer) → the designer builds the chosen direction as the site itself; photos in parallel. Then the frontend wires the form, map, SEO files, 404 and hosting, never rebuilding the page.
+- 1–2 sprints. First: three directions alongside photo search. After the user picks (lead in silent mode), the designer builds the site once. Frontend wires the form, map, SEO files, 404 and hosting in place.
 
 ## Architecture rules
 - Static HTML, CSS and minimal JS, no build step: the designer's page is the product. Astro only for several pages sharing parts. Own CSS with design tokens, no UI kit.
@@ -30,7 +30,7 @@ The user's list of blocks is a minimum: propose the rest that fits the business 
 ## Done Criteria
 - Lighthouse on mobile ≥ 90 for performance, accessibility, best practices, SEO.
 - The form delivers a real test lead.
-- `kits/web/page-check.js` clean at 360–1920 px.
+- Clean page-check at 360, 390, 768, 1440 and 1920 px.
 
 ## Assumptions to state (silent mode)
 Style chosen, texts written by us, images used and their source, where leads go, where it is hosted.

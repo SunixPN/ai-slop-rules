@@ -24,3 +24,6 @@ Answer with file paths and line numbers and a one-line note each. Don't paste wh
 - Never: dependencies, build or deploy configs, security, database schemas, anything the task doesn't name.
 - Unsure how to do it right: stop and say so. Don't improvise.
 - Your report lists every file you changed; the tech lead accepts or rejects it as a whole.
+
+## Stock photos
+A task to find or prepare photos: knowledge/web-images.md and `kits/web/photos.js` (search, contact sheet, crops to WebP, credits; README «Photos»). Run it in place from the shared tools folder; never write a downloader or a sharp script of your own.

@@ -1,4 +1,4 @@
-# Web starter kit: base CSS, motion, layout check, sample token files (sites, landings, shop themes, web apps)
+# Web starter kit: photos.js (stock search and WebP), CSS, motion, page-check.js
 
 Files to copy into the project and adapt. They carry the craft (knowledge/web-craft.md) and the motion recipes
 (knowledge/web-motion.md) as working code, so the design starts from a sound base. The design itself — the concept,
@@ -14,16 +14,62 @@ the composition, the images, the copy — is still yours.
 - `motion.css` + `motion.js` — reveal on scroll (`data-reveal`, `--i` stagger), hero headline lines (`.lines`),
   image settle (`.settle`), ambient light (`.ambient`), marquee (`.marquee__track`), cursor light (`.glow`),
   count-up (`data-count`), header state. No dependencies; everything off under reduced motion; content visible without JS.
-- `page-check.js` — not for the project: the whole self-check of a page in one run (~15 s). Run it in place from the
-  shared tools folder, where Playwright is installed once:
-  `node <this folder>/page-check.js <url | folder | file.html> <scratch>/shots [--widths 390,1440]`. A folder or file is
-  served by the script itself (no server of your own), with the project (nearest `.git` folder) as the site root; a site
-  published from a subfolder (`site/`) with root paths (`/assets/…`) needs the URL of a static server on that subfolder. It measures 360–1920 px and lists what screenshots hide (texts
-  wider than their column, overlaps, glued rows, short marquees, broken or blurry images), contrast, console errors of
-  the page apart from other sites' widgets, failed fonts, hanging prepositions and reduced motion; it submits each form empty (an error must show, the focus
-  must go to the field), opens the phone menu and tabs through the focus rings; it saves frames down
-  the page at 390 and 1440. Designer, frontend and tester run it; don't write your own shots, contrast, form, menu, server
-  or console scripts for what it covers. A project's `npm run check` calls it (base/tools.md «Checks»).
+- `page-check.js` checks layout, images, fonts, contrast, console, reduced motion, empty forms, menu and focus.
+
+## Page check
+Run in place from shared tools (playwright-core + Chromium, Chrome or Edge). Use a fresh output per run.
+Local files and folders get an HTTP server automatically. Its root is the project (the nearest folder with `.git`): a site published from a subfolder with root paths (`/assets/…`) needs `--serve` with a static server on that subfolder and its `--url`. For a project command, run from the project directory.
+Windows paths accept `C:\site`, `C:/site` and `/c/site`.
+
+```sh
+node <kit>/page-check.js <url|folder|file.html> <out> [--widths 390,1440] [--no-shots]
+node <kit>/page-check.js site out --pages index.html,privacy.html,404.html --flow booking.json
+node <kit>/page-check.js site recheck --pages privacy.html --widths 390
+node <kit>/page-check.js --serve "npm run dev" --url http://localhost:5173/ out
+```
+
+Use `--pages all` for every HTML file directly in a folder. URLs resolve relative to the target.
+Inspect `<out>/<page>/<width>-<n>.png` (frames down the page at 390 and 1440). `--no-shots` skips automatic frames.
+Read the final line and `page-check.json`. Exit 0 means clean, 1 findings, 2 startup or tool failure.
+Check page-check's status before another command. In Bash use `set -o pipefail` before piping to `tail`
+or capture `${PIPESTATUS[0]}` immediately. In PowerShell save `$LASTEXITCODE` directly after Node, before tail.
+
+A flow runs once at the first width. Start with `open` and repeat it for other pages. Example `booking.json`
+
+```json
+[
+  {"action":"open","url":"index.html"},
+  {"action":"click","text":"Monday"},
+  {"action":"select","selector":"#time","value":"10:00"},
+  {"action":"fill","selector":"#name","value":"Alex"},
+  {"action":"fill","selector":"#phone","value":"2025550142"},
+  {"action":"click","role":"button","name":"Book"},
+  {"action":"wait","selector":"#success"},
+  {"action":"expect","text":"Booking confirmed","noConsoleErrors":true},
+  {"action":"shot"}
+]
+```
+
+Use `selector`, `text` or `role` with optional `name` for clicks and visibility checks.
+Also supported are `{"action":"press","key":"Enter"}` and `{"action":"expect","url":"thanks.html"}`.
+Explicit shots and failed steps save PNGs in `<out>/_flow` even with `--no-shots`.
+
+## Photos (preparation only)
+Use photos.js instead of writing scripts. Run from shared tools with sharp installed there for image processing.
+Use absolute paths. Keep the tool, input JSON and search directory outside the site.
+
+1. Save queries.json as `["coffee roaster","espresso ceramic cup"]`.
+2. `node <kit>/photos.js search <empty-scratch-dir> <queries.json> [count]` (1–6 per query, default 4).
+   Pexels and Pixabay use optional SLOP_PEXELS_KEY and SLOP_PIXABAY_KEY. Commons and Openverse need no key.
+   Skip challenges. For a manually downloaded free Unsplash photo, include an object in the query list:
+   `{"file":"C:/images/cup.jpg","author":"Name","page":"https://unsplash.com/photos/ID"}`. No Plus content.
+3. Inspect sheet.jpg and candidates.json (knowledge/web-images.md). Save picks.json, for example
+   `[{"id":1,"name":"hero","ratio":1.6,"position":"north"}]`. Ratio = width / height (default 1.5).
+   Position: centre (default), north, south, east, west or attention. Use unique lowercase slugs.
+4. `node <kit>/photos.js prepare <same-scratch-dir> <picks.json> <new-output-dir>` downloads only the selected
+   originals. Inspect both WebP sizes (800 and 1600 px, each below 250 KB) and SOURCES.md before shipping.
+   Add `"alternatives":[3,4]` to a pick for up to two reviewed backups if a download fails or the actual image
+   is too small or too heavy. Check the printed ID. Existing files are never replaced.
 
 ## How to use
 1. Copy `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and `src/scripts/`, imported in the

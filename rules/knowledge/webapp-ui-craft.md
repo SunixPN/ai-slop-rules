@@ -16,7 +16,7 @@ sources: AI Slop design system «Ember» (own: tokens, states, layout stability,
 10. **Dashboards**: 3–5 numbers that matter with the change and the period, one chart that answers a question, then the list to act on; no wall of widgets.
 
 ## Verify
-- Walk the main flows at 1440 and 390 with seed data, empty data and a forced error (offline in DevTools): every state designed, nothing jumps, everything reachable by keyboard.
+- Check layout at 360, 390, 768, 1440 and 1920 px. Walk the main flows on phone and desktop with seed data, empty data and a forced error (offline in DevTools): every state designed, nothing jumps, everything reachable by keyboard.
 - Lighthouse accessibility ≥ 90; no console errors; the build and type check pass.
 
 ## Pitfalls

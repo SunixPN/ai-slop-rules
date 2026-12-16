@@ -1,81 +1,98 @@
-/* Page check: one run gives everything a web page's self-check needs, so nobody writes their own shots, audit,
-   server or console scripts. Run it in place (no copy), from the shared tools folder your prompt names, where
-   Playwright is installed once (`npm i playwright-core`; any installed Chrome or Edge is used when Playwright has no
-   browser of its own):
-     cd <shared tools folder> && node <kits>/web/page-check.js <url | folder | file.html> <out folder> [--widths 390,1440] [--no-shots]
-   A folder or an .html file is served over local HTTP by the script itself (fonts and modules work as on a server).
-   It prints a short summary and writes <out>/page-check.json. Per width (default 360, 390, 768, 1440, 1920):
-     hscroll        the page scrolls sideways
-     off-right      an element sticks out past the right edge (cut-off phone numbers, menus, images)
-     text-overflow  a text is wider than its own box (big vw headlines on wide screens)
-     overlap        a text covers an image, a card or another text it is not part of
-     tight-edge     text closer than 16 px to the top or bottom edge of its section
-     marquee-gap    a marquee row shorter than two screens
-     broken-image   an image that did not load;  soft-image: shown larger than its file (blurry)
-   Once for the page:
-     console        errors of the page's own code and failed own requests (404 fonts, images, scripts)
-     third-party    errors from other origins (a map or video widget): listed apart, not the page's bugs
-     contrast       text below 4.5:1 (3:1 for large text) against its solid background; text on images is skipped
-     fonts          font faces that failed to load
-     hanging-word   a one- or two-letter word before a normal space in a heading: use &nbsp;
-     reduced-motion with prefers-reduced-motion: texts still hidden without scrolling, endless animations running
-     form           each form submitted empty: an error shows in the page and the focus goes to the first wrong field
-     menu           on a phone the header's links are visible, or a menu button opens them
-     focus          tabbing through the first controls: a visible focus ring of at least 3:1
-   These cover what tasks used to write their own Playwright scripts for (a landing, 2026-12-15: those scripts were
-   longer than the site). Write a script of your own only for a flow this does not do (a multi-step form, a login).
-   Screenshots: viewport-sized frames down the page at 390 and 1440 (`<w>-<n>.png`, the sticky header as a visitor
-   sees it), plus every other width's first screen. Look at them yourself. Every finding is a bug until shown otherwise;
-   a designed overlap (text on a photo with a scrim) is fine: say so in the report.
-   After a fix, re-run only the widths it touched: --widths 390. */
+/* Run from shared tools. See README for --pages, --serve, --flow and exit codes. */
+const { spawn, execFile } = require('child_process');
+const { setTimeout: delay } = require('timers/promises');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
 const args = process.argv.slice(2);
-const flag = (n) => { const i = args.indexOf(n); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
+function flag(name) {
+  const i = args.indexOf(name);
+  if (i < 0) return null;
+  if (!args[i + 1] || args[i + 1].startsWith('--')) return null; // leave invalid flags for usage
+  return args.splice(i, 2)[1];
+}
 const noShots = args.includes('--no-shots'); if (noShots) args.splice(args.indexOf('--no-shots'), 1);
-const widthsArg = flag('--widths');
-const [target, outDir] = args;
-if (!target || !outDir) { console.log('usage: node page-check.js <url | folder | file.html> <out folder> [--widths 390,1440] [--no-shots]'); process.exit(1); }
-const WIDTHS = widthsArg ? widthsArg.split(',').map(Number).filter(Boolean) : [360, 390, 768, 1440, 1920];
+const win = process.platform === 'win32';
+const local = p => win ? p.replace(/^\/([a-z])\//i, '$1:/') : p;
+const command = flag('--serve'), address = flag('--url'), pages = flag('--pages'), flow = flag('--flow');
+const WIDTHS = [...new Set((flag('--widths') ?? '360,390,768,1440,1920').split(',').map(Number))];
 const FRAMES = new Set([390, 1440]);
+const [target, output, extra] = address ? [address, ...args] : args;
+const outDir = local(output || '.');
+const reportPath = path.join(outDir, 'page-check.json');
 
 function loadPlaywright() {
   for (const name of ['playwright', 'playwright-core']) {
-    try { return require(require.resolve(name, { paths: [process.cwd(), __dirname] })); } catch {}
+    try { return require(require.resolve(name, { paths: [process.cwd(), __dirname, path.join(require('os').tmpdir(), 'ai-slop-tools', 'shared')] })); } catch {}
   }
-  console.log('Playwright not found: run `npm i playwright-core` in the shared tools folder and start this script from there.');
-  process.exit(1);
+  throw Error('Playwright not found: run npm i playwright-core in the shared tools folder.');
 }
 
 async function launch(chromium) {
-  const tries = [{}, { channel: 'chrome' }, { channel: 'msedge' }];
-  for (const o of tries) { try { return await chromium.launch(o); } catch {} }
-  console.log('No browser: install Chrome or Edge, or run `npx playwright install chromium` in the shared tools folder.');
-  process.exit(1);
+  for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) {
+    try { return await chromium.launch(o); } catch {}
+  }
+  throw Error('No browser: install Chrome or Edge, or run npx playwright install chromium.');
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 /** a folder or a file: a static server on a free port; returns the page URL */
-function serve(p) {
+async function serve(p, cleanup) {
   // the root is the project (the nearest folder with .git), so links like ../photos/ work as on the site
-  const abs = path.resolve(p), isFile = fs.statSync(abs).isFile();
+  const abs = await fs.promises.realpath(p), isFile = fs.statSync(abs).isFile();
   let root = isFile ? path.dirname(abs) : abs;
   for (let d = root; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, '.git'))) { root = d; break; } if (path.dirname(d) === d) break; }
-  const page = '/' + path.relative(root, abs).split(path.sep).filter(Boolean).map(encodeURIComponent).join('/') + (isFile ? '' : '/');
-  const server = http.createServer((req, res) => {
-    let rel = decodeURIComponent(req.url.split('?')[0]);
-    let f = path.join(root, rel);
-    if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
-    try { if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); } catch {}
-    fs.readFile(f, (e, data) => {
-      if (e) { res.writeHead(404); return res.end(); }
+  const rel = path.relative(root, abs).split(path.sep).filter(Boolean).map(encodeURIComponent).join('/');
+  const server = http.createServer(async (req, res) => {
+    try {
+      let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
+      if ((await fs.promises.stat(f)).isDirectory()) f = path.join(f, 'index.html');
+      const relative = path.relative(root, await fs.promises.realpath(f));
+      if (path.isAbsolute(relative) || relative.startsWith('..' + path.sep)) return res.writeHead(403).end();
+      const data = await fs.promises.readFile(f);
       res.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
       res.end(data);
-    });
+    } catch { res.writeHead(404).end(); }
   });
-  return new Promise(r => server.listen(0, '127.0.0.1', () => { server.unref(); r(`http://127.0.0.1:${server.address().port}${page}`); }));
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+  cleanup.push(() => { server.close(); server.closeAllConnections(); });
+  return 'http://127.0.0.1:' + server.address().port + '/' + rel + (rel && !isFile ? '/' : '');
+}
+
+async function startProject(cleanup) {
+  if (!/^https?:\/\//i.test(address)) throw Error('Expected an HTTP(S) --url');
+  if (await probe(address)) throw Error('--url already responds before --serve: ' + address);
+  const child = spawn(command, { shell: true, detached: !win, windowsHide: true, stdio: 'ignore' });
+  await new Promise((resolve, reject) => child.once('error', reject).once('spawn', resolve));
+  cleanup.push(async () => {
+    if (win) {
+      if (child.exitCode === null && !child.signalCode)
+        await require('util').promisify(execFile)('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
+    } else {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (e) { if (e.code !== 'ESRCH') throw e; }
+    }
+  });
+  return child;
+}
+
+async function probe(url) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(800), redirect: 'manual' });
+    await response.body?.cancel();
+    return response.status;
+  } catch { return 0; }
+}
+
+async function ready(url, child) {
+  const until = Date.now() + (child ? 10000 : 2000);
+  do {
+    if (child && (child.exitCode !== null || child.signalCode)) throw Error('--serve exited before responding at ' + url);
+    const status = await probe(url);
+    if (status && (!child || status < 400)) return;
+    await delay(150);
+  } while (Date.now() < until);
+  throw Error('Server did not become ready at ' + url);
 }
 
 // ---------------------------------------------------------------- in the page
@@ -285,12 +302,56 @@ async function focusRings(page) {
 }
 
 // ---------------------------------------------------------------- run
-(async () => {
-  const { chromium } = loadPlaywright();
-  const url = /^(https?|file):/.test(target) ? target : await serve(target);
-  fs.mkdirSync(outDir, { recursive: true });
+async function runFlow(browser, base, steps) {
+  const page = await browser.newPage({ viewport: { width: WIDTHS[0], height: 800 } });
+  page.setDefaultTimeout(4000);
+  const errors = [], shots = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const locate = s => s.role ? page.getByRole(s.role, { name: s.name })
+    : s.text ? page.getByText(s.text) : page.locator(s.selector);
+  const shot = async n => {
+    const file = path.join(outDir, '_flow', n + '.png');
+    await page.screenshot({ path: file, timeout: 3000 });
+    shots.push(file);
+    return file;
+  };
+  for (const [i, s] of steps.entries()) {
+    try {
+      switch (s.action) {
+        case 'open': {
+          if (!s.url) throw Error('Missing URL');
+          const response = await page.goto(new URL(s.url, base).href);
+          if (response && !response.ok()) throw Error('HTTP ' + response.status());
+          break;
+        }
+        case 'click': await locate(s).click(); break;
+        case 'fill': await locate(s).fill(s.value); break;
+        case 'select': await locate(s).selectOption(s.value); break;
+        case 'press': await (s.selector ? locate(s) : page.keyboard).press(s.key); break;
+        case 'wait': await locate(s).waitFor({ state: 'visible' }); break;
+        case 'expect':
+          if (s.url) await page.waitForURL(new URL(s.url, base).href);
+          if (s.text || s.selector || s.role) await locate(s).waitFor({ state: 'visible' });
+          if (s.noConsoleErrors && errors.length) throw Error(errors.join(' | '));
+          if (!(s.url || s.text || s.selector || s.role || s.noConsoleErrors)) throw Error('Missing expectation');
+          break;
+        case 'shot': await shot(i + 1); break;
+        default: throw Error('Unknown action');
+      }
+    } catch (e) {
+      const screenshot = await shot('error-' + (i + 1)).catch(err => 'unavailable: ' + err.message);
+      const body = await page.locator('body').innerText({ timeout: 500 }).catch(() => '');
+      const detail = 'Step ' + (i + 1) + ' expected ' + JSON.stringify(s) + ', saw ' + page.url() + ' ' +
+        body.replace(/\s+/g, ' ').slice(0, 180) + ' (' + e.message.slice(0, 300) + '), screenshot: ' + screenshot;
+      return { file: flow, shots, step: i + 1, error: detail, screenshot };
+    }
+  }
+  return { file: flow, shots, steps: steps.length };
+}
+
+async function audit(browser, url, outDir) {
   const origin = new URL(url).origin;
-  const browser = await launch(chromium);
   const report = { url, page: [], widths: {}, shots: [] };
   const own = u => { try { return new URL(u).origin === origin; } catch { return true; } };
   const consoleSeen = new Set();
@@ -303,7 +364,7 @@ async function focusRings(page) {
     page.on('console', m => { if (m.type() !== 'error' || /^Failed to load resource/.test(m.text())) return; const at = m.location()?.url || ''; note(own(at) || !at ? 'console' : 'third-party', `${m.text().slice(0, 240)}${at ? ' @ ' + at.slice(0, 100) : ''}`); });
     page.on('response', r => { if (r.status() >= 400) note(own(r.url()) ? 'console' : 'third-party', `HTTP ${r.status()} ${r.url().slice(0, 160)}`); });
     page.on('requestfailed', r => { const why = r.failure()?.errorText ?? ''; if (/ERR_ABORTED/.test(why)) return; note(own(r.url()) ? 'console' : 'third-party', `failed ${why} ${r.url().slice(0, 160)}`); });
-    await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+    await page.goto(url, { waitUntil: 'load', timeout: 15000 });
     await page.waitForLoadState('networkidle', { timeout: 2500 }).catch(() => {}); // map or chat widgets never go idle
     await page.evaluate(() => document.fonts.ready);
     return page;
@@ -342,15 +403,12 @@ async function focusRings(page) {
   // clicks and keys: forms and focus on a desktop page, the menu on a phone
   const act = async () => {
     if (!WIDTHS.some(w => w >= 1024) && !WIDTHS.some(w => w < 600)) return;
-    if (WIDTHS.some(w => w >= 1024)) { const pg = await open(1440); report.page.push(...await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]), ...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
-    if (WIDTHS.some(w => w < 600)) { const pg = await open(390); report.page.push(...await phoneMenu(pg).catch(e => [{ kind: 'menu', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
+    if (WIDTHS.some(w => w >= 1024)) { const pg = await open(WIDTHS.find(w => w >= 1024)); report.page.push(...await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]), ...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
+    if (WIDTHS.some(w => w < 600)) { const pg = await open(WIDTHS.find(w => w < 600)); report.page.push(...await phoneMenu(pg).catch(e => [{ kind: 'menu', detail: 'check failed: ' + e.message.slice(0, 120) }])); await pg.close(); }
   };
   await Promise.all([...WIDTHS.map(one), still(), act()]);
   report.shots.sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
   report.widths = Object.fromEntries(WIDTHS.map(w => [w, report.widths[w]]));
-  await browser.close();
-
-  fs.writeFileSync(path.join(outDir, 'page-check.json'), JSON.stringify(report, null, 1));
   const count = (xs, k) => xs.filter(i => i.kind === k).length;
   const own_ = report.page.filter(i => i.kind !== 'third-party');
   const lines = [];
@@ -366,6 +424,63 @@ async function focusRings(page) {
   const tp = count(report.page, 'third-party');
   if (tp) lines.push(`third-party (other sites' widgets, not the page's code): ${tp}, see page-check.json`);
   if (report.shots.length) lines.push(`screenshots (${report.shots.length}): ${outDir}`);
-  console.log(lines.join('\n'));
-  process.exit(0);
-})().catch(e => { console.log('page-check failed: ' + (e.stack || e)); process.exit(1); });
+  report.findings = own_.length + Object.values(report.widths).flat().length;
+  console.log(url + ' (' + report.findings + ' findings)\n' + lines.join('\n'));
+  return report;
+}
+
+async function main(result, cleanup) {
+  if (!target || !output || extra || command && !address || args.some(a => a.startsWith('--')) ||
+      WIDTHS.some(w => !Number.isInteger(w) || w <= 0))
+    throw Error('Usage: node page-check.js <url|folder|file.html|--serve "command" --url address> <out> [--pages list|all] [--widths 390,1440] [--flow file.json] [--no-shots]');
+  const steps = flow && JSON.parse(fs.readFileSync(local(flow), 'utf8').replace(/^\uFEFF/, ''));
+  if (flow && (!Array.isArray(steps) || !steps.length)) throw Error('Expected a nonempty JSON array of steps');
+  const remote = /^(https?|file):/i.test(target);
+  const base = remote ? target : await serve(local(target), cleanup);
+  if (pages === 'all' && remote) throw Error('--pages all requires a local folder');
+  const names = pages === 'all' ? fs.readdirSync(local(target), { withFileTypes: true })
+    .filter(f => f.isFile() && /\.html$/i.test(f.name)).map(f => encodeURIComponent(f.name)).sort()
+    : pages?.split(',').map(s => s.trim()) ?? [''];
+  if (!names.length || pages && names.includes('')) throw Error('No HTML pages selected');
+  const urls = [...new Set(names.map(name => name ? new URL(name, base).href : base))];
+  if (command) await ready(base, await startProject(cleanup));
+  else if (!remote) await ready(urls[0]);
+  const browser = await launch(loadPlaywright().chromium);
+  cleanup.push(() => browser.close());
+  const dirs = new Set(['_flow']);
+  for (const url of urls) {
+    const slug = new URL(url).pathname.split('/').filter(Boolean).join('_').replace(/\.html$/i, '').replace(/[^\w%-]/g, '_') || 'index';
+    let dir = slug;
+    for (let n = 2; dirs.has(dir.toLowerCase()); n++) dir = slug + '-' + n;
+    dirs.add(dir.toLowerCase());
+    const item = await audit(browser, url, path.join(outDir, dir));
+    result.pages.push(item);
+    result.findings += item.findings;
+  }
+  if (steps) {
+    const run = await runFlow(browser, base, steps);
+    result.flows.push(run);
+    if (run.error) { result.findings++; console.log(run.error); }
+  }
+}
+
+(async () => {
+  const result = { pages: [], flows: [], findings: 0 }, cleanup = [];
+  const fail = e => { result.error = e.message; console.log('page-check failed: ' + e.message); };
+  try { await main(result, cleanup); }
+  catch (e) { fail(e); }
+  finally {
+    for (const stop of cleanup.reverse()) {
+      try { await stop(); } catch (e) { fail(e); }
+    }
+  }
+  try {
+    if (output && !output.startsWith('--')) {
+      fs.mkdirSync(outDir, { recursive: true });
+      const single = result.pages.length === 1 ? result.pages[0] : {};
+      fs.writeFileSync(reportPath, JSON.stringify({ ...single, ...result }, null, 1));
+    }
+  } catch (e) { fail(e); }
+  process.exitCode = result.error ? 2 : result.findings ? 1 : 0;
+  console.log(`exit=${process.exitCode} pages=${result.pages.length} findings=${result.findings} flows=${result.flows.length} ${reportPath}`);
+})();

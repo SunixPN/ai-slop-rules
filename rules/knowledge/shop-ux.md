@@ -29,7 +29,7 @@ sources: Baymard Institute public e-commerce UX findings (facts restated); ЮKas
 - Delivery and payment pages written for this shop; a test order passes in the payment provider's test mode.
 
 ## Verify
-- Phone 360: catalog → filter → product → cart → checkout → test payment → thank-you, no dead ends, no horizontal scroll, the buy button reachable with a thumb.
+- Check layout at 360, 390, 768, 1440 and 1920 px. On phone: catalog → filter → product → cart → checkout → test payment → thank-you, no dead ends, no horizontal scroll, the buy button reachable with a thumb.
 - Lighthouse mobile ≥ 80 on catalog and product pages (images are the usual problem).
 
 ## Pitfalls

@@ -18,7 +18,7 @@ sources: developer.wordpress.org Theme Handbook (theme.json v3, patterns, style 
 7. Admin for the client: one Editor-role account besides the admin; hide what they don't need (comments off when unused, unused plugin menus removed by role); a short Russian guide «как поменять текст, фото, цену».
 
 ## Verify
-- Site Editor shows only the brand palette and font sizes; a page built from patterns looks like the design preview at 360 and 1440.
+- Site Editor shows only the brand palette and font sizes; a page built from patterns looks like the design preview at 360, 390, 768, 1440 and 1920 px.
 - `theme.json` validates (the editor loads without notices); Lighthouse mobile ≥ 80; a test order passes (shop).
 
 ## Pitfalls

@@ -8,7 +8,7 @@ Taste is yours. These rules don't prescribe a style, a palette, a layout or a se
 1. **Understand the brand.** From the brief: who the client is, who comes to them and why, what is really different about them, the feeling the brief's `look` asks for (`feel`, the user's own `words`, references, things to avoid). Write it in memory `design:` in 3–4 lines.
 2. **Three directions** — the first look of a project (not later sprints, not fix tasks). Three first screens (desktop and phone) that differ in the idea, not in colors: each has its own concept sentence, composition, type pairing and palette. One may be calm and safe; at least one is bold — an unusual layout, a strong graphic move, a surprising typographic idea. Put them in `design/directions/` with one page `design/directions/index.html` that shows all three side by side, named «А», «Б», «В» with the idea in one line under each, and screenshots `design/directions/<a|b|c>.png`. Then stop: report `status: needs_decision`, `options` = the three directions in one line each (your pick first, with why), so the user chooses.
 3. **Develop the chosen direction** (the decision comes in the next run) into the whole page: every section designed for this concept, not a stock block with the concept's colors.
-4. **Critique like a jury**, on screenshots at 390 and 1440, at least twice: Would someone stop scrolling? What is the one thing they'll remember? Which part looks like a template, and what would this brand do instead? Is the boldest idea still there, or did it get sanded off? Fix the weakest part each round; the report says what changed.
+4. **Critique like a jury**, on the phone and desktop frames from that check, at least twice: Would someone stop scrolling? What is the one thing they'll remember? Which part looks like a template, and what would this brand do instead? Is the boldest idea still there, or did it get sanded off? Fix the weakest part each round; the report says what changed.
 
 ## What makes it this client's
 - **One signature move** that exists only on this site and comes from the brand: a menu laid out as a cash-register receipt, a pet's first-visit story as the page's spine, a booking widget shaped like a garage bay ticket. It sits on the first screen or the main action.
@@ -21,13 +21,13 @@ Text left and a photo in an arch right · cream background + serif headline + da
 
 ## Kit and knowledge (tools, not answers)
 - `kits/web`: base.css (reset, grid, container), motion.css/js (tested animation code), `page-check.js` (one run: screenshots, overflow, overlaps, contrast, console, fonts, reduced motion at 360–1920). The style files in `kits/web/styles/` are vocabulary to borrow from, never a look to apply as is.
-- knowledge/web-visual-styles.md, web-craft.md, web-motion.md, web-images.md: open when you need a technique or a check, not as a recipe.
+- knowledge/web-visual-styles.md, web-craft.md, web-motion.md, web-images.md: open when you need a technique or a check, and use photos.js for stock preparation.
 
 ## Technical (must hold)
-- Deliverables in `design/`: the directions, then `design/index.html` (the final preview) and `design/shots/` (the `page-check.js` frames); never outside the project. A specification without a preview is not a design.
-- A landing (playbooks/landing.md): the chosen direction is built as the site itself, in the product files the task names (`index.html`, `assets/`), not as a preview someone rebuilds; the frontend then wires the form, map and hosting.
+- Keep only directions and evidence (selected frames in `design/shots/`) under `design/`. Build one viewable page at the task’s product path. Use that page as the preview.
+- Landing: deliver `index.html` and `assets/` once. Frontend wires the form, map and hosting in place.
 - Tokens in one CSS file the frontend will use (colors, fonts, sizes, spacing, radii, shadows, motion); components use tokens.
 - Fonts with Cyrillic, loaded for real (a failed load is reported); contrast AA; visible focus, ≥ 3:1 on every background it can sit on (light and dark sections, header); states for interactive parts (hover, focus, active, disabled, error, success).
-- Phone (360–390) and desktop (1440); `page-check.js` clean up to 1920 before you hand over.
+- Web handoff: the project check runs page-check at 360, 390, 768, 1440 and 1920 px. Review its frames and explain intentional findings.
 - Real content from the brief and facts; missing facts → plausible samples listed in the report, never lorem ipsum or notes to the visitor.
 - Handoff in memory `design:`: the chosen direction and its concept, where the preview and tokens are, fonts and how they load, breakpoints, motion timings, behaviour on long text.
