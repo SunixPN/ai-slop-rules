@@ -17,6 +17,7 @@ You have no network and no shell; only reading and editing files.
 5. **Original?** Written in the rules' own words, not pasted text; no links in rules (recipes keep links only in Sources).
 6. **Clear?** A weak model would understand and follow it: one imperative sentence, concrete.
 7. **In place?** The right file and section, within its byte budget (`rules/manifest.json`), no unrelated edits.
+8. **The owner's decisions?** Fits «The owner's standing decisions» in `review/CURATOR.md` (short output, no extra review rounds, tool limits fixed in the tool).
 
 A change stays only if every answer is yes. Otherwise undo it: restore that part of the file from `review/out/before/`, and mark the lesson rejected with the reason. You may also fix wording that is unclear (question 6) instead of rejecting. Check the curator's rejections too: if one is plainly wrong, you may accept the lesson and make the edit yourself, following `review/CURATOR.md`.
 
