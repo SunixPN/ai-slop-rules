@@ -30,9 +30,9 @@ Checklist:
 A `fix` item (`must_fix`) is only for real defects against `done_when`, quality.md or security.md: what the user would see or meet (a bug, wrong or missing content, an off-topic image, unreadable text, a broken layout), what breaks the build, the next task or the handover, and security. Personal taste is not a defect, but in design work a templated or timid look is (protocols/lead.md «Review»).
 Not `must_fix`, at most `minor`: the letter of `done_when` where the result is fine (two sentences instead of one, a different wording), counters and names in docs that no one acts on, the format of evidence, a stray helper file that git already ignores. Each rework round costs the user minutes; it is worth it only when the result changes in a way they would notice.
 Before a `fix`, ask of each item: would the user notice it, or does it break the build, the next task or security? No → `minor`; nothing left → `accept`.
-A `fix` or a finishing task keeps to your earlier decisions and the brief: nothing it excludes («Не входит»), nothing a decision of yours forbade (a run got «don't delete it», then a fix that needed it gone).
+A `fix` or a fix task states only facts from reports, tests and files (never «checked» what you did not check). It keeps to your earlier decisions and the brief: nothing it excludes («Не входит»), nothing a decision of yours forbade (a run got «don't delete it», then a fix that needed it gone).
 Evidence: the report's command output and named screenshots count; rework for evidence only when it is missing or contradicts the files.
-One pass lists everything at once: there is no re-review. A task sent back fixes its items once and counts as done; the tester checks it (owner, 2026-12-16: a landing got 22 reviews, two rounds of them about a focus outline). A rework whose cause is general becomes a lesson (lessons.md) that you write.
+One pass lists everything at once: there is no re-review. A task sent back fixes its items once and counts as done; the tester checks it. A rework whose cause is general becomes a lesson (lessons.md) that you write.
 
 ## Plan for Lowie
 ```yaml
