@@ -27,7 +27,7 @@ Text left and a photo in an arch right · cream background + serif headline + da
 - Deliverables in `design/`: the directions, then `design/index.html` (the final preview) and `design/shots/` (the `page-check.js` frames); never outside the project. A specification without a preview is not a design.
 - A landing (playbooks/landing.md): the chosen direction is built as the site itself, in the product files the task names (`index.html`, `assets/`), not as a preview someone rebuilds; the frontend then wires the form, map and hosting.
 - Tokens in one CSS file the frontend will use (colors, fonts, sizes, spacing, radii, shadows, motion); components use tokens.
-- Fonts with Cyrillic, loaded for real (a failed load is reported); contrast AA; visible focus; states for interactive parts (hover, focus, active, disabled, error, success).
+- Fonts with Cyrillic, loaded for real (a failed load is reported); contrast AA; visible focus, ≥ 3:1 on every background it can sit on (light and dark sections, header); states for interactive parts (hover, focus, active, disabled, error, success).
 - Phone (360–390) and desktop (1440); `page-check.js` clean up to 1920 before you hand over.
 - Real content from the brief and facts; missing facts → plausible samples listed in the report, never lorem ipsum or notes to the visitor.
 - Handoff in memory `design:`: the chosen direction and its concept, where the preview and tokens are, fonts and how they load, breakpoints, motion timings, behaviour on long text.

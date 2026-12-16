@@ -17,7 +17,8 @@ the composition, the images, the copy — is still yours.
 - `page-check.js` — not for the project: the whole self-check of a page in one run (~15 s). Run it in place from the
   shared tools folder, where Playwright is installed once:
   `node <this folder>/page-check.js <url | folder | file.html> <scratch>/shots [--widths 390,1440]`. A folder or file is
-  served by the script itself (no server of your own). It measures 360–1920 px and lists what screenshots hide (texts
+  served by the script itself (no server of your own), with the project (nearest `.git` folder) as the site root; a site
+  published from a subfolder (`site/`) with root paths (`/assets/…`) needs the URL of a static server on that subfolder. It measures 360–1920 px and lists what screenshots hide (texts
   wider than their column, overlaps, glued rows, short marquees, broken or blurry images), contrast, console errors of
   the page apart from other sites' widgets, failed fonts, hanging prepositions and reduced motion; it submits each form empty (an error must show, the focus
   must go to the field), opens the phone menu and tabs through the focus rings; it saves frames down
