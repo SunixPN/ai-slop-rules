@@ -6,13 +6,13 @@ The result is always good-looking and correct, unless the user explicitly asked 
 Aim for portfolio quality plus the playbook's «Bar by default». Show extras as proposals in the brief and plan. The lead verifies the result in the last stage review of the sprint.
 
 ## UI pre-delivery checklist
-Design applies these checks before handoff, frontend verifies the implementation, QA records evidence, and the lead holds the sprint to them in the last stage review.
+Design applies them, frontend verifies, QA records evidence, the lead checks them in the last stage review.
 
 - [ui-brand] Logo-swap test. If a competitor's logo fits equally well, revise. State a reason from the brief for each choice of palette, type and layout.
 - [ui-hierarchy] Use one focal point per screen, varied section weights and a memorable visual anchor.
 - [ui-copy-imagery] Give each headline a specific audience or outcome. Cut generic hype and formulaic triplets. Use real or honestly illustrative images.
 - [ui-motion] Each animation or prominent effect explains a state, action or hierarchy. Keep the reduced-motion version complete under `prefers-reduced-motion`.
-- [ui-proof] Use verified proof. Remove invented testimonials, unauthorized logos, unsupported numbers, lorem ipsum, example.com, placeholder links, dead links and template names, including in social previews.
+- [ui-proof] Use verified proof; invented testimonials, ratings, names, phones and prices only as samples in `assumptions` (task.md 4). Remove unauthorized logos, unsupported numbers, lorem ipsum, example.com, placeholder links, dead links and template names, including in social previews.
 - [ui-accessibility] Match the agreed preview and states. Verify contrast, labels, alt text, keyboard navigation and visible focus.
 - [ui-responsive-performance] Check 360–1920px, using the page-check matrix for web. Prevent overflow, overlap and layout shifts. Keep heavy assets off the first-paint path and use spacing, radius and shadow tokens consistently.
 
@@ -20,7 +20,7 @@ Design applies these checks before handoff, frontend verifies the implementation
 - Russian text uses «quotes», em dashes and non-breaking spaces where needed.
 
 ## Content
-- Use specific copy. Optimize user-owned, generated, drawn or free-licensed images for size, format and loading. Record stock sources in memory.
+- Use specific copy. Optimize every image for size, format and loading. Record stock sources in memory.
 - Favicon, page titles, meta description and social preview are part of "done".
 
 ## Correctness
