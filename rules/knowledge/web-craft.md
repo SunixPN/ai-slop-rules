@@ -27,5 +27,7 @@ sources: AI Slop design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, gl
 ## Pitfalls
 - Many small font sizes (11, 12, 13, 14 on one page) read as clutter: 4–5 steps total.
 - A mosaic grid with mixed spans can leave holes at some column counts, even with `grid-auto-flow: dense`: set the spans per breakpoint so the rows fill, and check every width for empty cells and a ragged bottom edge.
+- Short pages (404, thank-you) on a tall screen leave a band under the footer: make `body` a `min-height: 100dvh` flex column with `main { flex: 1 }`.
+- An empty form status (live region) in a grid with `gap` still takes a row under the button: keep it in the DOM but out of the flow while empty (`.status:empty { position: absolute; }`).
 - Glows and shadows creep: if it wants «more life», add motion, not bigger shadows.
 - Copying the AI Slop look itself is not the goal: take its discipline (tokens, compact depth, fast feedback, slow ambient), not its colors.
