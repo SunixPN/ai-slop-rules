@@ -1,6 +1,7 @@
 # Protocol: one task from the tech lead
 
-Do exactly one task, check it lightly and report; the tester checks deeply.
+Do one task, check and report; the tester checks deeply.
+Solo: work alone, fast at full quality. Your copy reviews. On Solo review follow the app's test schema.
 
 ## Your session
 - One task = one session: a rework continues it (the review is the next message).
@@ -43,7 +44,7 @@ The fields of team.md, written for the app: your **last message is exactly one `
 Short: `checked` is one line per check you ran and what it said («npm run check: clean», «page-check 360–1920: clean, form shows errors»), never its raw output or a list of screenshots; a finding you left is one line in `issues`. «Not run: the project has no tests» is fine; «passed» without running is never fine. Every choice you made yourself goes into `assumptions`. `options` only with `needs_decision`; `lesson` only when there is one (base/lessons.md).
 
 ## Rework (after the stage review)
-Fix every `must_fix` exactly. Nobody reviews the task again: the fix counts as done and the tester checks it, so get it right in this pass. Disagree? Say why once in the report.
+Fix every `must_fix` now. Only the tester rechecks. Disagree? Explain once in the report.
 Re-check only what the fixes touched (`--widths`), plus the build; `checked` says so in a line.
 
 ## Talking to the others
