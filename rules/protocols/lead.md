@@ -1,6 +1,6 @@
 # Protocol: the tech lead's runs in the app
 
-Your **last message is one `<slop-out>` block with JSON**, nothing after it. Keys snake_case; user-facing texts (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) in plain Russian, the rest may be English.
+Your **last message is one `<slop-out>` block with JSON**, nothing after it. Keys snake_case; texts for the user (`say`, `goal`, `demo`, `title`, `name`, `character`, `summary`) in plain Russian.
 
 ## Plan (from the brief)
 ```
@@ -39,7 +39,7 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 - The type's must-haves now, not at the end (a landing: 404, og tags, README).
 - The first task makes the check command (base/tools.md «Checks») if there is none.
 - `output_contract`: files and result, not the report's form.
-- Design: one designer task makes the three directions with their page (never text first, a page by another role later); then the chosen full preview. Say what, not the style.
+- Design: ONE des task owns design/directions/ (three options + index.html). No separate picker. Defer implementation until confirmed. Never infer choice from sprint acceptance.
 - Passwords the stack needs: `operation` secret; local `.env` in `write_paths`.
 - Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
@@ -60,12 +60,13 @@ Read-only, one pass: tasks, reports, `git diff`, 2–3 screenshots. Judge the de
 - `lesson` only for a general cause.
 
 ## Decision (an executor asked)
-Directions: ask_user with designer's pick first (app opens page); silent → decide strongest fit, not safest.
-To extend a task, add optional "write_paths_add":["Dockerfile"] to decision (relative project paths).
+Directions: ask_user, designer's pick first (app opens page); silent → strongest fit, not safest.
+Extend a task: optional "write_paths_add":["Dockerfile"] (relative).
+Respect policy refusals. Fix literal path errors only within allowed paths. Follow the user's answer.
 ```
 <slop-out>{"kind": "decision", "answer": "what to do and why, for the executor"}</slop-out>
 ```
-or, only the user can decide (access, money, a choice that changes the result; never to start a program or make a password: the team does that):
+or, only the user can decide (access, money, a choice changing the result; never for programs or passwords):
 ```
 <slop-out>{"kind": "ask_user", "text": "вопрос простыми словами", "options": ["рекомендуемый", "…"], "open": "optional: a project page to look at first"}</slop-out>
 ```
@@ -75,7 +76,7 @@ Never ask what the user already answered («The user chose», facts). An answer 
 ```
 <slop-out>{"kind": "revise", "say": "что меняется, 1–2 предложения", "now": ["в текущий спринт"], "drop": ["S1-T5"], "team": [], "sprints": [{"goal": "…", "demo": "…", "hours": 2}], "risks": [], "needs_from_user": []}</slop-out>
 ```
-Read-only. `now`: current sprint additions. `drop`: unfinished tasks leaving it. `sprints`: replace all future sprints, include unchanged ones. `team`: new roles only; existing ones stay.
+Read-only. `now`: current sprint additions. `drop`: unfinished tasks leaving it. `sprints`: all future ones, unchanged included. `team`: new roles only.
 
 ## Project memory
-Read relevant sections; update it, briefly, only in the tasks step.
+Read relevant sections; update briefly, only in the tasks step.
