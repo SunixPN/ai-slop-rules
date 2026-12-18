@@ -168,8 +168,16 @@ function pageWide() {
   const out = [];
   const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
   for (const h of document.querySelectorAll('h1, h2, h3')) {
-    const m = h.textContent.match(/(^|[\s«(—])([А-Яа-яЁёA-Za-z]{1,2}) (?=\S)/);
-    if (m) out.push({ kind: 'hanging-word', el: name(h), detail: `«${m[2]} » before a normal space` });
+    // Look ahead so consecutive short words share a separator. Show invisible spaces explicitly.
+    const text = h.textContent.trim();
+    const gap = /(?<=(?:^|[\s«(—])[А-Яа-яЁёA-Za-z]{1,2}) (?=\S)/g;
+    const at = text.search(gap);
+    if (at >= 0) {
+      const start = Math.max(0, at - 32);
+      const sample = s => s.slice(start, start + 96).replaceAll('\u00a0', '&nbsp;');
+      out.push({ kind: 'hanging-word', el: name(h), text: sample(text),
+        detail: 'Use NBSP after short words: ' + sample(text.replace(gap, '\u00a0')) });
+    }
   }
   // contrast: own text nodes against the first solid background up the tree; text over an image or gradient is skipped
   const rgb = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p[3] ?? 1]; };

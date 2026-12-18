@@ -7,6 +7,7 @@
 - Delegate long downloads, installs, pulls, builds and emulator launches to the app (task/lead protocol). Never poll.
 
 ## Checks
-- One **check command** per project (`npm run check`, or `scripts/check.*`), in memory `tools:`. The first task makes it; later tasks and the tester run it.
+- First task creates one **check command** (`npm run check` or `scripts/check.*`) in memory `tools:`. All roles reuse it.
 - It runs build, types, lint and tests; for web pages `kits/web/page-check.js` (layout, contrast, console, forms, phone menu, focus); for a bot, parser or API a smoke run on a real sample.
-- A missing check goes into it, not into a one-off script.
+- Add missing checks there.
+- No hardcoded local paths. Find shared tools via env or OS temp.

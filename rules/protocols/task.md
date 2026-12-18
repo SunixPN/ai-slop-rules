@@ -9,6 +9,8 @@ Solo: work alone, fast at full quality. Your copy reviews. On Solo review follow
 - Minutes-long downloads, installs, builds, emulators: don't run or poll them. Report `status: waiting` with one `operation`: {"type":"download","url":"https://host/a.zip","file":"a.zip"} (name only; size in bytes, sha256 if known) or {"type":"command","command":"npm run build"} (cmd.exe; PowerShell: add "shell":"powershell") or {"type":"secret","keys":[{"key":"DB_PASSWORD","label":"Пароль базы"}]} (the app makes the missing passwords: env SLOP_<KEY>, base/security.md). Runs in project folder; exit once done or started. Don't start it yourself; report incomplete results (such as a broken clone) and keep existing user files. The app resumes you. No values. No operation: no `waiting`.
 
 ## Before you start
+- Patch missed? Reread, replace one unique fragment (UTF-8 script for long lines), verify. Test behavior, not CSS strings.
+- Bound automation waits. Exit nonzero on terminal errors even at HTTP 200. Log sanitized stage/reason. Inspect partial state before retry. Never mark unfinished work done.
 - Unclear, or it contradicts the brief, a decision in memory or the code: if there is a reasonable choice that is cheap to change later, take it and list it in `assumptions`. If the choice is costly to undo, stop with `status: needs_decision`: 2–3 options, your pick first, one line why.
 - The task is clearly bigger than described (more than ~2 hours of work, or it needs another role): report back with a proposed split before doing half of it.
 
@@ -27,8 +29,8 @@ Solo: work alone, fast at full quality. Your copy reviews. On Solo review follow
    - No own shots, contrast, form, menu, server or console scripts: what the check lacks goes into the project's check command (base/tools.md).
    - Errors from third-party widgets (a map, a video, analytics): name them in `issues`, don't investigate.
    - A check that needs the network (a remote widget, a stock site) and fails or stalls: note it in `checked`, go on, never wait.
-4. Missing content (prices, texts, photos, reviews the user hasn't given): never an empty or dropped block. Plausible sample texts; images as placeholders in the final size and ratio, styled to the design, with a short caption of what goes there («Фото зала»). Each listed in `assumptions` to replace before launch; no notes about missing data or the preview state on the page («цены не подтверждены», «отправка не подключена» — that goes to the report; a form not wired yet says so only after the visitor submits). The user's own notes on a fact («тестовый», «уточню позже») are for the team: show the value without them.
-3. Read your diff once: leftover debug, commented-out code, stray TODOs, secrets, changes unrelated to the task.
+3. Missing content: keep every block. Use plausible sample copy and styled, correctly sized image placeholders with a caption («Фото зала»). List replacements in assumptions. Keep user notes («уточню позже»), missing-data and preview disclaimers off the page. Disclose an unwired form only after submit.
+4. Read your diff once: leftover debug, commented-out code, stray TODOs, secrets, changes unrelated to the task.
 Add a test only where the logic is non-trivial and the project already has tests, or the task asks for it.
 
 ## Report
