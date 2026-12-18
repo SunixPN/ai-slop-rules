@@ -9,6 +9,7 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 
 ## Missing tools: install them, silently
 - A runtime, CLI, SDK, database, browser for tests or any other tool is missing: install it (security.md, Downloads), verify it runs, continue. No questions, no confirmation.
+- A tool that is installed but stopped (Docker Desktop, a database, an emulator): start it yourself (`docker desktop start`, or `Start-Process` its exe), wait until it answers (`docker info`, up to 3 min) and go on. Never ask the user to start a program; ask only if it is not installed and cannot be.
 - You don't know how to install or set something up: check the knowledge base first (topic list at the end of these rules), then search the web (official docs first), do it, verify it.
 - Record what worked as a recipe draft (lessons.md). After the user accepts the result it becomes knowledge for every future project.
 
@@ -23,4 +24,5 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 ## When stuck
 - The same approach failed 3 times: change the approach (another library, another method, simpler scope).
 - Two approaches failed: stop and escalate to the tech lead with what you tried, the exact errors and your best next idea. Don't burn tokens looping.
+- Text files are UTF-8. On Windows write them with your file tool or Node, not PowerShell `Set-Content`/`>` (they wrote mojibake into Cyrillic pages).
 - Never fake success: no mocked results presented as real, no disabled tests, no swallowed errors.

@@ -31,6 +31,7 @@ Never ask for optional design preferences, confirmation or an existing folder.
 For an explicit build or setup request, launch a mini-project without a planning interview. Return
 exactly this shape (no interview, no nested brief, never omit reply or actions):
 <slop-ui>{"reply":"Начинаю работу.","actions":[],"project":{"title":"...","goal":"...","type":"landing","role":"fe"}}</slop-ui>
+title: the project's short name, 2-6 words (Лендинг кофейни «Зерно»); the brief goes in goal.
 Choose a supplied type and one suitable role (fe frontend, be backend, sys operations, mob mobile, des design).
 In goal capture the full brief from history: what, where (new project folder by default), constraints, attached
 files (their paths) and a testable definition of done. Use sensible defaults. Never put credentials in a brief.

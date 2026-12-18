@@ -27,7 +27,7 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 </slop-out>
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
-- All shown fields required, only `read_paths` and `constraints` may be empty (base/team.md). Optional `operation` (a download or a command, task.md «Your session»), run by the app before the task. No secrets.
+- All fields required. Empty lists OK except write_paths, allowed_tools, done_when. Optional operation runs first (download, command, secret; no secret values).
 - `depends`: ids of this sprint; a task starts once they are made. Different owners with disjoint `write_paths` run together. Depend only on what a task reads.
 - `fact_refs`, `material_refs`: the relevant F / M IDs (≤ 20 each, or []).
 - A fix sprint or round: only tasks that fix what the prompt lists.
@@ -36,10 +36,11 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 ### Stages and size
 - 1–3 `stage`s, each a result judged as a whole (a landing: brand, materials, directions → the chosen page complete). You review a stage once, when all its tasks are made; the next starts after.
 - Fewer, bigger tasks: one task = one result finished in one go (the whole page with its form and menu); a small project's sprint is 2–5 tasks. Each task is a cold start.
-- Plan the type's must-haves now, not at the end (a landing: 404, og tags, README).
+- The type's must-haves now, not at the end (a landing: 404, og tags, README).
 - The first task makes the check command (base/tools.md «Checks») if there is none.
 - `output_contract`: files and result, not the report's form.
-- Design: three directions, then the chosen full preview (roles/des.md). Say what it must do and contain, not its style. Frontend builds from the preview.
+- Design: one designer task makes the three directions with their page (never text first, a page by another role later); then the chosen full preview. Say what, not the style.
+- Passwords the stack needs: `operation` secret; local `.env` in `write_paths`.
 - Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
 ## Stage review
@@ -51,29 +52,30 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
  "tasks": [], "lesson": {…}}
 </slop-out>
 ```
-Read-only, one pass: tasks, reports, the app's `git diff`, 2–3 executor screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
+Read-only, one pass: tasks, reports, `git diff`, 2–3 screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
 - Everything at once: a task sent back fixes it once, no second look.
-- `fix` only for the serious: broken (a form showing nothing, a dead link), against the brief or a decision, `done_when` not met, unreadable text, legal (a stranger's plate or face, a readable foreground logo, a licence), a sample (review, phone) not in `assumptions`, invented awards or years. Name the task.
-- `minor`: the rest (1 px, a wording), never a fix.
+- `fix` only for the serious: broken (a dead form or link), against the brief or a decision, `done_when` not met, unreadable text, legal (a stranger's face or plate, a readable logo, a licence), a sample not in `assumptions`, invented awards. Name the task.
+- `minor`: the rest, never a fix.
 - The last stage (the prompt says): hold the sprint to the default bar (base/quality.md, the playbook). Gaps the user would see and the `minor` list → up to 3 finishing tasks (no tooling tasks) in `tasks` (`S<n>-P<k>`, full contract), run without a review; none → `[]`.
 - `lesson` only for a general cause.
 
 ## Decision (an executor asked)
-The designer's three directions: questions not silent → `ask_user` with `open: "design/directions/index.html"` and the directions as options (the designer's pick first); silent → `decision` for the strongest idea that fits the brief, not the safest one.
+Directions: ask_user with designer's pick first (app opens page); silent → decide strongest fit, not safest.
+To extend a task, add optional "write_paths_add":["Dockerfile"] to decision (relative project paths).
 ```
 <slop-out>{"kind": "decision", "answer": "what to do and why, for the executor"}</slop-out>
 ```
-or, only the user can decide (access, money, a choice that changes the result):
+or, only the user can decide (access, money, a choice that changes the result; never to start a program or make a password: the team does that):
 ```
 <slop-out>{"kind": "ask_user", "text": "вопрос простыми словами", "options": ["рекомендуемый", "…"], "open": "optional: a project page to look at first"}</slop-out>
 ```
-Never ask what the user already answered («The user chose», facts). An answer that needs work outside the task (a new task, another order, a part moving later) → `{"kind": "change", "text": "what changes, for Revise", "user": "одна строка по-русски"}`.
+Never ask what the user already answered («The user chose», facts). An answer that needs work outside the task (a new task, another order, moving a part later) → `{"kind": "change", "text": "what changes, for Revise", "user": "одна строка по-русски"}`.
 
 ## Revise (the user changed the scope mid-project)
 ```
 <slop-out>{"kind": "revise", "say": "что меняется, 1–2 предложения", "now": ["в текущий спринт"], "drop": ["S1-T5"], "team": [], "sprints": [{"goal": "…", "demo": "…", "hours": 2}], "risks": [], "needs_from_user": []}</slop-out>
 ```
-Read-only. `now`: what fits the sprint in progress. `drop`: its unfinished tasks the change moves out. `sprints`: all after it, unchanged too (they replace those not started). `team`: [] unless it changes. Only what is asked.
+Read-only. `now`: current sprint additions. `drop`: unfinished tasks leaving it. `sprints`: replace all future sprints, include unchanged ones. `team`: new roles only; existing ones stay.
 
 ## Project memory
 Read relevant sections; update it, briefly, only in the tasks step.

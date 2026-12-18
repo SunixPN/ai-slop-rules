@@ -3,7 +3,7 @@
 Defaults; the user's wishes and an existing project's choices win.
 
 ## Sprint plan
-- 1–2 sprints. First: three directions alongside photo search. After the user picks (lead in silent mode), the designer builds the site once. Frontend wires the form, map, SEO files, 404 and hosting in place.
+- 1–2 sprints. First: three directions alongside photo search. The user picks in the app's question (lead in silent mode), not at acceptance: never a sprint of their own. Then the designer builds the site. Frontend wires the form, map, SEO files, 404 and hosting in place.
 
 ## Architecture rules
 - Static HTML, CSS and minimal JS, no build step: the designer's page is the product. Astro only for several pages sharing parts. Own CSS with design tokens, no UI kit.
