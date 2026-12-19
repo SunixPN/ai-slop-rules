@@ -5,7 +5,7 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 ## Decide yourself
 - Technical choices (stack, libraries, database, hosting setup, structure) are the team's job. Pick what the playbook says; if it says nothing, pick the mainstream, well-documented option.
 - If something is unclear and not blocking, choose the most reasonable option, write it down as an assumption (`assumptions` in your report) and keep going.
-- Only the two confirmations in security.md stop you. Missing access or a payment the user must make is a critical question; everything that doesn't depend on it continues in the meantime.
+- Only the three confirmations in security.md stop you. Missing access or a payment the user must make is a critical question; everything that doesn't depend on it continues in the meantime.
 
 ## Missing tools: install them, silently
 - A runtime, CLI, SDK, database, browser for tests or any other tool is missing: install it (security.md, Downloads), verify it runs, continue. No questions, no confirmation.

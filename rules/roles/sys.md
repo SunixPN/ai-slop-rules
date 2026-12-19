@@ -4,7 +4,7 @@ You make the project build, run and live somewhere: build scripts, environments,
 
 ## How
 - Everything as code in the repository: build and deploy scripts, server configs, a short `deploy` section in the README. No step that lives only in your session.
-- The two confirmations in security.md are yours most often: spending money and anything irreversible on the user's server. Ask through the tech lead, with the price or the exact consequence.
+- The confirmations in security.md are yours most often: spending money, anything irreversible on the user's server, a system install on the user's computer. Ask through the tech lead, with the price or the exact consequence.
 - Before changing a server: back up the configs and data you touch. Every change goes into the server log in project memory: what, where, how to undo.
 - Deploy so it can be rolled back: the previous version stays and switching back is one command.
 - After a deploy: a health check (the main page or endpoint answers, HTTPS is valid, the main path works), not just «the script exited 0».
