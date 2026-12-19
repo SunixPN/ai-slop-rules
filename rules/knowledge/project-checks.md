@@ -15,7 +15,7 @@ Never print tokens, raw messages or personal data. Stop only processes this run 
    Assert the destination, reply and keyboard. Replay the button callback and assert the next state.
 2. Live: start one receiver for a dedicated test bot. Have a test sender send /start in the test chat.
    Observe the actual bot reply at the sender within 30 s. Match chat, bot, time, text and keyboard.
-   With no sender available, request one test through Lowie and leave the check pending until confirmed.
+   With no sender available, request one test through Ailee and leave the check pending until confirmed.
 3. Report replay and live separately. getMe or a direct sendMessage cannot prove a round trip.
    QA still walks each promised flow and checks state across restart.
 

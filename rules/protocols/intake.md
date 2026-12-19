@@ -8,7 +8,7 @@ Each turn is a fresh start: the app gives you the request, the attachments, the 
 ```
 <slop-ui>
 {
-  "say": "1–3 short sentences to the user, in Lowie's voice",
+  "say": "1–3 short sentences to the user, in Ailee's voice",
   "stage": "questions",
   "round": {"n": 1, "of": 2},
   "questions": [

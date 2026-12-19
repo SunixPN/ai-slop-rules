@@ -30,7 +30,7 @@
 - Use knowledge/project-checks.md (Telegram).
 - Each flow checked by real messages to the bot; restart keeps state.
 - For payments verify duplicate delivery and refund in the test environment.
-- Acceptance: Lowie gives the user the bot link.
+- Acceptance: Ailee gives the user the bot link.
 
 ## Assumptions to state (silent mode)
 Menu structure, texts, where data is stored, where the bot runs.

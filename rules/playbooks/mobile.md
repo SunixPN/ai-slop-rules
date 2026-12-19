@@ -26,7 +26,7 @@
 ## Done Criteria
 - The APK installs on an emulator or device; every flow from the brief checked with screenshots.
 - Check permission denial and offline recovery on installed target builds. Verify queued writes sync once when applicable.
-- Acceptance: Lowie gives the user the APK.
+- Acceptance: Ailee gives the user the APK.
 
 ## Assumptions to state (silent mode)
 Platforms, whether there are accounts, offline behavior.

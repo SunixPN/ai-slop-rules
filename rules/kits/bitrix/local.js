@@ -58,26 +58,48 @@ async function install(page, env, consent) {
   await page.locator('#create_db_N').check();
   await input('__wiz_database').fill(env.BX_DB);
   await next();
-  const visited = new Set();
+  return continueWizard(page, env, consent);
+}
+
+// Accept an already open wizard page, without replaying consent or DB creation.
+// A step is seen (observed), busy (the server works: modules, a progress bar, a disabled Next), ready (Next can be
+// pressed) and acted (we pressed Next once). Only an acted step that stays ready without moving is "did not advance";
+// watching a busy step never counts as acting on it. Next is pressed at most once per step.
+async function continueWizard(page, env, consent, { stepWait = 30000 } = {}) {
+  if (!consent) fail('license-consent-required');
+  const input = name => page.locator('input[name="' + name + '"]');
+  const seen = new Set(), acted = new Map();
   let previous = '', since = Date.now();
   const deadline = since + 12 * 60_000;
   while (Date.now() < deadline) {
     await page.waitForTimeout(600);
-    const text = await body();
+    const text = await page.locator('body').innerText();
     check(text);
     const step = await input('CurrentStepID').first().getAttribute('value', { timeout: 1200 }).catch(() => null);
-    if (!step && visited.has('data_install') && !await input('StepNext').count()) return;
+    if (!step && seen.has('data_install') && !await input('StepNext').count()) return;
     if (!step || !/^[a-z_]+$/i.test(step)) fail('unknown-step');
     if (await page.locator('.errortext:visible,.wizard-error:visible,#error_skip_button:visible').count()) fail('wizard-error');
-    const progress = step + ' ' + (text.match(/\b\d{1,3}%/g)?.at(-1) || '');
+    const percent = text.match(/\b\d{1,3}%/g)?.at(-1) || '';
+    const progress = step + ' ' + percent;
     if (progress !== previous) { console.log(progress); previous = progress; since = Date.now(); }
     if (Date.now() - since > 120000) fail('no-progress');
-    if (step === 'create_modules' || (step === 'data_install' && (!await input('StepNext').isVisible() || !await input('StepNext').isEnabled()))) {
-      visited.add(step);
+    seen.add(step);
+    const button = input('StepNext');
+    const ready = await button.isVisible().catch(() => false) && await button.isEnabled().catch(() => false);
+    if (step === 'create_modules' || step === 'update_modules' ||
+        (!ready && (step === 'data_install' || percent || await page.locator('progress:visible,[role=progressbar]:visible').count()))) continue;
+    if (/^(finish|complete|success|end)$/.test(step) && seen.has('data_install')) {
+      if (ready) await button.click();
+      return;
+    }
+    if (acted.has(step)) {
+      // pressed already: wait for the server to move on, never press twice (a second submit can replay a step)
+      if (Date.now() - acted.get(step) > stepWait) fail('step-did-not-advance');
       continue;
     }
-    if (visited.has(step) && step !== 'data_install') fail('step-did-not-advance');
+    if (!ready) continue; // no action offered yet; no-progress bounds the wait
     if (step === 'create_admin') {
+      if (!env.SLOP_ADMIN_PASSWORD) fail('missing-admin-secret');
       for (const [name, value] of Object.entries({
         login: env.BX_LOGIN || 'site_admin', admin_password: env.SLOP_ADMIN_PASSWORD,
         admin_password_confirm: env.SLOP_ADMIN_PASSWORD, email: env.BX_EMAIL || 'admin@localhost.local',
@@ -89,16 +111,12 @@ async function install(page, env, consent) {
         [...(item.labels || []), item.parentElement].some(el => el?.innerText?.trim().startsWith('Корпоративный сайт услуг'))));
       if (index < 0) fail('bundled-solution-missing');
       await radios.nth(index).check();
-    } else if (step === 'data_install') {
-      visited.add(step);
-      if (visited.has('finish-clicked')) fail('step-did-not-advance');
-      visited.add('finish-clicked');
-    } else if (/^(finish|complete|success|end)$/.test(step) && visited.has('data_install')) {
-      if (await input('StepNext').isVisible()) await next();
-      return;
-    } else if (!['select_template', 'select_theme', 'site_settings'].includes(step)) fail('unexpected-step');
-    visited.add(step);
-    await next();
+    } else if (!['select_template', 'select_theme', 'site_settings', 'data_install'].includes(step)) {
+      console.error('Inspect this step with Playwright. Preserve the installation. Do not replay setup.');
+      fail('unexpected-step');
+    }
+    acted.set(step, Date.now());
+    await button.click();
   }
   fail('wizard-timeout');
 }
@@ -137,21 +155,50 @@ async function verify(page, env) {
   fail('checker-inconclusive');
 }
 
+// No HTML, cookies, field values, error text or URLs in diagnostics.
+async function diagnostic(page) {
+  return page.evaluate(() => {
+    const step = document.querySelector('[name=CurrentStepID]')?.value || '';
+    const next = document.querySelector('[name=StepNext]');
+    return {
+      step: /^[a-z_]{1,48}$/i.test(step) ? step : 'unknown',
+      progress: document.body?.innerText.match(/\b\d{1,3}%/g)?.at(-1),
+      next: !next ? 'absent' : next.disabled ? 'disabled' : 'present',
+      inputs: document.querySelectorAll('input:not([type=hidden])').length,
+    };
+  });
+}
+
+// Resume only a post-DB step the server still exposes. Never replay a fresh installation here.
+async function resume(page, env, consent) {
+  if (!consent) fail('license-consent-required');
+  const response = await page.goto('/');
+  if (!response?.ok()) fail('http-error');
+  check(await page.locator('body').innerText());
+  const { step } = await diagnostic(page);
+  if (!['create_modules', 'update_modules', 'create_admin', 'select_wizard', 'select_template',
+    'select_theme', 'site_settings', 'data_install'].includes(step)) fail('no-resumable-step');
+  return continueWizard(page, env, consent);
+}
+
 async function main([mode, origin, ...args]) {
   if (mode === 'unpack') return unpack([origin, ...args]);
-  if (!['install', 'verify'].includes(mode)) fail('expected-install-or-verify');
+  if (!['install', 'resume', 'verify'].includes(mode)) fail('expected-install-resume-or-verify');
   const baseURL = localOrigin(origin);
   const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
   const browser = await chromium.launch({ headless: true });
   try {
-    for (const stage of mode === 'install' ? ['install', 'verify'] : ['verify']) {
+    for (const stage of mode === 'verify' ? ['verify'] : [mode, 'verify']) {
       const context = await browser.newContext({ baseURL, serviceWorkers: 'block' });
       await context.route('**/*', route => new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort());
       const page = await context.newPage();
       page.setDefaultTimeout(12000);
       try {
-        if (stage === 'install') await install(page, process.env, args.includes('--license-accepted'));
-        else await verify(page, process.env);
+        if (stage === 'verify') await verify(page, process.env);
+        else await (stage === 'resume' ? resume : install)(page, process.env, args.includes('--license-accepted'));
+      } catch (error) {
+        if (stage !== 'verify') console.error('wizard-state', JSON.stringify(await diagnostic(page).catch(() => ({}))));
+        throw error;
       } finally {
         const logout = page.locator('a[href*="logout=yes"]:visible').first();
         if (await logout.count().catch(() => 0)) await logout.click({ timeout: 2000 }).catch(() => {});
@@ -164,4 +211,4 @@ if (require.main === module) main(process.argv.slice(2)).catch(e => {
   console.error(e.codeName || 'check-local-wizard-and-environment');
   process.exitCode = 1;
 });
-module.exports = { localOrigin, install, verify, check };
+module.exports = { localOrigin, install, continueWizard, resume, diagnostic, verify, check };

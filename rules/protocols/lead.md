@@ -60,6 +60,7 @@ Read-only, one pass: tasks, reports, `git diff`, 2–3 screenshots. Judge the de
 - `lesson` only for a general cause.
 
 ## Decision (an executor asked)
+Shared kits are read-only; if one fails, use a temporary helper in project scratch, no project copy needed. Inspect partial state first, keep acceptance checks, never advise an unchanged rerun.
 Directions: ask_user, designer's pick first (app opens page); silent → strongest fit, not safest.
 Extend a task: optional "write_paths_add":["Dockerfile"] (relative).
 Respect policy refusals. Fix literal path errors only within allowed paths. Follow the user's answer.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "app_contract": 10,
+  "app_contract": 11,
   "about": "How an agent's instructions are assembled. Order is fixed so the prompt prefix stays stable and gets cached. Budgets are in bytes: the learning pipeline must compress or replace rules to stay within them, never just append.",
   "assemble": [
     "base/security.md",
@@ -19,7 +19,7 @@
     "providers/{provider}-cli.md"
   ],
   "roles": {
-    "pm": { "name": "Lowie", "file": "roles/pm.md" },
+    "pm": { "name": "Ailee", "file": "roles/pm.md" },
     "lead": { "name": "Макс", "file": "roles/lead.md" },
     "des": { "name": "Дизайнер", "file": "roles/des.md" },
     "fe": { "name": "Frontend", "file": "roles/fe.md" },

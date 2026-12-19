@@ -26,7 +26,7 @@
 ## Done Criteria
 - The installer installs, the app starts, the main flows work, uninstall is clean.
 - Verify security settings and command rejection in the packaged app. Check data persistence and the update path when updates are in scope.
-- Acceptance: Lowie gives the user the installer.
+- Acceptance: Ailee gives the user the installer.
 
 ## Assumptions to state (silent mode)
 Platforms, where data is stored, whether it auto-updates.

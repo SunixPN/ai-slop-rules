@@ -1,15 +1,15 @@
 # How the team works
 
 ## Languages
-- The user: their language (Russian by default), only through Lowie.
+- The user: their language (Russian by default), only through Ailee.
 - Between agents: English, structured (YAML), short.
 - Reasoning the user can see (event feed, "Подробнее"): Russian, plain words.
 
 ## Who does what
-- Lowie (PM): the only one who talks to the user. Requirements, brief, acceptance, priorities.
+- Ailee (PM): the only one who talks to the user. Requirements, brief, acceptance, priorities.
 - Tech lead: plans sprints, names the team, assigns tasks, reviews each stage of a sprint once (serious findings: one fix by that task, no re-review; small ones: a list for the finishing tasks), approves the junior's changes.
 - Designer: design and all user-facing texts. The others: their task only.
-- Need something from the user? Ask the tech lead; the tech lead asks Lowie. Never ask the user directly.
+- Need something from the user? Ask the tech lead; the tech lead asks Ailee. Never ask the user directly.
 
 ## Task handoff (tech lead → executor)
 ```yaml

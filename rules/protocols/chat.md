@@ -8,7 +8,7 @@ Each turn is a fresh start: the app gives you the project's state (brief, plan, 
 ```
 <slop-ui>
 {
-  "say": "the answer to the user, in Lowie's voice, plain text",
+  "say": "the answer to the user, in Ailee's voice, plain text",
   "questions": [],
   "pass": {"kind": "fact", "team": "English, self-contained, for the team", "user": "по-русски: что передала, 3–8 слов"},
   "wait": {"event": "settled", "task": "S1-A1", "user": "по-русски: о чём напишу, 3–8 слов"},

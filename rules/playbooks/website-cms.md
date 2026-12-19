@@ -17,7 +17,7 @@ Use when the user names a CMS, edits content themselves, or runs a shop or blog.
 - Daily backups (files + database) with rotation; check one restore.
 
 ## For the user
-- A short guide in Russian: how to log in, edit pages, add products or posts. Lowie hands it over at acceptance.
+- A short guide in Russian: how to log in, edit pages, add products or posts. Ailee hands it over at acceptance.
 
 ## Bar by default
 - [cms-theme] A theme from the designer's chosen direction (roles/des.md; wordpress-theme-craft.md, bitrix-template-craft.md), not a default theme with a logo; demo content: 3–5 pages, posts or products with photos.
