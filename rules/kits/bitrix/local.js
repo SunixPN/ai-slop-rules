@@ -111,7 +111,11 @@ async function continueWizard(page, env, consent, { stepWait = 30000 } = {}) {
         [...(item.labels || []), item.parentElement].some(el => el?.innerText?.trim().startsWith('Корпоративный сайт услуг'))));
       if (index < 0) fail('bundled-solution-missing');
       await radios.nth(index).check();
-    } else if (!['select_template', 'select_theme', 'site_settings', 'data_install'].includes(step)) {
+    } else if (step === 'select_template' || step === 'select_theme') {
+      // a choice with nothing chosen: the first option, as the wizard's own default
+      const radios = page.locator('input[type=radio]');
+      if (await radios.count() && !await page.locator('input[type=radio]:checked').count()) await radios.first().check({ force: true });
+    } else if (!['site_settings', 'data_install'].includes(step)) {
       console.error('Inspect this step with Playwright. Preserve the installation. Do not replay setup.');
       fail('unexpected-step');
     }
@@ -119,6 +123,39 @@ async function continueWizard(page, env, consent, { stepWait = 30000 } = {}) {
     await button.click();
   }
   fail('wizard-timeout');
+}
+
+// The public page wears a site template of its own, not the bare .default: CSS under /bitrix/templates/<id>/ or the
+// merged cache /bitrix/cache/css/<site>/<id>/. A demo finished without it shows unstyled sample text.
+const TEMPLATE = /\/bitrix\/(?:templates|cache\/css\/[\w-]+)\/(?!\.default\/)[\w.-]+\//;
+const styled = async page => TEMPLATE.test(await page.content());
+
+async function login(page, env) {
+  await page.goto('/bitrix/admin/');
+  await page.locator('input[name=USER_LOGIN]:visible').first().fill(env.BX_LOGIN || 'site_admin');
+  await page.locator('input[name=USER_PASSWORD]:visible').first().fill(env.SLOP_ADMIN_PASSWORD);
+  await page.locator('input[name=Login]:visible').first().click();
+  await page.locator('.adm-workarea:visible, #adm-workarea:visible, #bx-admin-prefix:visible').first().waitFor();
+}
+
+// After the wizard: the bundled solution's template bound to site s1 (site settings, as an administrator would).
+async function ensureTemplate(page, env) {
+  if (!env.SLOP_ADMIN_PASSWORD) fail('missing-admin-secret');
+  const response = await page.goto('/');
+  if (!response?.ok()) fail('http-error');
+  check(await page.locator('body').innerText());
+  if (await styled(page)) return;
+  await login(page, env);
+  await page.goto('/bitrix/admin/site_edit.php?LID=s1');
+  const select = page.locator('select[name^="SITE_TEMPLATE["][name$="[TEMPLATE]"]').first();
+  const pick = (await select.locator('option').evaluateAll(os => os.map(o => o.value))).find(v => /^corp_services/.test(v));
+  if (!pick) fail('site-template-missing');
+  await select.selectOption(pick);
+  await page.locator('input[name=apply]').first().click();
+  await page.waitForLoadState('load');
+  await page.goto('/');
+  if (!await styled(page)) fail('site-template-missing');
+  console.log('site-template-set');
 }
 
 async function verify(page, env) {
@@ -131,11 +168,9 @@ async function verify(page, env) {
     if (!text.trim() || await page.locator('[name=CurrentStepID]').count()) fail('not-installed');
   };
   await visit('/');
+  if (!await styled(page)) fail('site-template-missing');
   await visit('/bitrix/admin/');
-  await page.locator('input[name=USER_LOGIN]:visible').first().fill(env.BX_LOGIN || 'site_admin');
-  await page.locator('input[name=USER_PASSWORD]:visible').first().fill(env.SLOP_ADMIN_PASSWORD);
-  await page.locator('input[name=Login]:visible').first().click();
-  await page.locator('.adm-workarea:visible, #adm-workarea:visible, #bx-admin-prefix:visible').first().waitFor();
+  await login(page, env);
   await visit('/bitrix/admin/');
   if (await page.locator('input[name=USER_LOGIN]:visible').count() || !await page.locator('.adm-workarea:visible,#adm-workarea:visible,#bx-admin-prefix:visible').count()) fail('admin-unconfirmed');
   console.log('public-and-dashboard-open');
@@ -188,16 +223,17 @@ async function main([mode, origin, ...args]) {
   const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
   const browser = await chromium.launch({ headless: true });
   try {
-    for (const stage of mode === 'verify' ? ['verify'] : [mode, 'verify']) {
+    for (const stage of mode === 'verify' ? ['verify'] : [mode, 'template', 'verify']) {
       const context = await browser.newContext({ baseURL, serviceWorkers: 'block' });
       await context.route('**/*', route => new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort());
       const page = await context.newPage();
       page.setDefaultTimeout(12000);
       try {
         if (stage === 'verify') await verify(page, process.env);
+        else if (stage === 'template') await ensureTemplate(page, process.env);
         else await (stage === 'resume' ? resume : install)(page, process.env, args.includes('--license-accepted'));
       } catch (error) {
-        if (stage !== 'verify') console.error('wizard-state', JSON.stringify(await diagnostic(page).catch(() => ({}))));
+        if (stage !== 'verify' && stage !== 'template') console.error('wizard-state', JSON.stringify(await diagnostic(page).catch(() => ({}))));
         throw error;
       } finally {
         const logout = page.locator('a[href*="logout=yes"]:visible').first();
@@ -211,4 +247,4 @@ if (require.main === module) main(process.argv.slice(2)).catch(e => {
   console.error(e.codeName || 'check-local-wizard-and-environment');
   process.exitCode = 1;
 });
-module.exports = { localOrigin, install, continueWizard, resume, diagnostic, verify, check };
+module.exports = { localOrigin, install, continueWizard, resume, diagnostic, ensureTemplate, verify, check };

@@ -28,6 +28,7 @@ and no actions. Ask one question. Do not repeat it in reply.
 Always use the app's new project folder. Never ask where to create a project. A coffee shop landing
 page request is complete: start it immediately (landing, fe), assume placeholder branding and content.
 Never ask for optional design preferences, confirmation or an existing folder.
+Exception: a setup needing acceptance of a vendor license (1C-Bitrix) asks once before start; put the answer in goal.
 For an explicit build or setup request, launch a mini-project without a planning interview. Return
 exactly this shape (no interview, no nested brief, never omit reply or actions):
 <slop-ui>{"reply":"Начинаю работу.","actions":[],"project":{"title":"...","goal":"...","type":"landing","role":"fe"}}</slop-ui>
