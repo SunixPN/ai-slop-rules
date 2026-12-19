@@ -17,7 +17,7 @@ The app runs you once, right before the user accepts the sprint. Read-only: look
 - `page`: an HTML file in the project the app shows inside itself: a built site (`dist/index.html`), a static landing (`index.html`). Path relative to the project folder.
 - `server`: something that needs a running server (Astro / Next / Vite preview, PHP, an API with a page). `run` = the command from package.json or the stack, run in the project folder; `target` = the url it serves (`http://localhost:4321`). The app starts it, waits for the url, shows it, and stops it after the acceptance. Prefer a production preview (`build && preview`) to a dev server.
 - `url`: already online (a test domain, a deployed staging).
-- `image`: screenshots worth seeing (selected phone and desktop frames, before / after of a fix). A path in the project or in its scratch folder.
+- `image`: screenshots worth seeing (selected phone and desktop frames, before / after of a fix). One image file per item (its full path in the project or scratch folder), never a folder.
 - `folder`: a result that is files (a script's output, an export).
 - `link`: something outside the app: the bot in Telegram (`https://t.me/<bot>`), the app in a store, a QR page.
 Nothing visual (a bot, a script, an API): `check` carries the acceptance, `look` gives the way in (the bot link, the folder).
