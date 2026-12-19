@@ -30,3 +30,4 @@ Deliverables, not sources: the logo, a PDF, an archive, a database dump, a docum
 
 ## access: logins the user needs
 An admin panel, hosting, a test server. Never a password here: `secret` names it (the app keeps the value in the system keychain, the user sees «Показать»). A password the team made in this sprint and the app doesn't have yet: put it in `secrets` of this answer (rules: base/security.md «Secrets»).
+A login or password a script wrote to the project's `.env`: the prompt lists its names; `login` and `secret` take those names exactly, the app shows the values. The project has a login (an admin panel, a CMS): `access` is never empty.
