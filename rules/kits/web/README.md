@@ -57,6 +57,7 @@ Explicit shots and failed steps save PNGs in `<out>/_flow` even with `--no-shots
 
 ## Photos (preparation only)
 Use photos.js instead of writing scripts. Run from shared tools with sharp installed there for image processing.
+Keep sheet.jpg and candidates.json in a named project scratch subfolder. Before searching, reuse suitable licensed assets, credits and any existing sheet. Batch distinct queries in one search and all picks with fallback IDs in one prepare. After two unproductive searches change art direction within the chosen concept or request essential real photos. Never fill a rejected design.
 Use absolute paths. Keep the tool, input JSON and search directory outside the site.
 
 1. Save queries.json as `["coffee roaster","espresso ceramic cup"]`.

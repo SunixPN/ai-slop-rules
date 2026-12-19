@@ -11,11 +11,13 @@ Solo: work alone, fast at full quality. Your copy reviews. On Solo review follow
 ## Before you start
 - Patch missed? Reread, replace one unique fragment (UTF-8 script for long lines), verify. Test behavior, not CSS strings.
 - Bound automation waits. Exit nonzero on terminal errors even at HTTP 200. Log sanitized stage/reason. Inspect partial state before retry. Never mark unfinished work done.
-- Unclear, or it contradicts the brief, a decision in memory or the code: if there is a reasonable choice that is cheap to change later, take it and list it in `assumptions`. If the choice is costly to undo, stop with `status: needs_decision`: 2–3 options, your pick first, one line why.
-- The task is clearly bigger than described (more than ~2 hours of work, or it needs another role): report back with a proposed split before doing half of it.
+- Ambiguity or conflict: record reversible choices in `assumptions`. For costly decisions return `needs_decision` with 2–3 options, preferred first and why.
+- Over ~2h or needs another role? Propose a split early.
 
 ## Scope
 - Only what `done_when` and `output_contract` ask. Read from `read_paths`; change only `write_paths`; use only `allowed_tools` and sources. No unrequested features, refactors, renames, dependency upgrades or reformatting of untouched code.
+- Solo "." covers required project files. No self-approval. Respect guard, consent and read-only reviews.
+- Reuse partial files, downloads and running services. Two identical errors: change approach. Use direct URLs, correct extensions and checksums. Verify before extraction.
 - If a required input, tool or write path is missing from the contract, return `needs_decision` instead of expanding scope yourself.
 - Something else is broken and you noticed: put it in `issues` with severity. Fix it only if it blocks your task, and say so.
 - The project's own conventions (structure, naming, style, design tokens) beat your preferences. Decisions in memory are binding; to challenge one, say why in the report.

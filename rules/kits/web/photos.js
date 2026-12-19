@@ -127,11 +127,19 @@ async function search(dir, queries, count = 4) {
           const candidates = rows.filter(c => valid(c) && (!c.width || c.width >= 1600) &&
             media(c.thumb) && media(c.url) && !seen.has(c.url));
           let failed = 0;
-          for (const c of candidates) {
+          for (let i = 0; i < candidates.length;) {
             if (entries.length - start >= count || failed >= 2) break;
-            if (seen.has(c.url)) continue;
-            try { await add({ ...c, query: q }, await request(c.thumb, true)); }
-            catch { failed++; }
+            // Bounded parallel fetch. Keep stable contact sheet IDs even if later requests finish first.
+            const batch = candidates.slice(i, i + Math.min(3, count - (entries.length - start)));
+            i += batch.length;
+            const previews = await Promise.allSettled(batch.map(c => request(c.thumb, true)));
+            for (const [n, result] of previews.entries()) {
+              const c = batch[n];
+              if (seen.has(c.url)) continue;
+              if (result.status === 'rejected') { failed++; continue; }
+              try { await add({ ...c, query: q }, result.value); }
+              catch { failed++; }
+            }
           }
         } catch { console.warn(source.name + ' unavailable, trying next source'); }
       }

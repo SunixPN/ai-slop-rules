@@ -34,12 +34,12 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 - No tester tasks (the app tests the sprint); checks go into `done_when`.
 
 ### Stages and size
-- 1–3 `stage`s, each a result judged as a whole (a landing: brand, materials, directions → the chosen page complete). You review a stage once, when all its tasks are made; the next starts after.
-- Fewer, bigger tasks: one task = one result finished in one go (the whole page with its form and menu); a small project's sprint is 2–5 tasks. Each task is a cold start.
+- 1–3 stages. Review each once when complete, then start the next. Group related work (2–5 tasks per small sprint, each a cold start).
 - The type's must-haves now, not at the end (a landing: 404, og tags, README).
 - The first task makes the check command (base/tools.md «Checks») if there is none.
 - `output_contract`: files and result, not the report's form.
-- Design: ONE des task owns design/directions/ (three options + index.html). No separate picker. Defer implementation until confirmed. Never infer choice from sprint acceptance.
+- ONE des task owns only design/directions/ (three options + index.html). No separate picker. Explicit choice accepts the gallery. Then implement, never polish rejected options or ask again. Keep product QA.
+- Include entry points, routes and tests in integration write_paths. Serialize shared edits via depends.
 - Passwords the stack needs: `operation` secret; local `.env` in `write_paths`.
 - Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
