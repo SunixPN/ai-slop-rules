@@ -1,6 +1,6 @@
 # MODX Revolution and Drupal — install, extend, update safely
 applies_to: MODX Revolution 3.x (MiniShop2/MiniShop3 shops), Drupal 10/11; PHP 8.1+, MySQL/MariaDB; shared hosting or VPS
-verified: imported 2026-12-09
+verified: imported 2026-12-09; local Docker notes 2026-12-20 (Drupal and MODX runs)
 sources: modx-pro/modx-docs (facts only, no license — it is the official skill for writing docs.modx.pro, not for building sites); docs.modx.com, docs.modx.pro, drupal.org/docs. OpenCart and Joomla have their own files (opencart.md, joomla.md).
 
 ## Common rules
@@ -20,6 +20,12 @@ sources: modx-pro/modx-docs (facts only, no license — it is the official skill
 - Extend with contrib modules (`composer require drupal/<module>`), custom modules in `web/modules/custom`, themes in `web/themes/custom` (Twig, Single Directory Components).
 - Config management: develop locally, `drush cex`, commit, deploy, `drush cim` on production — never configure production by hand.
 - Security: follow drupal.org security advisories; `composer update drupal/core-* --with-dependencies` + `drush updb` on updates.
+
+## Local on Windows (Docker)
+- Drupal: the official `drupal:<major>-apache` image already has PHP with gd, pdo_mysql, opcache, zip and Composer; pick the tag whose PHP meets the core's requirement (`composer check-platform-reqs`). Never compile PHP extensions in your own Dockerfile. MariaDB in a second service.
+- Drupal: run Composer inside that image, not in `composer:2` (no gd there). Keep the codebase and `vendor` in the container or a named volume: Composer over a Windows bind mount is slow and hits its 300 s process timeout. Install with `drush site:install standard` (`composer require drush/drush`), the admin and database passwords from `.env`.
+- MODX: install from the built release package (modx.com/download); a git clone of modxcms/revolution is a source tree that needs `_build/transport.core.php` first. A `php:<ver>-apache` image with pdo_mysql, gd, zip, plus MariaDB in a second service; the documented CLI install is `php setup/index.php --installmode=new --config=<xml>`, then remove `setup/`.
+- Never a database server or PHP installed into Windows for a local site (security.md, confirmations).
 
 ## Verify
 - Admin and public part over HTTPS; `/setup/` (MODX) gone; a test form/order passes; backups restore.
