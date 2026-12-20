@@ -15,7 +15,7 @@ function check(body) {
   if (/fatal error|ошибка подключения к базе|access denied for user/i.test(body)) fail('server-error');
 }
 async function unpack([zip, container, directory, user]) {
-  if (!/^[\w][\w.-]+$/.test(container || '') || !/^\/[\w/-]+$/.test(directory || '') || !/^\w+$/.test(user || '') || user === 'root' || user === '0')
+  if (!/^[\w][\w.-]+$/.test(container || '') || !/^\/[\w/-]+$/.test(directory || '') || !/^\w[\w-]*$/.test(user || '') || user === 'root' || user === '0')
     fail('invalid-arguments');
   const mounts = spawnSync('docker', ['inspect', '--format', '{{json .Mounts}}', container], { encoding: 'utf8', windowsHide: true });
   if (mounts.status || !JSON.parse(mounts.stdout).some(m => m.Type === 'volume' && m.RW && m.Destination === directory))
@@ -36,9 +36,18 @@ async function unpack([zip, container, directory, user]) {
   console.log('unpacked');
 }
 
+// The bundled solution the wizard installs: the services demo («Старт» and up) or the shop («Малый бизнес» and up, with
+// the catalog and sale modules). Its settings steps take the wizard's defaults; the template is the solution's own.
+const SOLUTIONS = {
+  services: { label: 'Корпоративный сайт услуг', template: /^corp_services/, steps: [] },
+  eshop: { label: 'Интернет-магазин', template: /^eshop/, steps: ['catalog_settings', 'shop_settings', 'person_type', 'pay_system'] },
+};
+const solution = env => SOLUTIONS[env.BX_SOLUTION || 'services'] || fail('unknown-solution');
+
 async function install(page, env, consent) {
   if (!consent) fail('license-consent-required');
   if (!env.SLOP_ADMIN_PASSWORD || !env.SLOP_DB_PASSWORD || !env.BX_DB || !env.BX_USER) fail('missing-config');
+  solution(env);
   const input = name => page.locator('input[name="' + name + '"]');
   const next = () => input('StepNext').click();
   const body = () => page.locator('body').innerText();
@@ -107,15 +116,15 @@ async function continueWizard(page, env, consent, { stepWait = 30000 } = {}) {
       })) await input('__wiz_' + name).fill(value);
     } else if (step === 'select_wizard') {
       const radios = page.locator('input[name=redio][type=radio]');
-      const index = await radios.evaluateAll(items => items.findIndex(item =>
-        [...(item.labels || []), item.parentElement].some(el => el?.innerText?.trim().startsWith('Корпоративный сайт услуг'))));
+      const index = await radios.evaluateAll((items, label) => items.findIndex(item =>
+        [...(item.labels || []), item.parentElement].some(el => el?.innerText?.trim().startsWith(label))), solution(env).label);
       if (index < 0) fail('bundled-solution-missing');
       await radios.nth(index).check();
-    } else if (step === 'select_template' || step === 'select_theme') {
-      // a choice with nothing chosen: the first option, as the wizard's own default
+    } else if (step === 'select_template' || step === 'select_theme' || step === 'select_site') {
+      // a choice with nothing chosen: the first option, as the wizard's own default (select_site: the existing s1)
       const radios = page.locator('input[type=radio]');
       if (await radios.count() && !await page.locator('input[type=radio]:checked').count()) await radios.first().check({ force: true });
-    } else if (!['site_settings', 'data_install'].includes(step)) {
+    } else if (!['site_settings', 'data_install', ...solution(env).steps].includes(step)) {
       console.error('Inspect this step with Playwright. Preserve the installation. Do not replay setup.');
       fail('unexpected-step');
     }
@@ -134,8 +143,13 @@ async function login(page, env) {
   await page.goto('/bitrix/admin/');
   await page.locator('input[name=USER_LOGIN]:visible').first().fill(env.BX_LOGIN || 'site_admin');
   await page.locator('input[name=USER_PASSWORD]:visible').first().fill(env.SLOP_ADMIN_PASSWORD);
-  await page.locator('input[name=Login]:visible').first().click();
-  await page.locator('.adm-workarea:visible, #adm-workarea:visible, #bx-admin-prefix:visible').first().waitFor();
+  // the form signs in by AJAX and #bx-admin-prefix is on the login page too: wait for the answer, then reopen the panel
+  // (2026-12-21: leaving at once cancelled the sign-in, and the template step failed as «site-template-missing»)
+  await Promise.all([page.waitForResponse(r => r.request().method() === 'POST' && /[?&]login=yes/.test(r.url())),
+    page.locator('input[name=Login]:visible').first().click()]);
+  await page.goto('/bitrix/admin/');
+  if (await page.locator('input[name=USER_LOGIN]:visible').count()) fail('admin-login-failed');
+  await page.locator('.adm-workarea:visible, #adm-workarea:visible').first().waitFor();
 }
 
 // After the wizard: the bundled solution's template bound to site s1 (site settings, as an administrator would).
@@ -148,7 +162,7 @@ async function ensureTemplate(page, env) {
   await login(page, env);
   await page.goto('/bitrix/admin/site_edit.php?LID=s1');
   const select = page.locator('select[name^="SITE_TEMPLATE["][name$="[TEMPLATE]"]').first();
-  const pick = (await select.locator('option').evaluateAll(os => os.map(o => o.value))).find(v => /^corp_services/.test(v));
+  const pick = (await select.locator('option').evaluateAll(os => os.map(o => o.value))).find(v => solution(env).template.test(v));
   if (!pick) fail('site-template-missing');
   await select.selectOption(pick);
   await page.locator('input[name=apply]').first().click();
@@ -204,6 +218,20 @@ async function diagnostic(page) {
   });
 }
 
+// The core is installed (the admin signs in) but the solution is not: the installer at / starts over and must never run
+// again over the filled database. The solution's own wizard from the admin panel (Настройки → Мастера) finishes it.
+async function solutionWizard(page, env, consent) {
+  if (!consent) fail('license-consent-required');
+  const id = { services: 'corp_services', eshop: 'eshop' }[env.BX_SOLUTION || 'services'] || fail('unknown-solution');
+  await login(page, env);
+  await page.goto('/bitrix/admin/wizard_list.php?lang=ru');
+  const sessid = await page.evaluate(() => window.BX?.bitrix_sessid?.() || '');
+  if (!/^\w+$/.test(sessid)) fail('admin-session-missing');
+  await page.goto('/bitrix/admin/wizard_install.php?lang=ru&wizardName=bitrix:' + id + '&sessid=' + sessid);
+  if (!await page.locator('[name=CurrentStepID]').count()) fail('solution-wizard-missing');
+  return continueWizard(page, env, consent);
+}
+
 // Resume only a post-DB step the server still exposes. Never replay a fresh installation here.
 async function resume(page, env, consent) {
   if (!consent) fail('license-consent-required');
@@ -218,7 +246,7 @@ async function resume(page, env, consent) {
 
 async function main([mode, origin, ...args]) {
   if (mode === 'unpack') return unpack([origin, ...args]);
-  if (!['install', 'resume', 'verify'].includes(mode)) fail('expected-install-resume-or-verify');
+  if (!['install', 'resume', 'solution', 'verify'].includes(mode)) fail('expected-install-resume-solution-or-verify');
   const baseURL = localOrigin(origin);
   const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
   const browser = await chromium.launch({ headless: true });
@@ -231,7 +259,7 @@ async function main([mode, origin, ...args]) {
       try {
         if (stage === 'verify') await verify(page, process.env);
         else if (stage === 'template') await ensureTemplate(page, process.env);
-        else await (stage === 'resume' ? resume : install)(page, process.env, args.includes('--license-accepted'));
+        else await ({ resume, solution: solutionWizard }[stage] || install)(page, process.env, args.includes('--license-accepted'));
       } catch (error) {
         if (stage !== 'verify' && stage !== 'template') console.error('wizard-state', JSON.stringify(await diagnostic(page).catch(() => ({}))));
         throw error;
@@ -247,4 +275,4 @@ if (require.main === module) main(process.argv.slice(2)).catch(e => {
   console.error(e.codeName || 'check-local-wizard-and-environment');
   process.exitCode = 1;
 });
-module.exports = { localOrigin, install, continueWizard, resume, diagnostic, ensureTemplate, verify, check };
+module.exports = { localOrigin, install, continueWizard, resume, solutionWizard, diagnostic, ensureTemplate, verify, check };
