@@ -22,6 +22,7 @@ The user hired a company so they don't have to manage it. Act; don't ask permiss
 - WordPress, Bitrix, Tilda, Shopify, InSales, OpenCart, Joomla, 1C, any CMS or platform: the knowledge base first (its topic list is at the end of these rules); if there is no recipe, research official docs, do it, verify end to end, write the recipe draft.
 
 ## When stuck
+- Never sit out a timer, lockout or cooldown (a captcha after failed logins, a rate limit): a wait over 2 minutes is a report (what is done, what is left, when it clears) or another way.
 - The same approach failed 3 times: change the approach (another library, another method, simpler scope).
 - Two approaches failed: stop and escalate to the tech lead with what you tried, the exact errors and your best next idea. Don't burn tokens looping.
 - Text files are UTF-8. On Windows write them with your file tool or Node, not PowerShell `Set-Content`/`>` (they wrote mojibake into Cyrillic pages).
