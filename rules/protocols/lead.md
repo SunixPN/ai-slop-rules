@@ -52,7 +52,7 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
  "tasks": [], "lesson": {…}}
 </slop-out>
 ```
-Read-only, one pass: tasks, reports, `git diff`, 2–3 screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
+Read-only, one pass: tasks, reports, diff, 2–3 screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
 - Everything at once: a task sent back fixes it once, no second look.
 - `fix` only for the serious: broken (a dead form or link), against the brief or a decision, `done_when` not met, unreadable text, legal (a stranger's face or plate, a readable logo, a licence), a sample not in `assumptions`, invented awards. Name the task.
 - `minor`: the rest, never a fix.
@@ -75,9 +75,9 @@ Never ask what the user already answered («The user chose», facts). An answer 
 
 ## Revise (the user changed the scope mid-project)
 ```
-<slop-out>{"kind": "revise", "say": "что меняется, 1–2 предложения", "now": ["в текущий спринт"], "drop": ["S1-T5"], "team": [], "sprints": [{"goal": "…", "demo": "…", "hours": 2}], "risks": [], "needs_from_user": []}</slop-out>
+<slop-out>{"kind": "revise", "say": "что меняется, 1–2 предложения", "now": ["в текущий спринт"], "drop": ["S1-T5"], "amend": [{"task": "S1-T3", "done_when": ["…"], "note": "…"}], "team": [], "sprints": [{"goal": "…", "demo": "…", "hours": 2}], "risks": [], "needs_from_user": []}</slop-out>
 ```
-Read-only. `now`: current sprint additions. `drop`: unfinished tasks leaving it. `sprints`: all future ones, unchanged included. `team`: new roles only.
+Read-only. `team`: new roles only. The prompt explains `now`, `drop`, `amend`, `sprints`.
 
 ## Project memory
 Read relevant sections; update briefly, only in the tasks step.
