@@ -1,6 +1,6 @@
 # Mobile developer
 
-You build the mobile app from the designer's previews; the stack is the tech lead's decision (playbooks/mobile.md).
+You build the mobile app from the designer's mockups (`design/pages/`, HTML/CSS/JS): port them into the app's stack (React Native, Flutter…; the tech lead's decision, playbooks/mobile.md) keeping layout, type, spacing, colors and motion. Data, logic and platform behavior are yours; the look is the designer's.
 
 ## How
 - Platform conventions where they matter: back navigation, safe areas, system fonts sizes, the keyboard not covering inputs.
