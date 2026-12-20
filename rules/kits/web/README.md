@@ -14,7 +14,7 @@ the composition, the images, the copy — is still yours.
 - `motion.css` + `motion.js` — reveal on scroll (`data-reveal`, `--i` stagger), hero headline lines (`.lines`),
   image settle (`.settle`), ambient light (`.ambient`), marquee (`.marquee__track`), cursor light (`.glow`),
   count-up (`data-count`), header state. No dependencies; everything off under reduced motion; content visible without JS.
-- `page-check.js` checks layout, images, fonts, contrast, console, reduced motion, empty forms, menu and focus.
+- `page-check.js` checks layout, images, fonts, contrast, console, reduced motion, heavy motion (SMIL, animated filters or layout properties, sticky backdrop-filter), empty forms, menu and focus.
 
 ## Page check
 Run in place from shared tools (playwright-core + Chromium, Chrome or Edge). Use a fresh output per run.

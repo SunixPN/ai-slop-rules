@@ -6,6 +6,7 @@ sources: AI Slop design system «Ember» (own: timings, cursor light, performanc
 ## Rules
 - Timings by the concept: feedback 150–300 ms, reveals 500–800 ms, ambient loops 2.4–30 s. Easing tokens: `--ease: cubic-bezier(.2,.8,.2,1)`, `--ease-in-out: cubic-bezier(.65,0,.35,1)`.
 - Animate only `transform` and `opacity` (and `clip-path` for reveals). Never animate `filter: blur`, `box-shadow` size on many elements, width/height/top/left.
+- No SVG SMIL (`<animate>`, `<animateMotion>`): move SVG parts with CSS transform. No `backdrop-filter` on a sticky or fixed header, no big blurred glows that animate: a pre-blurred image or a radial-gradient instead. page-check reports these as heavy-motion.
 - Everything inside `@media (prefers-reduced-motion: no-preference)`; with reduce the content is simply there.
 - One signature moment (the hero) + consistent small motion; not a different effect per section.
 

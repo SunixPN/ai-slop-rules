@@ -211,6 +211,36 @@ function pageWide() {
   return out;
 }
 
+/** motion the browser repaints on every frame instead of moving a layer: it lags on ordinary laptops while the agent's
+    headless check looks fine (a landing's hero, 2026-12-20: SMIL comets with drop-shadow, a 900px blurred glow and a
+    sticky backdrop-filter header) */
+function heavyMotion() {
+  const out = [];
+  const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  const seen = new Set();
+  const add = (el, detail) => { const k = name(el) + detail; if (!seen.has(k)) { seen.add(k); out.push({ kind: 'heavy-motion', el: name(el), detail }); } };
+  const smil = document.querySelectorAll('animate, animateMotion, animateTransform, set');
+  if (smil.length) add(smil[0].closest('svg') ?? smil[0], `${smil.length} SVG (SMIL) animation(s): repainted on the CPU every frame; use CSS transform/opacity`);
+  const cheap = new Set(['transform', 'opacity', 'translate', 'rotate', 'scale', 'offset', 'computedOffset', 'easing', 'composite']);
+  for (const a of document.getAnimations()) {
+    const el = a.effect?.target; if (!el || a.playState !== 'running' || !a.effect.getKeyframes) continue;
+    const props = [...new Set(a.effect.getKeyframes().flatMap(k => Object.keys(k)).filter(p => !cheap.has(p)).map(p => p.replace(/[A-Z]/g, c => '-' + c.toLowerCase())))];
+    const t = a.effect.getTiming(), long = t.iterations === Infinity || +t.duration * (t.iterations || 1) >= 1000;
+    if (props.length && long) add(el, `animates ${props.join(', ')} (${a.animationName ?? 'script'}): only transform and opacity stay off the main thread`);
+    const f = getComputedStyle(el).filter;
+    if (/blur|drop-shadow/.test(f) && t.iterations === Infinity) add(el, `endless animation on an element with filter ${f.slice(0, 60)}: the filter is redrawn every frame`);
+  }
+  for (const el of document.body.querySelectorAll('*')) {
+    const s = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (/blur/.test(s.backdropFilter || s.webkitBackdropFilter || '') && /sticky|fixed/.test(s.position))
+      add(el, `${s.position} with backdrop-filter ${s.backdropFilter}: the page under it is re-blurred on every scroll frame; use a solid or translucent background`);
+    const m = s.filter.match(/blur\((\d+(?:\.\d+)?)px\)/);
+    if (m && +m[1] >= 8 && r.width * r.height > 250000 && el.getAnimations({ subtree: true }).length)
+      add(el, `filter ${m[0]} on a ${Math.round(r.width)}×${Math.round(r.height)} area that animates: use a pre-blurred image or a soft radial-gradient`);
+  }
+  return out.slice(0, 12);
+}
+
 function motionLeft() {
   const out = [];
   const name = el => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
@@ -421,7 +451,7 @@ async function audit(browser, url, outDir) {
     if (!frames && !noShots) { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); const f = path.join(outDir, `${w}-0.png`); await page.screenshot({ path: f }); report.shots.push(f); }
     report.widths[w] = await page.evaluate(layout);
     if (w === WIDTHS[WIDTHS.length - 1]) {
-      report.page.push(...await page.evaluate(pageWide));
+      report.page.push(...await page.evaluate(pageWide), ...await page.evaluate(heavyMotion));
       const failed = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'error').map(f => `${f.family} ${f.weight} ${f.style}`));
       for (const f of failed) report.page.push({ kind: 'fonts', detail: `failed to load: ${f}` });
     }

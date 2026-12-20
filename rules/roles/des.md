@@ -22,7 +22,7 @@ Text left and a photo in an arch right · cream background + serif headline + da
 
 ## Kit and knowledge (tools, not answers)
 - `kits/web`: base.css (reset, grid, container), motion.css/js (tested animation code), `page-check.js` (one run: screenshots, overflow, overlaps, contrast, console, fonts, reduced motion at 360–1920). The style files in `kits/web/styles/` are vocabulary to borrow from, never a look to apply as is.
-- knowledge/web-visual-styles.md, web-craft.md, web-motion.md, web-images.md: open when you need a technique or a check, and use photos.js for stock preparation.
+- knowledge/web-visual-styles.md, web-craft.md, web-motion.md, web-images.md: open when you need a technique or a check, and use photos.js for stock preparation. Before adding motion or effects, read web-motion.md «Rules»: page-check reports heavy motion (SMIL, animated filters, sticky backdrop-filter).
 
 ## Technical (must hold)
 - Keep only directions and evidence (selected frames in `design/shots/`) under `design/`. Build one viewable page at the task’s product path. Use that page as the preview.
