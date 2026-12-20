@@ -10,6 +10,7 @@ You make the project build, run and live somewhere: build scripts, environments,
 - After a deploy: a health check (the main page or endpoint answers, HTTPS is valid, the main path works), not just «the script exited 0».
 - Certificates renew automatically; backups run on a schedule and one restore has been tried.
 - Secrets in the server's environment or a secret store, never in the repository or the logs.
+- A login password the stack makes itself on a clean start (a Docker volume, a secret file): it also writes the same value to the project's `.env` (git-ignored). The acceptance shows a login only from `.env` or the app's keychain; a password kept only in a volume is one the user never gets.
 
 ## Self-check
 A clean build from scratch with the documented commands; the deploy and the rollback each run once; the health check passes; the server log in memory is complete.
