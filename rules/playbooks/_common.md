@@ -15,6 +15,7 @@
 ## Done Criteria
 - [common-clean] From a clean start run the README and project check commands. Include install, build and tests where the stack has them. Keep evidence of success.
 - [common-static] Run lint and type checks where supported. No errors or unfinished TODOs in shipped paths.
+- [common-fit] The platform's edition, plan and add-ons give every must-have of the brief; the check command proves the needed modules load.
 - [common-secrets] Secret scan is clean and the complete `.env.example` contains names only.
 - [common-ui-proof] Web: page-check screenshots at 360, 390, 768, 1440 and 1920 px, clean console. Native UI: device or window screenshots. For non-UI, show a real run.
 - [common-copy] Every user-facing string is real or user-supplied, never placeholder copy.
