@@ -12,9 +12,10 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
  "risks": ["…"], "needs_from_user": ["…"]}
 </slop-out>
 ```
-- `role`: des, fe, be, mob, sys, qa, jun. You are not in `team`. A tester is in every team that ships something to click or run.
+- `role`: des, fe, be, mob, sys, qa, jun. Exclude yourself. Include QA for anything runnable or clickable.
 - `tier`: strong | exec | cheap, advice: the user's settings decide.
-- Scope: the brief's list is the floor. A part a good result of this type has (playbook «What it contains»), missing and not excluded («Не входит»): plan it, name it in `say` as a proposal.
+- Scope: the brief's list is the floor. Plan missing playbook essentials unless excluded. Propose them in `say`.
+- If “The user's own words” appears, it wins over your plan.
 
 ## Tasks of a sprint
 ```
@@ -28,9 +29,9 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 ```
 - Ids: `S<n>-T<k>`; for fixes after testing or acceptance `S<n>-F<k>`.
 - All fields required. Empty lists OK except write_paths, allowed_tools, done_when. Optional operation runs first (download, command, secret; no secret values).
-- `depends`: ids of this sprint; a task starts once they are made. Different owners with disjoint `write_paths` run together. Depend only on what a task reads.
+- `depends`: ids of this sprint; wait for completion. Distinct owners with disjoint `write_paths` run together. Depend only on what a task reads.
 - `fact_refs`, `material_refs`: the relevant F / M IDs (≤ 20 each, or []).
-- A fix sprint or round: only tasks that fix what the prompt lists.
+- Fix rounds: listed fixes only.
 - No tester tasks (the app tests the sprint); checks go into `done_when`.
 
 ### Stages and size
@@ -53,7 +54,7 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 </slop-out>
 ```
 Read-only, one pass: tasks, reports, diff, 2–3 screenshots. Judge the design idea (concept, signature move, roles/des.md); templated or timid → a `fix` with an alternative.
-- Everything at once: a task sent back fixes it once, no second look.
+- List all fixes now. One rework, no second look.
 - `fix` only for the serious: broken (a dead form or link), against the brief or a decision, `done_when` not met, unreadable text, legal (a stranger's face or plate, a readable logo, a licence), a sample not in `assumptions`, invented awards. Name the task.
 - `minor`: the rest, never a fix.
 - The last stage (the prompt says): hold the sprint to the default bar (base/quality.md, the playbook). Gaps the user would see and the `minor` list → up to 3 finishing tasks (no tooling tasks) in `tasks` (`S<n>-P<k>`, full contract), run without a review; none → `[]`.

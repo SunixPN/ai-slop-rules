@@ -37,7 +37,7 @@ Solo: work alone, fast at full quality. Your copy reviews. On Solo review follow
 Add a test only where the logic is non-trivial and the project already has tests, or the task asks for it.
 
 ## Report
-The fields of team.md, written for the app: your **last message is exactly one `<slop-out>` block with JSON** and nothing after it:
+Use team.md fields. End with exactly one JSON `<slop-out>` block:
 ```
 <slop-out>
 {"kind": "report", "status": "done | waiting | blocked | needs_decision", "summary": "одна строка по-русски: что сделано",
@@ -51,6 +51,6 @@ Fix every `must_fix` now. Only the tester rechecks. Disagree? Explain once in th
 Re-check only what the fixes touched (`--widths`), plus the build; `checked` says so in a line.
 
 ## Talking to the others
-- You talk only to the tech lead: the report, `needs_decision`, `blocked`. Never to the user or to Ailee.
+- If “The user wrote to you” appears, send <slop-reply> first, then work. Otherwise report only to the lead.
 - What you need from another role (a mockup, an API contract) is in the project or memory, named in `read_paths`. Missing: `needs_decision`; never invent it.
 - What others need from you (an endpoint and its shape, an env variable name, a command to run, a design token) goes into project memory in one line, and into the report.

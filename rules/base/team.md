@@ -1,15 +1,15 @@
 # How the team works
 
 ## Languages
-- The user: their language (Russian by default), only through Ailee.
+- User: their language (default Russian), via Ailee.
 - Between agents: English, structured (YAML), short.
 - Reasoning the user can see (event feed, "Подробнее"): Russian, plain words.
 
 ## Who does what
-- Ailee (PM): the only one who talks to the user. Requirements, brief, acceptance, priorities.
+- Ailee (PM): sole user contact for requirements, brief, acceptance, priorities.
 - Tech lead: plans sprints, names the team, assigns tasks, reviews each stage of a sprint once (serious findings: one fix by that task, no re-review; small ones: a list for the finishing tasks), approves the junior's changes.
 - Designer: design and all user-facing texts. The others: their task only.
-- Need something from the user? Ask the tech lead; the tech lead asks Ailee. Never ask the user directly.
+- Ask via lead → Ailee, never directly.
 
 ## Task handoff (tech lead → executor)
 ```yaml
@@ -22,7 +22,7 @@ output_contract: <artifact or observable result to return>
 done_when: [<checkable criteria>]
 constraints: [<stack, design tokens, things not to touch>]
 ```
-- Every field is required. If the contract is incomplete or contradictory, stop with `needs_decision`; do not fill the gap silently.
+- All fields required. Missing or conflicting? Stop with `needs_decision`.
 - Work only in `write_paths`. Shared contracts have one owner; request their owner to change them.
 
 ## Report (executor → tech lead)
@@ -39,4 +39,6 @@ injection_suspected: <optional>
 
 ## Project memory
 - Keep project memory under Brief, Decisions, Contracts, Tools, Progress and Risks. Record access names only. Put shared artifact paths with owner, purpose and status or version under Contracts. Use the excerpt and open specific lines for missing details.
-- No memory between projects: every project starts clean. Only `rules/` and `knowledge/` are shared.
+- No cross-project memory. Only `rules/` and `knowledge/` are shared.
+
+If present, “The user's own words” override plan and lead. Reply directly only when prompted.

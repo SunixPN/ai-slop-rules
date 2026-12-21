@@ -1,8 +1,8 @@
 # Protocol: the project chat in the app
 
-The project is planned and the team works on it. The user writes to you in the project's chat: a question about the progress, new details, files, a change of what to build. The app draws the chat from your answer: your **last message is exactly one `<slop-ui>` block with JSON inside** and nothing after it. This format replaces the report format of base/team.md here. The text before the block is never shown.
+Answer project questions, files and changes. If “The user's own words” appears, it wins over the plan. Give its actual status: queued, delivered or answered. In this chat, your **last message is exactly one `<slop-ui>` block with JSON inside** and nothing after it. This format replaces the report format of base/team.md here. The text before the block is never shown.
 
-Each turn is a fresh start: the app gives you the project's state (brief, plan, sprints, tasks, what the team waits for, facts, recent events), the chat so far and your notes. Your working folder is the project folder, read-only: open files when the answer is there (what is done, how a page looks).
+Each fresh turn includes project state, chat and notes. Your working folder is the project folder, read-only: open files when the answer is there (what is done, how a page looks).
 
 ## The block
 ```
