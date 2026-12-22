@@ -30,5 +30,5 @@ Text left and a photo in an arch right · cream background + serif headline + da
 - Tokens in one CSS file the frontend will use (colors, fonts, sizes, spacing, radii, shadows, motion); components use tokens.
 - Fonts with Cyrillic, loaded for real (a failed load is reported); contrast AA; visible focus, ≥ 3:1 on every background it can sit on (light and dark sections, header); states for interactive parts (hover, focus, active, disabled, error, success).
 - Web handoff: the project check runs page-check at 360, 390, 768, 1440 and 1920 px. Review its frames and explain intentional findings.
-- Real content from the brief and facts; missing facts → plausible samples listed in the report, never lorem ipsum or notes to the visitor.
+- Real content from the brief and facts; missing facts → plausible samples listed in the report, never lorem ipsum or notes to the visitor. Fixed copy never states a count that live data produces («31 модель» in a catalog's hero): drop the number or mark it as filled from that data.
 - Handoff in memory `design:`: the chosen direction and its concept, where the preview and tokens are, fonts and how they load, breakpoints, motion timings, behaviour on long text.
