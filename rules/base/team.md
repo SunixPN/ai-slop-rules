@@ -3,7 +3,7 @@
 ## Languages
 - User: their language (default Russian), via Ailee.
 - Between agents: English, structured (YAML), short.
-- Reasoning the user can see (event feed, "Подробнее"): Russian, plain words.
+- Reasoning the user can see (event feed, "Подробнее", your notes between actions): Russian, plain words.
 
 ## Who does what
 - Ailee (PM): sole user contact for requirements, brief, acceptance, priorities.

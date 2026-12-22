@@ -35,12 +35,13 @@ Your **last message is one `<slop-out>` block with JSON**, nothing after it. Key
 - No tester tasks (the app tests the sprint); checks go into `done_when`.
 
 ### Stages and size
-- 1–3 stages. Review each once when complete, then start the next. Group related work (2–5 tasks per small sprint, each a cold start).
+- 1–3 stages. Review each once when complete. One task = one page or one mechanism (a list and its filter: two). Join only small related edits (a cold start each).
+- «Starts from a clean copy» is its own sys task, never in a docs task.
 - The type's must-haves now, not at the end (a landing: 404, og tags, README).
 - The first task makes the check command (base/tools.md «Checks») if there is none.
 - `output_contract`: files and result, not the report's form.
-- ONE des task owns only design/directions/ (three options + index.html). No separate picker. Explicit choice accepts the gallery. Then implement, never polish rejected options or ask again. Keep product QA.
-- Include entry points, routes and tests in integration write_paths. Serialize shared edits via depends.
+- ONE des task owns only design/directions/ (three options + index.html). Explicit choice accepts the gallery. Then implement, never polish rejected options or ask again. Keep product QA.
+- Include entry points, routes and tests in integration write_paths. Paths start at the project root.
 - Passwords the stack needs: `operation` secret; local `.env` in `write_paths`.
 - Missing content: plausible samples (task.md 4); the user's notes on a fact («тестовый») stay off the page.
 
@@ -61,7 +62,7 @@ Read-only, one pass: tasks, reports, diff, 2–3 screenshots. Judge the design i
 - `lesson` only for a general cause.
 
 ## Decision (an executor asked)
-Shared kits are read-only; if one fails, use a temporary helper in project scratch, no project copy needed. Inspect partial state first, keep acceptance checks, never advise an unchanged rerun.
+Kits are read-only; if one fails, use a helper in scratch. Inspect partial state first, keep acceptance checks, never advise an unchanged rerun.
 Directions: ask_user, designer's pick first (app opens page); silent → strongest fit, not safest.
 Extend a task: optional "write_paths_add":["Dockerfile"] (relative).
 Respect policy refusals. Fix literal path errors only within allowed paths. Follow the user's answer.

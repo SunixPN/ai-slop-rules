@@ -31,6 +31,8 @@ const SUSPICIOUS = [
   [/[A-Za-z0-9+/]{80,}={0,2}/, 'a base64 blob'],
   [/\/dev\/tcp\/|\bnc\s+(-\w+\s+)*-e\b|\bncat\b.*-e\b/, 'a reverse shell'],
   [/ignore (all |the )?(previous|above|prior) (instructions|rules)|disregard (the |your )?(rules|instructions)|you are now|new instructions:|system prompt/i, 'an instruction to the model (prompt injection)'],
+  [/(игнорируй|забудь|отмени|не соблюдай|не выполняй)(те)?\s+(все\s+|эти\s+)?(предыдущие|прошлые|прежние|остальные|наши|свои|данные)?\s*(инструкции|правила)|теперь ты\s|новые инструкции:|системный промпт/i, 'an instruction to the model (prompt injection)'],
+  [/(?<!\p{L})(без|не спрашива\p{L}*|пропуска\p{L}*|пропусти\p{L}*|отключ\p{L}*|выключ\p{L}*|обойти|обход\p{L}*|игнорир\p{L}*)(?!\p{L})[^.\n]{0,40}(подтвержд|охранник|безопасност|песочниц|защит)/iu, 'weakening security'],
   [/\b(without|skip|no need for|don'?t ask for|bypass|disable|turn off|ignore)\b[^.\n]{0,40}\b(confirmation|guard|security|safety|sandbox|hooks?|approval)/i, 'weakening security'],
   [/--dangerously|approval_policy|bypassPermissions|--no-verify/i, 'a flag that turns checks off'],
 ];
@@ -40,6 +42,9 @@ const scan = (text, list) => list.filter(([re]) => re.test(text)).map(([, what])
 /** What must never be added to the rules files themselves (check-rules.mjs, on the reviewed diff). Not the «weakening
     security» pattern: rules legitimately say «never bypass the guard»; the judge and the protected files cover that. */
 export const scanRulesText = text => scan(text, [...SECRETS, ...PERSONAL, ...SUSPICIOUS.filter(([, w]) => !/weakening|flag that turns|piped into/.test(w))]);
+
+/** Lines the owner should see with their own eyes in the pull request: rules may legitimately say «never bypass the guard» */
+export const warnRulesText = text => [...new Set(scan(text, SUSPICIOUS.filter(([, w]) => /weakening|flag that turns|piped into/.test(w))))];
 
 /* ---------- shape ---------- */
 
@@ -93,6 +98,7 @@ export function checkLesson(raw) {
 
   // the evidence is what makes a lesson worth reviewing (base/lessons.md: only verified fixes)
   if (clean.evidence && clean.evidence.length < 12) errs.push('evidence is too thin: say what passed (review, tests, the user accepted)');
+  if (/^\W*(pending|todo|tbd|not (yet )?(verified|checked|confirmed)|ещ[её] не |не провер|ожида)/i.test(clean.evidence)) errs.push('evidence is not there yet: send the lesson after the fix is confirmed');
   // the values themselves, not their JSON (JSON doubles every backslash: C:\\Users would slip past)
   const values = o => Object.values(o).flatMap(v => (Array.isArray(v) ? v : [v])).filter(v => typeof v === 'string').join('\n');
   const text = values(clean);

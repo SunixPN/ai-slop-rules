@@ -9,5 +9,5 @@
 ## Checks
 - First task creates one **check command** (`npm run check` or `scripts/check.*`) in memory `tools:`. All roles reuse it.
 - It runs build, types, lint and tests; for web pages `kits/web/page-check.js` (layout, contrast, console, forms, phone menu, focus); for a bot, parser or API a smoke run on a real sample.
-- Add missing checks there.
+- Add missing checks there. Print only failures and a count (`kits/check`).
 - No hardcoded local paths. Find shared tools via env or OS temp.

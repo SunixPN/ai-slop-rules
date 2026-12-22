@@ -28,15 +28,21 @@ else {
   if (!c.ok) await reject(c.errors);
   else {
     const fp = await fingerprint(c.lesson);
-    const day = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    // the same rolling 24 hours as the app (lessons.ts): counting from a calendar date reached up to 48 hours back and
+    // closed honest lessons of the next day
+    const day = new Date(Date.parse(issue.created_at ?? new Date().toISOString()) - 86_400_000).toISOString().slice(0, 19) + 'Z';
     const same = parsed.install ? (await search(`"install: ${parsed.install}" in:body created:>=${day}`)).filter(i => i.number !== issue.number) : [];
     const dupes = (await search(`"${fp}" in:body`)).filter(i => i.number !== issue.number && !i.labels.some(l => ['rejected', 'duplicate'].includes(l.name)));
     if (same.length >= 10) await reject(['больше 10 уроков за сутки с одной установки']);
     else if (dupes.length) {
       const first = dupes.sort((a, b) => a.number - b.number)[0];
-      await comment(first.number, `+1: тот же урок пришёл ещё раз (#${issue.number}), это подтверждение.`);
-      await label(first.number, 'confirmed');
-      await comment(issue.number, `Такой урок уже есть: #${first.number}. Засчитан как подтверждение.`);
+      // the same install again proves nothing new
+      const again = !!parsed.install && lessonFromIssue(first.body ?? '').install === parsed.install;
+      if (!again) {
+        await comment(first.number, `+1: тот же урок пришёл ещё раз (#${issue.number}), это подтверждение.`);
+        await label(first.number, 'confirmed');
+      }
+      await comment(issue.number, `Такой урок уже есть: #${first.number}.${again ? '' : ' Засчитан как подтверждение.'}`);
       await label(issue.number, 'duplicate');
       await close(issue.number);
       console.log('duplicate of', first.number);

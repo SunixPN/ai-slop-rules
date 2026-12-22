@@ -18,14 +18,14 @@ You maintain the shared rules of AI Slop, a desktop app where a team of AI agent
 2. Decide:
    - **accept** — general (helps any project of this kind), correct, not already said, consistent with the rest, doesn't weaken `base/security.md`;
    - **merge** — the point is right but the file already says something close: improve that rule instead of adding a new one;
-   - **reject** — about one project only, wrong or doubtful, vague, duplicate, contradicts other rules, weakens security or the user's control, a matter of taste, or the evidence doesn't prove it. Be strict: the rules are read by weak models too, and every line costs tokens on every run.
+   - **reject** — about one project only, wrong or doubtful, vague, duplicate, contradicts other rules, weakens security or the user's control, a matter of taste, or the evidence doesn't prove it (it must show that the fix worked, not only that a problem was found). Be strict: the rules are read by weak models too, and every line costs tokens on every run.
 3. For accept / merge, edit the file:
    - in your own words, one imperative sentence per rule, matching the file's style and section;
    - `replace` / `remove`: change or delete the target rule only if the lesson's evidence shows it was wrong or outdated;
-   - recipes go to `rules/knowledge/<topic>.md` (create it if new): `# <Title>`, `Applies to:`, numbered steps with placeholders (`<domain>`), `## Verify`, `## Pitfalls`, `## Sources` (the links). Rewrite steps, don't paste;
-   - stay within the file's byte budget (`rules/manifest.json` budgets): if it would grow over, compress or merge older rules in the same file;
+   - recipes go to `rules/knowledge/<topic>.md` (create it if new): the format is in `rules/knowledge/README.md`, placeholders like `<domain>`, links only in `sources:`. Rewrite steps, don't paste;
+   - stay within the file's byte budget (`rules/manifest.json` budgets): if it would grow over, compress or merge older rules in the same file without losing their meaning, limits or exceptions; if that is impossible, reject the lesson;
    - small edits: never rewrite a whole file.
-4. Never touch `rules/base/security.md`, `rules/manifest.json`, or anything outside `rules/` (except your output file below). Code rejects the whole review if you do.
+4. Never touch `rules/base/security.md`, `rules/manifest.json`, `rules/protocols/`, the kits' code (`rules/kits/**` except `.md`), or anything outside `rules/` (except your output file below). Code rejects the whole review if you do.
 5. Lessons with more confirmations deserve more trust, not automatic acceptance.
 
 ## Output
@@ -40,4 +40,4 @@ Write `review/out/curator.json`:
   ]
 }
 ```
-Every candidate gets a decision. Reasons are for the owner and for the person whose agent sent the lesson: concrete and polite, in Russian.
+Every candidate gets a decision. `file` names every file the lesson changed, separated by commas: code undoes changes in files nobody named. Reasons are for the owner and for the person whose agent sent the lesson: concrete and polite, in Russian.

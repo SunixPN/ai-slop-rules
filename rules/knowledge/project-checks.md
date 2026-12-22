@@ -5,6 +5,7 @@ sources: AI Slop base/tools.md, roles/be.md, playbooks/bot.md, parser-automation
 
 ## Wire once
 Use the project's test runner from `npm run check` or `scripts/check.*`. Record the command under Tools in project memory.
+Start from `kits/check/check.js`: it prints failures and a count, the full output goes to a log file.
 Keep sanitized fixtures and expected results in tests/. Put run data in a fresh scratch directory.
 Run local assertions first, then the bounded real sample. Use test accounts and timeouts.
 Exit nonzero on a mismatch or missing required live evidence. Distinguish blocked access from a product bug.

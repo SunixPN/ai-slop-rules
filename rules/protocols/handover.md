@@ -14,8 +14,8 @@ The app runs you once, right before the user accepts the sprint. Read-only: look
 ```
 
 ## look: what the user opens, the main thing first (1–4)
-- `page`: an HTML file in the project the app shows inside itself: a built site (`dist/index.html`), a static landing (`index.html`). Path relative to the project folder.
-- `server`: something that needs a running server (Astro / Next / Vite preview, PHP, an API with a page). `run` = the command from package.json or the stack, run in the project folder; `target` = the url it serves (`http://localhost:4321`). The app starts it, waits for the url, shows it, and stops it after the acceptance. Prefer a production preview (`build && preview`) to a dev server.
+- `page`: an HTML file in the project, opened in the user's browser from the disk (file://, so relative paths only; anything that needs a server is `server`): a built site (`dist/index.html`), a static landing (`index.html`). Path relative to the project folder.
+- `server`: something that needs a running server (Astro / Next / Vite preview, PHP, an API with a page). `run` = the command from package.json or the stack, run in the project folder; `target` = the url it serves (`http://localhost:4321`). The app starts it when the user presses «Открыть в браузере», waits for the url, opens it, and stops it after the acceptance. Prefer a production preview (`build && preview`) to a dev server.
 - `url`: already online (a test domain, a deployed staging).
 - `image`: screenshots worth seeing (selected phone and desktop frames, before / after of a fix). One image file per item (its full path in the project or scratch folder), never a folder.
 - `folder`: a result that is files (a script's output, an export).

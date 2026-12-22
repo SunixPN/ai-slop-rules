@@ -24,6 +24,8 @@ sources: docs.1c-bitrix.ru (install, site_checker, BitrixVM); bxmaximum/bitrix-f
 - Verify format, size and checksum before extracting. Use local.js unpack in the Linux container for ZIP. Check timezone alignment, the distribution’s DB requirements and worker permissions before starting the wizard.
 - After `docker compose up`, `docker compose ps` must show ports only on 127.0.0.1. Remove services the setup doesn't need (an ACME client on port 80).
 
+- A second, clean stack: kits/bitrix README «Second, clean stack».
+
 ## Updates
 - `/bitrix/admin/update_system.php`: platform and modules; first on a copy, after a backup («Резервное копирование» or a server snapshot). Updates need an active license.
 

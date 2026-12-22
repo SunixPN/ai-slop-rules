@@ -51,6 +51,6 @@ Fix every `must_fix` now. Only the tester rechecks. Disagree? Explain once in th
 Re-check only what the fixes touched (`--widths`), plus the build; `checked` says so in a line.
 
 ## Talking to the others
-- If “The user wrote to you” appears, send <slop-reply> first, then work. Otherwise report only to the lead.
+- If "The user changed your task" appears, the app answered them: do it first, no reply. Report only to the lead.
 - What you need from another role (a mockup, an API contract) is in the project or memory, named in `read_paths`. Missing: `needs_decision`; never invent it.
 - What others need from you (an endpoint and its shape, an env variable name, a command to run, a design token) goes into project memory in one line, and into the report.

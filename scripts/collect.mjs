@@ -1,5 +1,6 @@
 // The review queue → review/out/candidates.json for the curator. Open issues labelled «candidate» (and not already in a PR),
 // oldest first, at most --max. Each one is checked by the filter once more (a lesson edited after it passed).
+// Confirmations are the inbox's own «+1» only: the repository is public, anyone can comment.
 // Writes count=<n> to GITHUB_OUTPUT: with 0 the review stops before spending anything.
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { checkLesson, lessonFromIssue } from './lesson-filter.mjs';
@@ -17,7 +18,7 @@ for (const i of issues) {
   const comments = i.comments ? (await gh('GET', `/repos/{repo}/issues/${i.number}/comments?per_page=100`)) ?? [] : [];
   out.push({
     issue: i.number,
-    confirmations: 1 + comments.filter(x => x.body?.startsWith('+1:')).length,
+    confirmations: 1 + comments.filter(x => x.user?.login === 'github-actions[bot]' && x.body?.startsWith('+1:')).length,
     agent: /^agent: (.+)$/m.exec(i.body ?? '')?.[1] ?? '',
     lesson: c.lesson,
   });
