@@ -1,7 +1,7 @@
 # Web app UI that feels like a product: layout, data screens, forms, states, speed of use
 applies_to: web apps, admin panels, dashboards, client cabinets (Next.js, Vite, any backend)
 verified: imported 2026-12-09
-sources: AI Slop design system «Ember» (own: tokens, states, layout stability, fast feedback); WAI-ARIA Authoring Practices (dialog, tabs, combobox); kits/webapp
+sources: Lampa MYD design system «Ember» (own: tokens, states, layout stability, fast feedback); WAI-ARIA Authoring Practices (dialog, tabs, combobox); kits/webapp
 
 ## Rules
 1. **One job per screen**, named in the page head with the main action on the right («Заказы» + «Новый заказ»). Secondary actions in a menu, destructive ones apart and confirmed.

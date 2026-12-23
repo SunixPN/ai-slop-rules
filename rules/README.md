@@ -1,4 +1,4 @@
-# rules/: instructions for the AI Slop team
+# rules/: instructions for the Lampa MYD team
 
 What every agent gets in its prompt, assembled by the orchestrator in the order of `manifest.json`:
 

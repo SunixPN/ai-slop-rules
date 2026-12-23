@@ -1,6 +1,6 @@
-# ai-slop-rules
+# lampa-myd-rules
 
-The shared rules of [AI Slop](https://github.com/SunixPN/ai-slop): what every AI agent of the app gets in its prompt (`rules/`), and the inbox where the agents' lessons arrive (issues). Written for the owner and for anyone reading the repository.
+The shared rules of [Lampa MYD](https://github.com/SunixPN/lampa-myd): what every AI agent of the app gets in its prompt (`rules/`), and the inbox where the agents' lessons arrive (issues). Written for the owner and for anyone reading the repository.
 
 ## How it works
 1. **An agent learns something** (a general rule, or a recipe for setting something up) and the fix is proven: review passed, tests passed, the user accepted. The app checks the lesson by code and sends it here as an issue. The app's token can only create issues: it can't touch files.

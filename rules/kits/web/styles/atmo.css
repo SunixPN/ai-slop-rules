@@ -1,6 +1,6 @@
-/* AI Slop web kit — style «Тёмный атмосферный» (knowledge/web-visual-styles.md).
+/* Lampa MYD web kit — style «Тёмный атмосферный» (knowledge/web-visual-styles.md).
    Hint words: вечерний, атмосферно, клубно; бар, кальянная, ночное, игры.
-   The AI Slop Ember discipline: fire accent for the one action, light accent for highlights, compact glows, cursor light, slow ambient light behind the hero.
+   The Lampa MYD Ember discipline: fire accent for the one action, light accent for highlights, compact glows, cursor light, slow ambient light behind the hero.
    Fonts (Cyrillic): Google Fonts https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Onest:wght@400;500;600&display=swap
    or self-hosted in built projects: npm i @fontsource-variable/unbounded @fontsource-variable/onest
    The client's colors replace --accent / --accent2 first; then tint the neutrals towards the accent hue and re-check

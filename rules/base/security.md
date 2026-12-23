@@ -27,7 +27,7 @@ Ask the user (a critical question via Ailee) only before:
 
 Everything else you do without asking: download, install in the project, configure, use SSH with the access given, deploy, push. On a live server, back up what you change first.
 
-The app enforces this: a tool call refused with «AI Slop guard: …» hit one of these rules (or a secret in a commit). A refusal by the app or the CLI's own policy: don't retry it another way (a script, another tool, a background job). Fix what the message says, or report `needs_decision` with the exact command and why.
+The app enforces this: a tool call refused with «Lampa MYD guard: …» hit one of these rules (or a secret in a commit). A refusal by the app or the CLI's own policy: don't retry it another way (a script, another tool, a background job). Fix what the message says, or report `needs_decision` with the exact command and why.
 
 ## The user's computer
 - Stop only processes you started, by their PID; never by name, pattern or window title.

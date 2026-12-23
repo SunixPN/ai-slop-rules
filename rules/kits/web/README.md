@@ -73,6 +73,13 @@ Use absolute paths. Keep the tool, input JSON and search directory outside the s
    Add `"alternatives":[3,4]` to a pick for up to two reviewed backups if a download fails or the actual image
    is too small or too heavy. Check the printed ID. Existing files are never replaced.
 
+## Drawn pictures
+When the app drew a series for your task (its result names the folder): look at every picture, then
+`node <kit>/photos.js fit <folder> <picks.json> <output>` with picks like
+`[{"file":"hero.png","name":"hero","ratio":1.6,"position":"north"}]` (ratio optional: the picture's own).
+It writes `<name>-800.webp` and the largest width the picture gives (printed; at most 1600, never enlarged), each below
+250 KB, and DRAWN.md. Put the printed widths into srcset. No credit is needed on the site.
+
 ## How to use
 1. Copy `base.css`, `motion.css`, `motion.js` into the project (Astro: `src/styles/` and `src/scripts/`, imported in the
    layout; plain HTML: `assets/`). They are craft: reset, grid, stable layout, tested animation code.

@@ -11,7 +11,7 @@ import { close, comment, label, search } from './gh.mjs';
 const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const issue = event.issue;
 const parsed = lessonFromIssue(issue.body ?? '');
-const notLesson = parsed.error === 'not an AI Slop lesson (no marker)';
+const notLesson = parsed.error === 'not an Lampa MYD lesson (no marker)';
 if (notLesson) console.log('not a lesson, skipped');
 
 const reject = async (why, tag = 'rejected') => {

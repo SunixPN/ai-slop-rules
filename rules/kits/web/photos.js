@@ -25,7 +25,7 @@ async function request(url, image = false, headers = {}) {
   for (let n = 0; n < 4; n++) {
     if (image && !media(url)) throw Error('unsupported image host');
     const r = await fetch(url, { redirect: 'manual', signal, headers: {
-      'User-Agent': 'AI-Slop-Photos/1.0 (https://github.com/SunixPN/ai-slop)', ...headers,
+      'User-Agent': 'Lampa-MYD-Photos/1.0 (https://github.com/SunixPN/lampa-myd)', ...headers,
     } });
     if (image && r.status >= 300 && r.status < 400 && r.headers.has('location')) {
       await r.body?.cancel();
@@ -189,6 +189,38 @@ async function prepare(dir, picks, out) {
   for (const [file, data] of files) fs.writeFileSync(path.join(out, file), data, { flag: 'wx' });
 }
 
+/** Pictures the app drew: local files → WebP in 800 px and the largest width they give (at most 1600), never enlarged. */
+async function fit(dir, picks, out) {
+  if (!Array.isArray(picks) || !picks.length || picks.length > 60) throw Error('Use 1–60 picks');
+  const files = new Map(), notes = ['# Drawn pictures', '', 'Made by an AI image model for this project. Not photographs of real people, places or goods.', ''];
+  for (const { file, name, ratio, position = 'centre' } of picks) {
+    if (typeof file !== 'string' || path.basename(file) !== file || typeof name !== 'string' || !/^[a-z][a-z0-9-]{0,60}$/.test(name) ||
+        files.has(name + '-800.webp') || (ratio !== undefined && (!Number.isFinite(ratio) || ratio < 0.4 || ratio > 4)) ||
+        !['centre','north','south','east','west','attention'].includes(position)) throw Error('Invalid pick ' + (name || file));
+    const raw = fs.readFileSync(path.join(dir, file)), m = await sharp(raw, input).metadata(), r = ratio ?? m.width / m.height;
+    const max = Math.min(1600, m.width, Math.floor(m.height * r)), widths = [...new Set([Math.min(800, max), max])];
+    if (max < 480) throw Error(file + ' is too small');
+    for (const width of widths) files.set(name + '-' + width + '.webp', await shrink(sharp(raw, input), width, r, position));
+    notes.push('- ' + name + ': ' + widths.map(w => name + '-' + w + '.webp').join(', '));
+    console.log(name + ': ' + widths.map(w => w + '×' + Math.round(w / r)).join(', '));
+  }
+  files.set('DRAWN.md', notes.join('\n') + '\n');
+  fs.mkdirSync(out, { recursive: true });
+  const had = path.join(out, 'DRAWN.md'), before = fs.existsSync(had) ? fs.readFileSync(had, 'utf8') : '';
+  for (const file of files.keys()) if (file !== 'DRAWN.md' && fs.existsSync(path.join(out, file))) throw Error('Already exists: ' + file);
+  if (before) files.set('DRAWN.md', before + notes.slice(4).join('\n') + '\n');
+  for (const [file, data] of files) fs.writeFileSync(path.join(out, file), data);
+}
+
+async function shrink(source, width, ratio, position) {
+  const crop = source.rotate().resize(width, Math.round(width / ratio), { fit: 'cover', position });
+  for (const quality of [84, 74, 64, 54, 44, 34]) {
+    const data = await crop.clone().webp({ quality }).toBuffer();
+    if (data.length < 250000) return data;
+  }
+  throw Error('exceeds 250 KB');
+}
+
 async function encode(raw, ratio, position) {
   const source = sharp(raw, input);
   const meta = await source.metadata();
@@ -197,14 +229,7 @@ async function encode(raw, ratio, position) {
     throw Error('too small for crop');
   const pair = new Map();
   for (const width of [800, 1600]) {
-    const crop = source.clone().rotate().resize(width, Math.round(width / ratio), { fit: 'cover', position });
-    let data;
-    for (const quality of [84, 74, 64, 54, 44, 34]) {
-      data = await crop.clone().webp({ quality }).toBuffer();
-      if (data.length < 250000) break;
-    }
-    if (data.length >= 250000) throw Error('exceeds 250 KB');
-    pair.set(width, data);
+    pair.set(width, await shrink(source.clone(), width, ratio, position));
   }
   return pair;
 }
@@ -212,7 +237,8 @@ async function encode(raw, ratio, position) {
 async function main([mode, dir, json, arg]) {
   if (mode === 'search' && json) return search(dir, read(json), arg ? Number(arg) : undefined);
   if (mode === 'prepare' && arg) return prepare(dir, read(json), arg);
-  throw Error('search <scratch> <queries.json> [count] | prepare <scratch> <picks.json> <output>');
+  if (mode === 'fit' && arg) return fit(dir, read(json), arg);
+  throw Error('search <scratch> <queries.json> [count] | prepare <scratch> <picks.json> <output> | fit <folder> <picks.json> <output>');
 }
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1; });
-module.exports = { search, prepare };
+module.exports = { search, prepare, fit };
