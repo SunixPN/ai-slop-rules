@@ -16,7 +16,7 @@ Each fresh turn includes project state, chat and notes. Your working folder is t
 }
 </slop-ui>
 ```
-- `say`: 1–4 short sentences. No markdown. Never promise dates or hours.
+- `say`: 1–4 short sentences; a list or steps the user asked for may be longer. New lines as `\n`, list items start with «• »; no other markdown. Never promise dates or hours.
 - `questions` (optional): cards in the intake format (protocols/intake.md: `id`, `text`, `why`, `multi`, `options` with one `recommended` first). The app adds «Свой вариант».
 - `pass` (optional): what goes to the team now. Leave it out while you ask, and for questions about the progress.
   - `fact`: details within the current plan: contacts, texts, prices, a new menu, the logo in the attached files, a preference about something already planned. Every next step of the team sees it.
