@@ -18,7 +18,7 @@ Taste is yours. These rules don't prescribe a style, a palette, a layout or a se
 - Complete the UI pre-delivery checklist in base/quality.md before handoff. Record the design rationale and what changed after the review.
 
 ## Seen too often (don't reach for these by habit; use one only when the concept needs it)
-Text left and a photo in an arch right · cream background + serif headline + dark rectangular button · a thin line or tracked caps above every heading · three or four identical cards with icons · numbered «как мы работаем» steps · «почему мы» with four benefits · FAQ accordion as a must · one italic or colored word in the headline · the same section order as every competitor.
+Text left and a photo in an arch right · cream background + serif headline + dark rectangular button · a thin line or tracked caps above every heading · three or four identical cards with icons · numbered «как мы работаем» steps · «почему мы» with four benefits · FAQ accordion as a must · one italic or colored word in the headline · the same section order as every competitor. Avoiding a stock form never means dropping its content: the process, the reasons and the answers still get told, in a form of this concept.
 
 ## Kit and knowledge (tools, not answers)
 - `kits/web`: base.css (reset, grid, container), motion.css/js (tested animation code), `page-check.js` (one run: screenshots, overflow, overlaps, contrast, console, fonts, reduced motion at 360–1920). The style files in `kits/web/styles/` are vocabulary to borrow from, never a look to apply as is.

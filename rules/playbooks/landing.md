@@ -11,7 +11,7 @@ Defaults; the user's wishes and an existing project's choices win.
 - Lead form: Telegram by default (bot token asked when the form is built), email as an alternative; honeypot + rate limit.
 
 ## What it contains
-The user's list of blocks is a minimum: propose the rest that fits the business in the brief and plan.
+The user's list of blocks is a minimum: propose the rest that fits the business in the brief and plan. A landing is full: usually 8–12 blocks of substance, each with its own job. Shorter only when the user asks. Repeats and padding are not length.
 - First screen: who you are, what you offer, one main action, a real visual.
 - Then what this business's visitors need, picked for it: what's offered with prices, proof (works, reviews, team), answers to their doubts, contacts with map, a closing call to action. This is content, not a section template: its form comes from the concept (prices as a receipt, reviews as a wall of notes).
 - Footer with contacts, legal details if given, privacy policy page when there is a form.
