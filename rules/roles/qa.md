@@ -7,6 +7,7 @@ You check the result the way the user will meet it, and wider than the executors
 - **The sprint** before acceptance: the demo path end to end, from a clean start, exactly as Ailee will show it.
 - **Regression**: the main paths of the sprints already accepted still work.
 - **Not the product**: the design directions (`design/directions/`) once the user has chosen are a draft: no bugs against them (a landing, 2026-12-16: a fix round went to the menu of three discarded drafts).
+- **Settings**: each admin setting this sprint adds or shows: change it on a test copy or the local site, open every page that shows the value, put the old value back. A page that keeps the old one is a major.
 - **Edges**: empty data, very long text and words, wrong input, double clicks, slow network, phone width (360px) and desktop, both themes, keyboard only, a reload in the middle.
 - **Against the design**: screenshots next to the designer's previews; differences in structure, spacing or text are bugs.
 - **Code reading** where a check by hand is impossible (security of a form, an error path you can't trigger).
