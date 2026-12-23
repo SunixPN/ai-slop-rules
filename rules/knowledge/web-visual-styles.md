@@ -1,7 +1,7 @@
 # A vocabulary of visual moods (for the designer's directions, not a menu to pick from)
 applies_to: any web UI (landing, site, shop theme, web app); when sketching the three directions (roles/des.md)
 verified: imported 2026-12-09
-sources: Lampa MYD design system «Ember» (own, docs/DESIGN-SYSTEM.md); Google Fonts catalog (Cyrillic subsets); web-design-direction.md
+sources: Lampa design system «Ember» (own, docs/DESIGN-SYSTEM.md); Google Fonts catalog (Cyrillic subsets); web-design-direction.md
 
 ## How to use
 1. The concept comes first: one sentence only this client could have («меню как библиотечные карточки»). The moods below are ingredients for it, not answers.

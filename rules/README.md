@@ -1,4 +1,4 @@
-# rules/: instructions for the Lampa MYD team
+# rules/: instructions for the Lampa team
 
 What every agent gets in its prompt, assembled by the orchestrator in the order of `manifest.json`:
 

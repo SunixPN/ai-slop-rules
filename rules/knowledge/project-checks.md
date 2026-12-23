@@ -1,7 +1,7 @@
 # One check command for Telegram, parsers, APIs and scripts
 applies_to: non-web checks, including services behind a UI
 verified: imported 2026-12-16
-sources: Lampa MYD base/tools.md, roles/be.md, playbooks/bot.md, parser-automation.md, script.md, knowledge/telegram-bots.md
+sources: Lampa base/tools.md, roles/be.md, playbooks/bot.md, parser-automation.md, script.md, knowledge/telegram-bots.md
 
 ## Wire once
 Use the project's test runner from `npm run check` or `scripts/check.*`. Record the command under Tools in project memory.

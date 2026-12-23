@@ -1,4 +1,4 @@
-// Lampa MYD web kit — motion (knowledge/web-motion.md). Plain JS, no dependencies; load with `defer` or as a module.
+// Lampa web kit — motion (knowledge/web-motion.md). Plain JS, no dependencies; load with `defer` or as a module.
 // Reveal on scroll, sticky header state, cursor light, count-up numbers. Does nothing harmful without CSS.
 (() => {
   const root = document.documentElement;

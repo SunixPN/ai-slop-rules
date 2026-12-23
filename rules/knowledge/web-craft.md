@@ -1,7 +1,7 @@
 # Craft: what makes a web UI look finished and expensive
 applies_to: any web UI once the direction is chosen (roles/des.md); tokens, type, space, depth, details — techniques, not a style
 verified: imported 2026-12-09
-sources: Lampa MYD design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, glows, motion, layout stability); MDN (clamp, color-mix)
+sources: Lampa design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, glows, motion, layout stability); MDN (clamp, color-mix)
 
 ## Rules
 1. **Tokens in three layers**: primitives (`--brand-500`, `--sand-100`) → semantic (`--bg`, `--bg-2`, `--text`, `--text-2`, `--text-3`, `--line`, `--accent`, `--accent-ink`, `--accent2`, `--shadow`, `--elev-1..3`) → scales (type, space, radius, motion). Components use semantic tokens only; a new color first becomes a token.
@@ -30,4 +30,4 @@ sources: Lampa MYD design system «Ember» (own, docs/DESIGN-SYSTEM.md: tokens, 
 - Short pages (404, thank-you) on a tall screen leave a band under the footer: make `body` a `min-height: 100dvh` flex column with `main { flex: 1 }`.
 - An empty form status (live region) in a grid with `gap` still takes a row under the button: keep it in the DOM but out of the flow while empty (`.status:empty { position: absolute; }`).
 - Glows and shadows creep: if it wants «more life», add motion, not bigger shadows.
-- Copying the Lampa MYD look itself is not the goal: take its discipline (tokens, compact depth, fast feedback, slow ambient), not its colors.
+- Copying the Lampa look itself is not the goal: take its discipline (tokens, compact depth, fast feedback, slow ambient), not its colors.

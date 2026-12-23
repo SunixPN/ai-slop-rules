@@ -1,4 +1,4 @@
-/* Lampa MYD web kit — motion (knowledge/web-motion.md). Everything moves only with no-preference; content is visible without JS. */
+/* Lampa web kit — motion (knowledge/web-motion.md). Everything moves only with no-preference; content is visible without JS. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 

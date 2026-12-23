@@ -1,4 +1,4 @@
-/* Lampa MYD webapp kit — app UI components on the web kit tokens (kits/web/styles/<style>.css + base.css).
+/* Lampa webapp kit — app UI components on the web kit tokens (kits/web/styles/<style>.css + base.css).
    Framework-free CSS: Next.js (import in app/layout.tsx or split into CSS modules), Vite, plain HTML.
    Density is tighter than on sites: body 14–15px, controls 36–40px; tokens only, no raw colors. */
 

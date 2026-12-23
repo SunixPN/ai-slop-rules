@@ -25,7 +25,7 @@ async function request(url, image = false, headers = {}) {
   for (let n = 0; n < 4; n++) {
     if (image && !media(url)) throw Error('unsupported image host');
     const r = await fetch(url, { redirect: 'manual', signal, headers: {
-      'User-Agent': 'Lampa-MYD-Photos/1.0 (https://github.com/SunixPN/lampa-myd)', ...headers,
+      'User-Agent': 'Lampa-Photos/1.0 (https://github.com/SunixPN/lampa-mid)', ...headers,
     } });
     if (image && r.status >= 300 && r.status < 400 && r.headers.has('location')) {
       await r.body?.cancel();

@@ -1,4 +1,4 @@
-/* Lampa MYD web kit — base layer. Works with any style file from styles/ (they define the same semantic tokens).
+/* Lampa web kit — base layer. Works with any style file from styles/ (they define the same semantic tokens).
    Copy into the project (Astro: src/styles/), import after the style file. Adapt freely: this is a start, not the design.
    Components below use semantic tokens only; a new color becomes a token first. */
 

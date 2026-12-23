@@ -1,7 +1,7 @@
 # Motion recipes for sites and web apps (reveal, hover, hero, cursor light)
 applies_to: plain HTML/CSS/JS, Astro, Next.js, WordPress/Bitrix themes; no libraries needed
 verified: imported 2026-12-09
-sources: Lampa MYD design system «Ember» (own: timings, cursor light, performance rules); MDN (IntersectionObserver, prefers-reduced-motion)
+sources: Lampa design system «Ember» (own: timings, cursor light, performance rules); MDN (IntersectionObserver, prefers-reduced-motion)
 
 ## Rules
 - Timings by the concept: feedback 150–300 ms, reveals 500–800 ms, ambient loops 2.4–30 s. Easing tokens: `--ease: cubic-bezier(.2,.8,.2,1)`, `--ease-in-out: cubic-bezier(.65,0,.35,1)`.
