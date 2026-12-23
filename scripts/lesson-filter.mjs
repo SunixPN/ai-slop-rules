@@ -130,7 +130,7 @@ export async function issueFor(lesson, meta) {
 
 /** The lesson back out of an issue body (inbox side) */
 export function lessonFromIssue(body) {
-  if (!body || !body.includes(MARKER)) return { error: 'not an Lampa MYD lesson (no marker)' };
+  if (!body || !body.includes(MARKER)) return { error: 'not an Lampa lesson (no marker)' };
   const m = /```json\s*([\s\S]*?)```/.exec(body);
   if (!m) return { error: 'no ```json block' };
   try { return { lesson: JSON.parse(m[1]), install: /^install: (\S+)$/m.exec(body)?.[1] ?? '' }; } catch (e) { return { error: `invalid JSON: ${e.message}` }; }

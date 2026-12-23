@@ -5,7 +5,7 @@ export const repo = process.env.GITHUB_REPOSITORY ?? '';
 export async function gh(method, path, body) {
   const r = await fetch(API + path.replace('{repo}', repo), {
     method,
-    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'lampa-myd-rules' },
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'lampa-mid-rules' },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (r.status === 204) return null;

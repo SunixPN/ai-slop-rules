@@ -1,7 +1,7 @@
 {
-  "name": "lampa-myd-rules",
+  "name": "lampa-mid-rules",
   "private": true,
-  "description": "The shared rules of Lampa MYD and the machinery around them (no dependencies)",
+  "description": "The shared rules of Lampa and the machinery around them (no dependencies)",
   "scripts": {
     "review": "node scripts/review.mjs --cli claude-us",
     "review:merge": "node scripts/review.mjs --cli claude-us --merge",

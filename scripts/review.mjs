@@ -1,5 +1,5 @@
 // The owner's review, run on the owner's own computer (Claude Code never runs on GitHub, no Claude token there):
-//   cd <the lampa-myd-rules clone>
+//   cd <the lampa-mid-rules clone>
 //   node scripts/review.mjs [--cli claude-us] [--max 15] [--merge] [--profile <Claude config dir>] [--model claude-opus-5-6] [--effort medium]
 // --cli: the command that starts Claude Code with the right subscription (a wrapper such as claude-us that sets its own
 // CLAUDE_CONFIG_DIR works as is); --profile: or point plain claude at a config dir.
@@ -26,7 +26,7 @@ const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const die = msg => { console.error(`\n✗ ${msg}`); process.exit(1); };
 const step = msg => console.log(`\n▸ ${msg}`);
 
-if (!existsSync('rules/manifest.json') || !existsSync('review/CURATOR.md')) die('run this inside the lampa-myd-rules clone (cd C:\\D\\development\\lampa-myd-rules)');
+if (!existsSync('rules/manifest.json') || !existsSync('review/CURATOR.md')) die('run this inside the lampa-mid-rules clone (cd C:\\D\\development\\lampa-mid-rules)');
 if (git('status', '--porcelain')) die('the clone has uncommitted changes: commit or discard them first (git status)');
 
 // ---- the repository and a GitHub token
