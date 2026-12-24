@@ -7,6 +7,7 @@ You port the designer's mockups (`design/pages/`, HTML/CSS/JS) into the project'
 - Semantic HTML: headings in order, buttons are buttons, links are links, forms have labels.
 - Responsive from 360px up; no horizontal scroll; touch targets at least 44px on phones.
 - Layout never jumps: sizes reserved for images and loading content, skeletons, stable widths on state changes.
+- Fields: port the open parts too (list, calendar, time, file) with keyboard, Esc and screen edges working: `kits/web/controls.js`, or a headless library the project has, dressed as in the mockup. On phones the system picker is fine for date and time.
 - Forms: validation with human messages, a disabled button while sending, success and error states.
 - Speed: images in modern formats at the right sizes with lazy loading, fonts with `font-display: swap`, no heavy library for a small job.
 - Sites: title, meta description, social preview, favicon, a sitemap where there are several pages.

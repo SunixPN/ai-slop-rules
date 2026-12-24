@@ -1,4 +1,4 @@
-# Web starter kit: photos.js (stock search and WebP), CSS, motion, page-check.js
+# Web starter kit: photos.js (stock search and WebP), CSS, motion, form controls (select list, calendar, time, file), page-check.js
 
 Files to copy into the project and adapt. They carry the craft (knowledge/web-craft.md) and the motion recipes
 (knowledge/web-motion.md) as working code, so the design starts from a sound base. The design itself — the concept,
@@ -14,7 +14,22 @@ the composition, the images, the copy — is still yours.
 - `motion.css` + `motion.js` — reveal on scroll (`data-reveal`, `--i` stagger), hero headline lines (`.lines`),
   image settle (`.settle`), ambient light (`.ambient`), marquee (`.marquee__track`), cursor light (`.glow`),
   count-up (`data-count`), header state. No dependencies; everything off under reduced motion; content visible without JS.
-- `page-check.js` checks layout, images, fonts, contrast, console, reduced motion, heavy motion (SMIL, animated filters or layout properties, sticky backdrop-filter), empty forms, menu and focus.
+- `controls.css` + `controls.js` — form fields closed and open: select, date with a calendar, time, file, checkbox, radio, switch.
+- `page-check.js` opens lists and calendars, checks layout, images, fonts, contrast, console, reduced motion, heavy motion (SMIL, animated filters or layout properties, sticky backdrop-filter), empty forms, menu and focus.
+
+## Controls
+```html
+<html lang="ru" data-fields="line">  <!-- box | line | fill | soft | inside: where to start, then make it yours -->
+<link rel="stylesheet" href="controls.css">  <!-- after base.css -->   <script defer src="controls.js"></script>
+<div class="field"><label for="svc">Услуга</label><select class="input" id="svc" name="svc" required>
+  <option value="" disabled selected hidden>Выберите услугу</option><option value="cut" data-hint="1 200 ₽">Стрижка</option></select></div>
+<input class="input" type="date" id="in" min="2026-12-24" data-to="#out" data-busy="2026-12-31">  <input class="input" type="date" id="out" data-from="#in">
+<input class="input" type="time" min="10:00" max="19:00" data-step="30" data-busy="12:00">  <input class="input" type="file" accept="image/*">
+<label class="check"><input type="checkbox"> Согласен</label>  <label class="check"><input type="checkbox" role="switch"> Напоминать</label>
+```
+- The real `<select>` / `<input>` stays in the form and holds the value: submit, `change`, validity, `.value`, a page-check flow's `select` and `fill` work as usual. Its classes (and `aria-invalid`, `disabled`) go to the visible field, so style by class, not by tag.
+- Fields added later: `uiControls.init(root)`. A script set `.value` itself: `uiControls.refresh(root)`. React: `init` in an effect on the form, `refresh` after state changes, `destroy` on unmount. `data-native` keeps the browser's control, `data-native="touch"` only on phones.
+- Make it yours: tokens `--ctl-*`, icons `--ctl-i-*`, classes `.ctl-list__item`, `.ctl-cal__cell`, `.ctl-cal__title`. A field style is a start for the concept, not a choice from a menu: change the shape, the selected day, the way focus arrives.
 
 ## Page check
 Run in place from shared tools (playwright-core + Chromium, Chrome or Edge). Use a fresh output per run.
@@ -28,6 +43,7 @@ node <kit>/page-check.js site recheck --root site --pages privacy.html --widths 
 node <kit>/page-check.js --serve "npm run dev" --url http://localhost:5173/ out
 ```
 
+Up to six lists and calendars are opened at 390 and 1440: look at `<width>-open-<n>.png`. `control` = it does not open, goes off screen, is covered or ignores Esc. `native-control` = the browser draws the open part; design it, or explain why it stays (an existing project's own field).
 Empty forms are submitted at 390 and 1440 when selected (otherwise the first phone and desktop widths available). Check that errors fit and focus moves to the invalid field.
 Use `--pages all` for every HTML file directly in a folder. URLs resolve relative to the target.
 Inspect `<out>/<page>/<width>-<n>.png` (frames down the page at 390 and 1440). `--no-shots` skips automatic frames.

@@ -1,0 +1,145 @@
+/* Lampa web kit — form controls: the field, the open list, the calendar, file, checkbox, radio, switch (with controls.js).
+   This is a sound skeleton, not the look: give the fields, the list and the calendar the character of your concept.
+   Load after base.css. Rules weigh as little as a tag, so any class of the project wins. Semantic tokens only.
+   Five field styles to start from: <html data-fields="box | line | fill | soft | inside"> (or on one form). */
+
+:where(:root) {
+  --danger: light-dark(#b3261e, #ff9184); /* by the page's color-scheme; the project's own token wins */
+  --ctl-h: 48px; --ctl-pad: 14px; --ctl-r: var(--r); --ctl-cell: 40px; --ctl-pop-max: 340px;
+  --ctl-bg: var(--bg); --ctl-line: var(--line-2); --ctl-pop-bg: var(--bg); --ctl-pop-line: var(--line-2);
+  --ctl-hover: var(--bg-3); --ctl-on: var(--accent); --ctl-on-ink: var(--accent-ink); --ctl-bad: var(--danger); --ctl-focus: var(--accent-hi, var(--accent));
+  /* replace with the project's icon set */
+  --ctl-i-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ctl-i-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4m8-4v4'/%3E%3C/svg%3E");
+  --ctl-i-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --ctl-i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+/* the real field: keeps the value, out of sight */
+.ctl-native { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+
+/* ---- the closed field: one family for text inputs and for controls.js */
+html :where(.field) { display: grid; gap: 6px; align-content: start; min-width: 0; }
+html :where(.field > label:not(.check)) { font-size: .875rem; font-weight: 500; color: var(--text-2); }
+html :where(.field .hint) { font-size: .8125rem; color: var(--text-3); }
+html :where(.field.is-error .hint) { color: var(--ctl-bad); }
+html :where(.input, .select, .textarea, .ctl) {
+  width: 100%; min-height: var(--ctl-h); padding: 0 var(--ctl-pad); text-align: left;
+  border: 1px solid var(--ctl-line); border-radius: var(--ctl-r); background: var(--ctl-bg); color: var(--text);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+html :where(.textarea) { padding-block: 12px; min-height: 120px; resize: vertical; }
+html :where(.input, .textarea)::placeholder { color: var(--text-3); opacity: 1; }
+html :where(.input, .select, .textarea, .ctl):where(:hover) { border-color: var(--text-3); }
+/* focus: the field itself changes; the transparent outline shows in high-contrast mode. Buttons and links keep the ring */
+.input:focus, .select:focus, .textarea:focus, .ctl:focus, .ctl:focus-within, .ctl[data-open] { outline: 2px solid transparent; }
+html :where(.input, .select, .textarea, .ctl):where(:focus, :focus-within, [data-open]) { border-color: var(--ctl-focus); box-shadow: inset 0 0 0 1px var(--ctl-focus); }
+html :where(.input[aria-invalid="true"], .textarea[aria-invalid="true"], .field.is-error .input, .ctl[data-invalid]) { border-color: var(--ctl-bad); }
+html :where(.input:disabled, .textarea:disabled, .ctl[data-disabled]) { opacity: .55; cursor: not-allowed; }
+html :where(input[type="number"].input) { appearance: textfield; }
+html :where(input[type="number"].input)::-webkit-inner-spin-button { display: none; }
+
+html :where(.ctl) { display: flex; align-items: center; gap: 10px; font: inherit; cursor: pointer; }
+html :where(.ctl__value) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html :where([data-empty] > .ctl__value) { color: var(--text-3); }
+html :where(.ctl__icon) { flex: none; width: 18px; height: 18px; background: currentColor; mask: var(--ctl-i-select) center / contain no-repeat; transition: transform var(--t-fast) var(--ease); }
+html :where(.ctl--select[data-open] .ctl__icon) { transform: rotate(180deg); }
+html :where(.ctl--time .ctl__icon) { mask-image: var(--ctl-i-time); }
+html :where(.ctl--date .ctl__icon) { mask-image: var(--ctl-i-date); }
+html :where(.ctl--date) { padding-right: 4px; cursor: text; }
+html :where(.ctl__text) { flex: 1; min-width: 0; width: 0; align-self: stretch; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+html :where(.ctl__text)::placeholder { color: var(--text-3); opacity: 1; }
+.ctl > .ctl__text:focus-visible { outline: 0; } /* the ring is on the whole field */
+html :where(.ctl__btn) { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); cursor: pointer; }
+html :where(.ctl__btn:hover) { background: var(--ctl-hover); color: var(--text); }
+html :where(.ctl--file) { padding-left: 6px; border-style: dashed; cursor: default; }
+html :where(.ctl--file[data-over]) { border-color: var(--accent); background: var(--ctl-hover); }
+html :where(.ctl__pick) { flex: none; min-height: calc(var(--ctl-h) - 14px); padding: 0 14px; border: 0; border-radius: var(--r-sm); background: var(--ctl-hover); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* :not(x) only adds the weight of one tag, like «html» above */
+/* ---- field styles: each has its own way to say «you are here» */
+/* line: only a baseline; the accent runs along it */
+:where([data-fields="line"]) { --ctl-pad: 2px; --ctl-bg: transparent; }
+:where([data-fields="line"]) :where(.input, .select, .textarea, .ctl):not(x) { border-width: 0 0 1px; border-radius: 0; background: linear-gradient(var(--ctl-focus) 0 0) 0 100% / 0 2px no-repeat; transition: background-size var(--t-med) var(--ease), border-color var(--t-fast) var(--ease); }
+:where([data-fields="line"]) :where(.input, .select, .textarea, .ctl):where(:focus, :focus-within, [data-open]):not(x) { box-shadow: none; background-size: 100% 2px; }
+/* fill: a tinted plate without a border; it clears and gets a bar on the left */
+:where([data-fields="fill"]) { --ctl-bg: var(--bg-3); }
+:where([data-fields="fill"]) :where(.input, .select, .textarea, .ctl):not(x) { border-color: transparent; }
+:where([data-fields="fill"]) :where(.input, .select, .textarea, .ctl):where(:hover):not(x) { border-color: var(--ctl-line); }
+:where([data-fields="fill"]) :where(.input, .select, .textarea, .ctl):where(:focus, :focus-within, [data-open]):not(x) { background: var(--bg); border-color: var(--ctl-line); box-shadow: inset 4px 0 0 var(--ctl-focus); }
+/* soft: a raised plate; it lifts, the edge takes the accent */
+:where([data-fields="soft"]) { --ctl-line: var(--line); }
+:where([data-fields="soft"]) :where(.input, .select, .textarea, .ctl):not(x) { box-shadow: var(--elev-1); }
+:where([data-fields="soft"]) :where(.input, .select, .textarea, .ctl):where(:focus, :focus-within, [data-open]):not(x) { border-color: var(--ctl-focus); box-shadow: var(--elev-2); }
+/* inside: a tall field that holds its own label; the label takes the accent */
+:where([data-fields="inside"]) { --ctl-h: 62px; }
+:where([data-fields="inside"]) :where(.field):not(x) { position: relative; }
+:where([data-fields="inside"]) :where(.field > label:not(.check)):not(x) { position: absolute; z-index: 1; top: 9px; left: calc(var(--ctl-pad) + 1px); font-size: .8125rem; line-height: 1.2; pointer-events: none; transition: color var(--t-fast) var(--ease); }
+:where([data-fields="inside"]) :where(.input, .select, .textarea, .ctl):not(x) { padding-top: 22px; }
+:where([data-fields="inside"]) :where(.ctl--file):not(x) { padding-left: var(--ctl-pad); }
+:where([data-fields="inside"]) :where(.ctl__pick):not(x) { min-height: 28px; }
+:where([data-fields="inside"]) :where(.ctl__btn):not(x) { height: 36px; }
+:where([data-fields="inside"]) :where(.field:focus-within > label:not(.check)):not(x) { color: var(--ctl-focus); }
+:where([data-fields]) :where(.input[aria-invalid="true"], .textarea[aria-invalid="true"], .ctl[data-invalid]):not(x) { border-color: var(--ctl-bad); }
+
+/* ---- the open part: a list or a calendar */
+html :where(.ctl-pop) {
+  position: fixed; inset: auto; z-index: 1000; margin: 0; padding: 6px; overflow: auto; overscroll-behavior: contain;
+  max-width: calc(100vw - 16px); border: 1px solid var(--ctl-pop-line); border-radius: var(--ctl-r);
+  background: var(--ctl-pop-bg); color: var(--text); box-shadow: var(--elev-3); font-size: 1rem; line-height: 1.4;
+}
+html :where(.ctl-list) { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+html :where(.ctl-list__group) { padding: 10px 10px 4px; font-size: .8125rem; color: var(--text-3); }
+html :where(.ctl-list__item) { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); cursor: pointer; }
+html :where(.ctl-list__item[data-active]) { background: var(--ctl-hover); }
+html :where(.ctl-list__item)::after { content: ''; flex: none; width: 16px; height: 16px; }
+html :where(.ctl-list__item[aria-selected="true"]) { font-weight: 600; }
+html :where(.ctl-list__item[aria-selected="true"])::after { background: var(--accent-hi, var(--accent)); mask: var(--ctl-i-check) center / contain no-repeat; }
+html :where(.ctl-list__item[aria-disabled="true"]) { color: var(--text-3); text-decoration: line-through; cursor: not-allowed; }
+html :where(.ctl-list__label) { flex: 1; }
+html :where(.ctl-list__hint) { color: var(--text-2); font-size: .875rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+html :where(.ctl-cal) { --ctl-pop-max: 100vh; min-width: 0 !important; width: calc(var(--ctl-cell) * 7 + 26px); padding: 12px; }
+html :where(.ctl-cal__head) { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 8px; }
+html :where(.ctl-cal__title, .ctl-cal__nav, .ctl-cal__act, .ctl-cal__cell) { border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; cursor: pointer; }
+html :where(.ctl-cal__title) { min-height: 40px; padding: 0 12px; font-weight: 600; }
+html :where(.ctl-cal__nav) { width: 40px; height: 40px; display: grid; place-items: center; }
+html :where(.ctl-cal__nav)::before { content: ''; width: 18px; height: 18px; background: currentColor; mask: var(--ctl-i-select) center / contain no-repeat; transform: rotate(90deg); }
+html :where(.ctl-cal__nav[data-by="1"])::before { transform: rotate(-90deg); }
+html :where(.ctl-cal__title, .ctl-cal__nav, .ctl-cal__act, .ctl-cal__cell):where(:hover) { background: var(--ctl-hover); }
+html :where(.ctl-cal__grid) { display: grid; height: calc(var(--ctl-cell) * 7); } /* the same height for days, months and years */
+html :where(.ctl-cal__row) { display: grid; grid-template-columns: repeat(7, 1fr); }
+html :where([data-mode="months"], [data-mode="years"]) :where(.ctl-cal__row) { grid-template-columns: repeat(3, 1fr); }
+html :where(.ctl-cal__week) { align-items: center; text-align: center; font-size: .8125rem; color: var(--text-3); }
+html :where(.ctl-cal__cell) { min-width: 0; padding: 0; font-variant-numeric: tabular-nums; }
+html :where(.ctl-cal__cell[data-out]) { color: var(--text-3); }
+html :where(.ctl-cal__cell[aria-current="date"]) { box-shadow: inset 0 0 0 1px var(--ctl-line); }
+html :where(.ctl-cal__cell[data-span]) { background: color-mix(in oklab, var(--ctl-on) 14%, transparent); border-radius: 0; }
+html :where(.ctl-cal__cell[data-span="start"]) { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+html :where(.ctl-cal__cell[data-span="end"]) { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+html :where(.ctl-cal__cell[aria-selected="true"], .ctl-cal__cell[data-span="start"], .ctl-cal__cell[data-span="end"]) { background: var(--ctl-on); color: var(--ctl-on-ink); font-weight: 600; }
+html :where(.ctl-cal__cell, .ctl-cal__nav)[aria-disabled="true"] { color: var(--text-3); background: none; opacity: .55; cursor: not-allowed; }
+html :where(.ctl-cal__cell[data-busy]) { text-decoration: line-through; }
+html :where(.ctl-cal__foot) { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+html :where(.ctl-cal__act) { min-height: 36px; padding: 0 12px; color: var(--accent-hi, var(--accent)); font-weight: 600; }
+html :where(.ctl-cal__act:disabled) { color: var(--text-3); cursor: not-allowed; }
+
+/* ---- checkbox, radio, switch: real inputs, <label class="check"><input type="checkbox"> Текст</label> */
+html :where(.check) { display: inline-flex; align-items: flex-start; gap: 10px; min-height: 24px; cursor: pointer; }
+html :where(.check input) { appearance: none; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 1px solid var(--text-3); border-radius: var(--r-sm); background: var(--ctl-bg); cursor: pointer; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+html :where(.check input[type="radio"]) { border-radius: 50%; }
+html :where(.check input)::before { content: ''; width: 16px; height: 16px; background: var(--ctl-on-ink); mask: var(--ctl-i-check) center / contain no-repeat; opacity: 0; }
+html :where(.check input[type="radio"])::before { width: 8px; height: 8px; border-radius: 50%; mask: none; }
+html :where(.check input:checked) { background: var(--ctl-on); border-color: var(--ctl-on); }
+html :where(.check input:checked)::before { opacity: 1; }
+html :where(.check input[aria-invalid="true"]) { border-color: var(--ctl-bad); }
+html :where(.check input:disabled) { opacity: .5; cursor: not-allowed; }
+html :where(.check input[role="switch"]) { width: 40px; border-radius: 999px; justify-items: start; padding: 0 3px; }
+html :where(.check input[role="switch"])::before { width: 14px; height: 14px; border-radius: 50%; mask: none; opacity: 1; background: var(--text-3); transition: transform var(--t-fast) var(--ease); }
+html :where(.check input[role="switch"]:checked)::before { background: var(--ctl-on-ink); transform: translateX(18px); }
+html :where(input[type="range"]) { accent-color: var(--ctl-on); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.ctl-pop) { animation: ctl-in 140ms var(--ease); }
+  @keyframes ctl-in { from { opacity: 0; transform: translateY(-4px); } }
+}

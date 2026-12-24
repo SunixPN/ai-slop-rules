@@ -41,7 +41,7 @@
   "budgets": {
     "base/security.md": 5000,
     "base/autonomy.md": 3000,
-    "base/quality.md": 2800,
+    "base/quality.md": 3300,
     "base/economy.md": 1800,
     "base/tools.md": 1500,
     "base/team.md": 2200,

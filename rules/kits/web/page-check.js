@@ -164,10 +164,10 @@ function layout() {
   return out;
 }
 
-function pageWide() {
-  const out = [];
+function pageWide(within) {
+  const out = [], root = (within && document.querySelector(within)) || document.body;
   const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
-  for (const h of document.querySelectorAll('h1, h2, h3')) {
+  for (const h of root.querySelectorAll('h1, h2, h3')) {
     // Look ahead so consecutive short words share a separator. Show invisible spaces explicitly.
     const text = h.textContent.trim();
     const gap = /(?<=(?:^|[\s«(—])[А-Яа-яЁёA-Za-z]{1,2}) (?=\S)/g;
@@ -184,7 +184,7 @@ function pageWide() {
   const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const blend = (top, bot) => [0, 1, 2].map(i => top[i] * top[3] + bot[i] * (1 - top[3]));
   const seen = new Set();
-  for (const el of document.body.querySelectorAll('*')) {
+  for (const el of root.querySelectorAll('*')) {
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (s.visibility === 'hidden' || s.display === 'none' || r.width === 0 || +s.opacity < 0.05) continue;
@@ -248,6 +248,7 @@ function motionLeft() {
   for (const el of document.body.querySelectorAll('h1, h2, h3, p, li, a, button')) {
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (s.display === 'none' || r.width === 0 || el.closest('[aria-hidden="true"], [hidden]')) continue;
+    if (el.tagName === 'BUTTON' && !el.innerText.trim()) continue; // an icon button that shows on hover, not a text
     let o = 1; for (let p = el; p; p = p.parentElement) o *= +getComputedStyle(p).opacity;
     if (o < 0.1) out.push({ kind: 'reduced-motion', el: name(el), detail: `hidden (opacity ${o.toFixed(2)}) until scrolled: show it under reduced motion` });
   }
@@ -301,7 +302,8 @@ async function forms(page) {
         });
       });
       return { overflow, changed: f.innerText.replace(/\s+/g, ' ').trim() !== text0 || alert, invalid,
-        focusField: !!a && (a === first || (!first && f.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))), native: !f.noValidate && invalid > 0 };
+        // a real field hidden under its own look (controls.js) hands the focus to the visible one beside it
+        focusField: !!a && (a === first || (!!first && first.getBoundingClientRect().width < 4 && first.parentElement !== f && first.parentElement.contains(a)) || (!!first && first.nextElementSibling?.contains(a)) || (!first && f.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))), native: !f.noValidate && invalid > 0 };
     }, [i, before.text]);
     if (after.gone || page.url() !== before.url) continue; // it went somewhere: a real submit, nothing to judge empty
     if (after.overflow) out.push({ kind: 'form', el: before.name, detail: 'validation message does not fit its field' });
@@ -310,6 +312,66 @@ async function forms(page) {
     if (after.invalid && !after.focusField) out.push({ kind: 'form', el: before.name, detail: 'after a failed submit the focus is not on the first wrong field' });
     await page.reload({ waitUntil: 'load' }).catch(() => {});
   }
+  return out;
+}
+
+/** the fields' open part: what a screenshot of a resting page never shows (owner, 2026-12-24: designed fields, but every
+    list and calendar the browser's own). `native`: report what the browser draws itself */
+async function controls(page, width, native, shots) {
+  const out = [];
+  if (native) out.push(...await page.evaluate(() => {
+    const said = new Map();
+    for (const el of document.querySelectorAll('select, input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[list], input[type=checkbox], input[type=radio]')) {
+      const s = getComputedStyle(el), r = el.getBoundingClientRect();
+      let o = 1; for (let p = el; p; p = p.parentElement) o *= +getComputedStyle(p).opacity;
+      if (s.visibility === 'hidden' || r.width < 4 || r.height < 4 || o < 0.05 || (s.clipPath !== 'none' && /absolute|fixed/.test(s.position))) continue;
+      const tick = /^(checkbox|radio)$/.test(el.type);
+      if (tick ? s.appearance === 'none' || s.accentColor !== 'auto' : s.appearance === 'base-select') continue;
+      const what = el.tagName === 'SELECT' ? 'select' : el.list ? 'input with a datalist' : 'input type=' + el.type;
+      const where = el.id ? '#' + el.id : el.name ? '[name=' + el.name + ']' : ''; said.set(what, [...(said.get(what) ?? []), where].filter(Boolean));
+    }
+    return [...said].map(([what, at]) => ({ kind: 'native-control', el: what, detail: (/checkbox|radio/.test(what) ? 'default browser look' : 'the browser draws its open part') + (at.length ? ' (' + at.slice(0, 5).join(', ') + (at.length > 5 ? ', …' : '') + ')' : '') + ': design it (kits/web/controls.js, controls.css)' }));
+  }));
+  const n = await page.evaluate(() => {
+    const vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.width > 3 && r.height > 3; };
+    const all = [...document.querySelectorAll('[role=combobox], [aria-haspopup=listbox], [aria-haspopup=grid], [aria-haspopup=dialog]')].filter(el => el.tagName !== 'SELECT' && vis(el) && !el.disabled
+      && (el.getAttribute('aria-haspopup') !== 'dialog' || el.getAttribute('role') === 'combobox' || !!el.parentElement.querySelector('input')));
+    all.slice(0, 6).forEach((el, i) => el.setAttribute('data-page-check-ctl', i));
+    return Math.min(all.length, 6);
+  });
+  for (let i = 0; i < n; i++) {
+    const at = `[data-page-check-ctl="${i}"]`;
+    await page.evaluate(s => document.querySelector(s)?.scrollIntoView({ block: 'center', behavior: 'instant' }), at);
+    const name = await page.evaluate(s => { const el = document.querySelector(s); if (!el) return null; const label = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).map(x => x && document.getElementById(x)?.textContent.trim()).filter(Boolean).join(' ') || el.getAttribute('aria-label') || el.innerText || ''; return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (label ? ' «' + label.trim().replace(/\s+/g, ' ').slice(0, 40) + '»' : ''); }, at);
+    if (!name) continue;
+    const add = (kind, detail) => out.push({ kind, el: name, detail: width + 'px: ' + detail });
+    await page.evaluate(() => { window.__openBefore = new Set([...document.querySelectorAll('[role=listbox], [role=dialog], [role=grid], dialog[open]')].filter(x => x.getClientRects().length)); });
+    const clicked = await page.locator(at).click({ timeout: 2000 }).then(() => true, () => false);
+    if (!clicked) { add('control', 'cannot be clicked: something covers it'); continue; }
+    await page.waitForTimeout(350);
+    const st = await page.evaluate(s => {
+      const el = document.querySelector(s); if (!el) return null;
+      const vis = x => { const c = getComputedStyle(x), r = x.getBoundingClientRect(); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05 && r.width > 3 && r.height > 3; };
+      const ids = ((el.getAttribute('aria-controls') ?? '') + ' ' + (el.getAttribute('aria-owns') ?? '')).split(/\s+/).filter(Boolean);
+      const pop = [...ids.map(x => document.getElementById(x)), ...document.querySelectorAll('[role=listbox], [role=dialog], [role=grid], dialog[open]')].filter((x, i) => i < ids.length || !window.__openBefore?.has(x)).find(x => x && x !== el && vis(x));
+      if (!pop) return { none: true };
+      document.querySelectorAll('[data-page-check-pop]').forEach(x => x.removeAttribute('data-page-check-pop')); pop.setAttribute('data-page-check-pop', '');
+      const r = pop.getBoundingClientRect(), d = 12;
+      const cut = [[r.left + d, r.top + d], [r.right - d, r.top + d], [r.left + d, r.bottom - d], [r.right - d, r.bottom - d]]
+        .filter(([x, y]) => x > 0 && x < innerWidth && y > 0 && y < innerHeight).some(([x, y]) => { const hit = document.elementFromPoint(x, y); return !hit || !(pop.contains(hit) || hit.contains(pop) && getComputedStyle(pop).pointerEvents === 'none'); });
+      return { off: r.left < -1 || r.right > innerWidth + 1, cut };
+    }, at);
+    if (!st || st.none) { add('control', 'a click opens no visible list or calendar (aria-controls, role=listbox / dialog)'); continue; }
+    if (shots) { const f = path.join(shots.dir, `${width}-open-${i}.png`); await page.screenshot({ path: f }); shots.list.push(f); }
+    if (st.off) add('control', 'the open part goes off the side of the screen');
+    if (st.cut) add('control', 'the open part is cut off or covered');
+    for (const f of (await page.evaluate(pageWide, '[data-page-check-pop]')).filter(f => f.kind === 'contrast')) out.push({ ...f, detail: 'open ' + name + ': ' + f.detail });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    const after = await page.evaluate(() => { const p = document.querySelector('[data-page-check-pop]'); const c = p && getComputedStyle(p); return { open: !!p && c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0.05 && p.getBoundingClientRect().height > 3, lost: document.activeElement === document.body }; });
+    if (after.open) { add('control', 'Esc does not close the open part'); await page.mouse.click(2, 2); await page.waitForTimeout(200); }
+    else if (after.lost) add('control', 'after Esc the focus is lost instead of going back to the field');
+  }
+  if (n) await page.reload({ waitUntil: 'load' }).catch(() => {});
   return out;
 }
 
@@ -342,9 +404,21 @@ async function focusRings(page) {
     await page.keyboard.press('Tab');
     const f = await page.evaluate(() => {
       const a = document.activeElement; if (!a || a === document.body) return null;
-      const s = getComputedStyle(a);
+      let s = getComputedStyle(a);
+      // an input inside a composed field: the ring may be on the field around it
+      const line = x => x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) > 0 && !/^(transparent|rgba\(.*, 0\))$/.test(x.outlineColor);
+      const has = x => line(x) || x.boxShadow !== 'none';
+      if (a.tagName === 'INPUT' && !has(s)) for (let p = a.parentElement, n = 0; p && n < 2 && p.tagName !== 'FORM'; p = p.parentElement, n++) if (has(getComputedStyle(p)) && p.matches(':focus-within')) { s = getComputedStyle(p); break; }
       const name = a.tagName.toLowerCase() + (a.id ? '#' + a.id : '') + (typeof a.className === 'string' && a.className.trim() ? '.' + a.className.trim().split(/\s+/)[0] : '');
-      const ring = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 ? s.outlineColor : s.boxShadow !== 'none' ? 'shadow' : null;
+      let ring = line(s) ? s.outlineColor : s.boxShadow !== 'none' ? 'shadow' : null;
+      // a field may answer in its own way (a line that runs, a plate that clears): compare it with itself at rest
+      if (!ring) {
+        const near = []; for (let p = a; p && near.length < 4 && p.tagName !== 'FORM' && p !== document.body; p = p.parentElement) near.push(p);
+        const look = () => near.flatMap(el => ['', '::before', '::after'].map(x => { const c = getComputedStyle(el, x); return [c.borderColor, c.borderWidth, c.backgroundColor, c.backgroundSize, c.backgroundImage, c.boxShadow, c.transform, c.scale, c.opacity, c.width].join(); })).join('|');
+        const css = document.createElement('style'); css.textContent = '*, *::before, *::after { transition: none !important; animation: none !important }'; document.head.append(css);
+        const on = look(); a.blur(); const off = look(); a.focus({ preventScroll: true, focusVisible: true }); css.remove();
+        if (on !== off) ring = 'shadow';
+      }
       const rgb = x => { const m = x && x.match(/rgba?\(([^)]+)\)/); return m ? m[1].split(/[ ,/]+/).filter(Boolean).map(Number) : null; };
       const lum = ([r, g, b]) => { const c = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b); };
       // what is under the ring on screen (a skip link sits over the header, not over its parent): the stack at the
@@ -471,6 +545,7 @@ async function audit(browser, url, outDir) {
     const phone = WIDTHS.includes(390) ? 390 : WIDTHS.find(w => w < 600);
     await Promise.all([desktop, phone].filter(Boolean).map(async width => {
       const pg = await open(width);
+      report.page.push(...await controls(pg, width, width === desktop, noShots ? null : { dir: outDir, list: report.shots }).catch(e => [{ kind: 'control', detail: 'check failed: ' + e.message.slice(0, 120) }]));
       const errors = await forms(pg).catch(e => [{ kind: 'form', detail: 'check failed: ' + e.message.slice(0, 120) }]);
       for (const error of errors) report.page.push({ ...error, width, detail: width + 'px: ' + error.detail });
       if (width === desktop) report.page.push(...await focusRings(pg).catch(e => [{ kind: 'focus', detail: 'check failed: ' + e.message.slice(0, 120) }]));

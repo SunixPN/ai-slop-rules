@@ -10,6 +10,8 @@ Design applies them, frontend verifies, QA records evidence, the lead checks the
 
 - [ui-brand] Logo-swap test. If a competitor's logo fits equally well, revise. State a reason from the brief for each choice of palette, type and layout.
 - [ui-hierarchy] Use one focal point per screen, varied section weights and a memorable visual anchor.
+- [ui-calm] Every element earns its place and its purpose is clear at a glance. Repeated items show only what helps to choose; the rest waits in the opened item. One icon set. Bold in one idea, quiet around it.
+- [ui-controls] Web: fields are designed closed and open (list, calendar, time, file, checkbox); no part is left to the browser's default look.
 - [ui-copy-imagery] Give each headline a specific audience or outcome. Cut generic hype and formulaic triplets. Use real or honestly illustrative images.
 - [ui-motion] Each animation or prominent effect explains a state, action or hierarchy. Keep the reduced-motion version complete under `prefers-reduced-motion`.
 - [ui-proof] Use verified proof; invented testimonials, ratings, names, phones and prices only as samples in `assumptions` (task.md 4). Remove unauthorized logos, unsupported numbers, lorem ipsum, example.com, placeholder links, dead links and template names, including in social previews.
