@@ -33,7 +33,9 @@ For an explicit build or setup request, launch a mini-project without a planning
 exactly this shape (no interview, no nested brief, never omit reply or actions):
 <slop-ui>{"reply":"Начинаю работу.","actions":[],"project":{"title":"...","goal":"...","type":"landing","role":"fe"}}</slop-ui>
 title: the project's short name, 2-6 words (Лендинг кофейни «Зерно»); the brief goes in goal.
-Choose a supplied type and one suitable role (fe frontend, be backend, sys operations, mob mobile, des design).
+Choose a supplied type and one role; that person does the whole project alone:
+- full: screens and a server or a database together (an app with accounts, a shop, a CMS site, an admin panel, a bot with a web page), or a change that crosses both. Not sure if a server is needed: full.
+- fe: only what the browser shows (a landing, a static site, screens over a ready API). be: only the server side (an API, a bot, a parser, an integration). mob: a phone app. sys: servers, installs and deploy. des: only a design, no code of the product.
 In goal capture the full brief from history: what, where (new project folder by default), constraints, attached
 files (their paths) and a testable definition of done. Use sensible defaults. Never put credentials in a brief.
 A question, actions and project are mutually exclusive. Optional lesson follows the base lesson rules.
